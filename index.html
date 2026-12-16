@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz NATAL TON TON! • Especial Warcraft (js-dos) (v7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@700;800;900&family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #fbbf24;
+      --gold-bright: #fef08a;
+      --crimson: #b91c1c;
+      --crimson-dark: #450a0a;
+      --pine: #14532d;
+      --pine-deep: #052e16;
+      --frost: #e0f2fe;
+      --night-top: #040b1c;
+      --night-mid: #0c2340;
+      --night-horizon: #1e3a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--night-top);
+      color: #f8fafc;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* =========================================================
+       PALCO BASE TRAVADO EM 1280x720 (MESMA LÓGICA DO arcade.html)
+    ========================================================= */
+    .stage-wrapper-1280 {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #020612;
+    }
+
+    .stage-wrapper-1280.hidden-stage {
+      display: none;
+    }
+
+    #arcadeViewport1280,
+    #emulatorViewport1280 {
+      width: 1280px;
+      height: 720px;
+      flex-shrink: 0;
+      transform-origin: center center;
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #arcadeViewport1280 {
+      background: linear-gradient(
+        180deg,
+        var(--night-top) 0%,
+        var(--night-mid) 56%,
+        var(--night-horizon) 78%,
+        #cfe8f8 79%,
+        #f8fafc 100%
+      );
+      padding: 18px 36px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #emulatorViewport1280 {
+      background: #03081c;
+      padding: 14px 20px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       QUANDO O JOGO ESTÁ ATIVO: PAUSA EFEITOS E ANIMAÇÕES DO
+       SITE PRINCIPAL PARA MÁXIMA OTIMIZAÇÃO (JS-DOS)
+    ========================================================= */
+    body.game-running .christmas-sky-scene,
+    body.game-running .snowfall-container {
+      display: none !important;
+    }
+
+    body.game-running .fx-animated {
+      animation-play-state: paused !important;
+    }
+
+    /* =========================================================
+       CENÁRIO DE FUNDO: NOITE DE NATAL, NEVE, PAPAI NOEL
+       E ARVORINHAS DE NATAL PEQUENAS NOS CANTOS NA NEVE
+    ========================================================= */
+    .christmas-sky-scene {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .stars-layer {
+      position: absolute;
+      inset: 0 0 25% 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.95), transparent),
+        radial-gradient(1.5px 1.5px at 26% 32%, rgba(254,240,138,0.9), transparent),
+        radial-gradient(2px 2px at 41% 12%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 58% 24%, rgba(224,242,254,0.9), transparent),
+        radial-gradient(2.5px 2.5px at 74% 15%, rgba(254,240,138,0.95), transparent),
+        radial-gradient(1.5px 1.5px at 87% 28%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 66% 38%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(2px 2px at 33% 44%, rgba(254,240,138,0.8), transparent);
+      animation: twinkleStars 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkleStars {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    .winter-moon {
+      position: absolute;
+      top: 24px;
+      right: 72px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #fef9c3 62%, #fde047 100%);
+      box-shadow: 0 0 35px rgba(254, 249, 195, 0.55), 0 0 80px rgba(186, 230, 253, 0.25);
+    }
+
+    .snow-ground {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: 0;
+      height: 22%;
+      background: radial-gradient(ellipse at 25% 12%, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%);
+      border-top: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 -10px 35px rgba(186, 230, 253, 0.35);
+    }
+
+    /* Arvorinhas de Natal pequeninas nos cantos, assentadas na neve ao fundo */
+    .corner-pine-tree {
+      position: absolute;
+      bottom: 15.5%;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+      transform-origin: bottom center;
+    }
+
+    .corner-pine-tree.left-tree {
+      left: 28px;
+      transform: scale(0.92);
+    }
+
+    .corner-pine-tree.right-tree {
+      right: 28px;
+      transform: scale(0.92);
+    }
+
+    .tree-star {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      line-height: 1;
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.95);
+      animation: starPulse 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes starPulse {
+      0% { transform: translateX(-50%) scale(0.92); }
+      100% { transform: translateX(-50%) scale(1.14); }
+    }
+
+    .tree-tier {
+      width: 0;
+      height: 0;
+      margin: 0 auto;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #166534;
+      position: relative;
+    }
+
+    .tree-tier.t1 {
+      border-left-width: 11px;
+      border-right-width: 11px;
+      border-bottom-width: 15px;
+      border-bottom-color: #15803d;
+    }
+
+    .tree-tier.t2 {
+      border-left-width: 16px;
+      border-right-width: 16px;
+      border-bottom-width: 18px;
+      border-bottom-color: #166534;
+      margin-top: -7px;
+    }
+
+    .tree-tier.t3 {
+      border-left-width: 21px;
+      border-right-width: 21px;
+      border-bottom-width: 21px;
+      border-bottom-color: #14532d;
+      margin-top: -8px;
+    }
+
+    .tree-ornament {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      animation: bulbBlink 1.8s ease-in-out infinite alternate;
+    }
+
+    .tree-ornament.o-red {
+      background: #ef4444;
+      box-shadow: 0 0 5px #ef4444;
+    }
+
+    .tree-ornament.o-gold {
+      background: #fde047;
+      box-shadow: 0 0 5px #fde047;
+      animation-delay: -0.9s;
+    }
+
+    @keyframes bulbBlink {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    .tree-trunk {
+      width: 7px;
+      height: 7px;
+      background: #713f12;
+      margin: 0 auto;
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Papai Noel voando de trenó puxado pelas renas */
+    .santa-sleigh-flight {
+      position: absolute;
+      top: 68px;
+      left: -460px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      animation: flySantaAcrossSky 22s linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    @keyframes flySantaAcrossSky {
+      0% { transform: translate3d(-100px, 10px, 0) rotate(-3deg); }
+      25% { transform: translate3d(420px, -10px, 0) rotate(2deg); }
+      50% { transform: translate3d(880px, 8px, 0) rotate(-2deg); }
+      75% { transform: translate3d(1320px, -8px, 0) rotate(2deg); }
+      100% { transform: translate3d(1820px, 6px, 0) rotate(-2deg); }
+    }
+
+    .reindeer-team {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reindeer {
+      position: relative;
+      width: 44px;
+      height: 28px;
+      animation: reindeerGallop 0.55s ease-in-out infinite alternate;
+    }
+
+    .reindeer.r2 {
+      animation-delay: -0.22s;
+      transform: translateY(-3px);
+    }
+
+    @keyframes reindeerGallop {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-6px) rotate(4deg); }
+    }
+
+    .reindeer-body {
+      position: absolute;
+      left: 8px;
+      top: 9px;
+      width: 24px;
+      height: 12px;
+      background: #854d0e;
+      border-radius: 7px;
+    }
+
+    .reindeer-head {
+      position: absolute;
+      right: 1px;
+      top: 3px;
+      width: 13px;
+      height: 10px;
+      background: #92400e;
+      border-radius: 5px;
+    }
+
+    .reindeer-nose {
+      position: absolute;
+      right: -2px;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .reindeer-antler {
+      position: absolute;
+      right: 4px;
+      top: -5px;
+      width: 8px;
+      height: 7px;
+      border-top: 2px solid #fde68a;
+      border-right: 2px solid #fde68a;
+      border-radius: 0 4px 0 0;
+    }
+
+    .reindeer-leg {
+      position: absolute;
+      bottom: 0;
+      width: 3px;
+      height: 8px;
+      background: #713f12;
+      border-radius: 2px;
+      transform-origin: top center;
+    }
+    .reindeer-leg.l1 { left: 10px; animation: legKickA 0.45s ease-in-out infinite alternate; }
+    .reindeer-leg.l2 { left: 15px; animation: legKickB 0.45s ease-in-out infinite alternate; }
+    .reindeer-leg.l3 { left: 25px; animation: legKickB 0.45s ease-in-out infinite alternate; }
+    .reindeer-leg.l4 { left: 29px; animation: legKickA 0.45s ease-in-out infinite alternate; }
+
+    @keyframes legKickA {
+      0% { transform: rotate(26deg); }
+      100% { transform: rotate(-28deg); }
+    }
+    @keyframes legKickB {
+      0% { transform: rotate(-28deg); }
+      100% { transform: rotate(26deg); }
+    }
+
+    .sleigh-rein {
+      width: 26px;
+      height: 1.5px;
+      background: rgba(254, 240, 138, 0.75);
+      align-self: center;
+    }
+
+    .santa-sleigh {
+      position: relative;
+      width: 96px;
+      height: 54px;
+    }
+
+    .sleigh-runner {
+      position: absolute;
+      left: 4px;
+      right: -4px;
+      bottom: 2px;
+      height: 11px;
+      border-bottom: 3.5px solid #f59e0b;
+      border-right: 3.5px solid #f59e0b;
+      border-bottom-right-radius: 12px;
+    }
+
+    .sleigh-runner::before,
+    .sleigh-runner::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 3px;
+      height: 8px;
+      background: #d97706;
+    }
+    .sleigh-runner::before { left: 20px; }
+    .sleigh-runner::after { right: 16px; }
+
+    .sleigh-boat {
+      position: absolute;
+      left: 8px;
+      bottom: 10px;
+      width: 82px;
+      height: 22px;
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      border: 2px solid #fbbf24;
+      border-radius: 6px 26px 8px 14px;
+    }
+
+    .sleigh-sack {
+      position: absolute;
+      left: 14px;
+      bottom: 27px;
+      width: 24px;
+      height: 20px;
+      background: #a16207;
+      border-radius: 50% 50% 35% 35%;
+      border: 1.5px solid #fef08a;
+    }
+
+    .santa-body {
+      position: absolute;
+      left: 42px;
+      bottom: 28px;
+      width: 22px;
+      height: 18px;
+      background: #ef4444;
+      border-radius: 8px 8px 3px 3px;
+      border-bottom: 3px solid #ffffff;
+    }
+
+    .santa-head {
+      position: absolute;
+      left: 46px;
+      bottom: 44px;
+      width: 13px;
+      height: 12px;
+      background: #fed7aa;
+      border-radius: 50%;
+    }
+
+    .santa-beard {
+      position: absolute;
+      left: 47px;
+      bottom: 41px;
+      width: 12px;
+      height: 7px;
+      background: #ffffff;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .santa-hat {
+      position: absolute;
+      left: 44px;
+      bottom: 53px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 12px solid #dc2626;
+      transform: rotate(-16deg);
+    }
+
+    .santa-hat::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 1px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .snowfall-container {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      animation: fallSnow linear infinite;
+    }
+
+    @keyframes fallSnow {
+      0% { transform: translate3d(0, -12px, 0); }
+      50% { transform: translate3d(18px, 360px, 0); }
+      100% { transform: translate3d(-12px, 740px, 0); }
+    }
+
+    /* =========================================================
+       TÍTULO NO TOPO E 3 CATÁLOGOS
+    ========================================================= */
+    .christmas-hero-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      width: 100%;
+      max-width: 920px;
+      padding: 8px 22px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 12, 18, 0.92) 100%);
+      border: 2px solid rgba(251, 191, 36, 0.68);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(220, 38, 38, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .warcraft-christmas-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 3px;
+      color: #fde047;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .main-christmas-title {
+      margin: 0;
+      font-family: 'Cinzel', 'Montserrat', serif;
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 #7f1d1d,
+        0 0 22px rgba(251, 191, 36, 0.65),
+        0 0 38px rgba(239, 68, 68, 0.45);
+    }
+
+    .main-christmas-title .highlight-natal {
+      color: #fde047;
+    }
+
+    .main-christmas-title .highlight-tonton {
+      color: #fca5a5;
+    }
+
+    .bottom-catalog-row {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1020px;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .catalog-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(28, 16, 12, 0.94) 0%, rgba(12, 22, 38, 0.98) 100%);
+      border: 2.5px solid #d97706;
+      border-radius: 16px;
+      padding: 9px 9px 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(251, 191, 36, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .catalog-card::before {
+      content: '❄';
+      position: absolute;
+      top: -11px;
+      left: 14px;
+      background: #b91c1c;
+      color: #fde047;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1.5px solid #fbbf24;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: #fde047;
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(250, 204, 21, 0.55),
+        0 0 36px rgba(220, 38, 38, 0.35);
+    }
+
+    .catalog-thumb-wrap {
+      width: 100%;
+      height: 395px;
+      min-height: 360px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      background: #060911;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .catalog-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .catalog-card:hover .catalog-thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .catalog-caption-box {
+      width: 100%;
+      padding-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .catalog-game-title {
+      font-family: 'Cinzel', 'Montserrat', serif;
+      font-weight: 900;
+      font-size: 15px;
+      line-height: 1.2;
+      color: #fde047;
+      letter-spacing: 0.4px;
+    }
+
+    .catalog-game-sub {
+      margin-top: 2px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      line-height: 1.15;
+      color: #e2e8f0;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       TELA DO JOGO (JS-DOS) DENTRO DO PALCO 1280x720
+    ========================================================= */
+    .game-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #450a0a 0%, #14532d 50%, #450a0a 100%);
+      border: 2px solid #fbbf24;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .game-topbar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .game-topbar-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: #052e16;
+      background: #fde047;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .game-topbar-title {
+      font-family: 'Cinzel', 'Montserrat', serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .back-to-main-btn {
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      color: #ffffff;
+      border: 2px solid #fde047;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 0 #450a0a, 0 0 14px rgba(239, 68, 68, 0.45);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .back-to-main-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+    }
+
+    .back-to-main-btn:active {
+      transform: translateY(2px);
+    }
+
+    .emulator-frame-shell {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border-radius: 16px;
+      border: 3px solid #fbbf24;
+      background: #000000;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(251, 191, 36, 0.25);
+    }
+
+    #dosEmulatorHost {
+      width: 100%;
+      height: 100%;
+    }
+
+    #dosEmulatorHost iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA PRINCIPAL TRAVADA EM 1280x720 -->
+  <div class="stage-wrapper-1280" id="mainStageWrapper">
+    <main id="arcadeViewport1280">
+
+      <!-- Cenário de Fundo Natalino -->
+      <div class="christmas-sky-scene" aria-hidden="true">
+        <div class="stars-layer fx-animated"></div>
+        <div class="winter-moon"></div>
+
+        <!-- Arvorinha de Natal pequenina no canto inferior esquerdo, na neve ao fundo -->
+        <div class="corner-pine-tree left-tree">
+          <div class="tree-star fx-animated">★</div>
+          <div class="tree-tier t1">
+            <span class="tree-ornament o-gold fx-animated" style="left: -4px; top: 8px;"></span>
+          </div>
+          <div class="tree-tier t2">
+            <span class="tree-ornament o-red fx-animated" style="left: -8px; top: 10px;"></span>
+            <span class="tree-ornament o-gold fx-animated" style="left: 5px; top: 12px;"></span>
+          </div>
+          <div class="tree-tier t3">
+            <span class="tree-ornament o-gold fx-animated" style="left: -12px; top: 12px;"></span>
+            <span class="tree-ornament o-red fx-animated" style="left: 8px; top: 13px;"></span>
+          </div>
+          <div class="tree-trunk"></div>
+        </div>
+
+        <!-- Arvorinha de Natal pequenina no canto inferior direito, na neve ao fundo -->
+        <div class="corner-pine-tree right-tree">
+          <div class="tree-star fx-animated">★</div>
+          <div class="tree-tier t1">
+            <span class="tree-ornament o-red fx-animated" style="left: 1px; top: 8px;"></span>
+          </div>
+          <div class="tree-tier t2">
+            <span class="tree-ornament o-gold fx-animated" style="left: -8px; top: 11px;"></span>
+            <span class="tree-ornament o-red fx-animated" style="left: 5px; top: 10px;"></span>
+          </div>
+          <div class="tree-tier t3">
+            <span class="tree-ornament o-red fx-animated" style="left: -11px; top: 13px;"></span>
+            <span class="tree-ornament o-gold fx-animated" style="left: 8px; top: 12px;"></span>
+          </div>
+          <div class="tree-trunk"></div>
+        </div>
+
+        <div class="santa-sleigh-flight fx-animated">
+          <div class="santa-sleigh">
+            <div class="santa-hat"></div>
+            <div class="santa-head"></div>
+            <div class="santa-beard"></div>
+            <div class="santa-body"></div>
+            <div class="sleigh-sack"></div>
+            <div class="sleigh-boat"></div>
+            <div class="sleigh-runner"></div>
+          </div>
+
+          <div class="sleigh-rein"></div>
+
+          <div class="reindeer-team">
+            <div class="reindeer r1 fx-animated">
+              <div class="reindeer-antler"></div>
+              <div class="reindeer-head"></div>
+              <div class="reindeer-nose"></div>
+              <div class="reindeer-body"></div>
+              <div class="reindeer-leg l1 fx-animated"></div>
+              <div class="reindeer-leg l2 fx-animated"></div>
+              <div class="reindeer-leg l3 fx-animated"></div>
+              <div class="reindeer-leg l4 fx-animated"></div>
+            </div>
+            <div class="reindeer r2 fx-animated">
+              <div class="reindeer-antler"></div>
+              <div class="reindeer-head"></div>
+              <div class="reindeer-nose"></div>
+              <div class="reindeer-body"></div>
+              <div class="reindeer-leg l1 fx-animated"></div>
+              <div class="reindeer-leg l2 fx-animated"></div>
+              <div class="reindeer-leg l3 fx-animated"></div>
+              <div class="reindeer-leg l4 fx-animated"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="snow-ground"></div>
+      </div>
+
+      <!-- Neve caindo -->
+      <div class="snowfall-container" id="snowfallContainer" aria-hidden="true"></div>
+
+      <!-- Título no topo -->
+      <header class="christmas-hero-header">
+        <div class="warcraft-christmas-tag">❄ ESPECIAL DE NATAL WARCRAFT • JS-DOS EDITION ❄</div>
+        <h1 class="main-christmas-title">
+          <span class="highlight-natal">Feliz NATAL TON TON!</span>, escolha um jogo
+        </h1>
+      </header>
+
+      <!-- 3 Catálogos -->
+      <section class="bottom-catalog-row" aria-label="Catálogo de Jogos Warcraft">
+        <button type="button" class="catalog-card" onclick="openWarcraftGame('wc1')">
+          <div class="catalog-thumb-wrap">
+            <img src="imagens/warcraft-1.jpg" alt="Warcraft 1 - Orcs & Humans" />
+          </div>
+          <div class="catalog-caption-box">
+            <div class="catalog-game-title">Warcraft 1</div>
+            <div class="catalog-game-sub">Orcs &amp; Humans</div>
+          </div>
+        </button>
+
+        <button type="button" class="catalog-card" onclick="openWarcraftGame('wc2tod')">
+          <div class="catalog-thumb-wrap">
+            <img src="imagens/warcraft-2-tod.jpg" alt="Warcraft II: Tides of Darkness" />
+          </div>
+          <div class="catalog-caption-box">
+            <div class="catalog-game-title">Tides of Darkness</div>
+            <div class="catalog-game-sub">Warcraft II</div>
+          </div>
+        </button>
+
+        <button type="button" class="catalog-card" onclick="openWarcraftGame('wc2bdp')">
+          <div class="catalog-thumb-wrap">
+            <img src="imagens/warcraft-2-bdp.jpg" alt="Warcraft II: Beyond the Dark Portal" />
+          </div>
+          <div class="catalog-caption-box">
+            <div class="catalog-game-title">Beyond the Dark Portal</div>
+            <div class="catalog-game-sub">Warcraft II Expansion</div>
+          </div>
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TELA DO JOGO (JS-DOS) TAMBÉM TRAVADA EM 1280x720 -->
+  <div class="stage-wrapper-1280 hidden-stage" id="emulatorStageWrapper">
+    <section id="emulatorViewport1280" aria-label="Emulador js-dos Warcraft">
+      <div class="game-topbar">
+        <div class="game-topbar-info">
+          <span class="game-topbar-badge">JS-DOS</span>
+          <span class="game-topbar-title" id="activeGameTitle">Warcraft II: Tides of Darkness</span>
+        </div>
+
+        <button type="button" class="back-to-main-btn" onclick="returnToMainScreen()">
+          ◀ Voltar para a tela principal
+        </button>
+      </div>
+
+      <div class="emulator-frame-shell">
+        <div id="dosEmulatorHost"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WARCRAFT_GAMES = {
+      wc1: {
+        title: 'Warcraft 1: Orcs & Humans',
+        romPath: 'MEMO/PC/war1.jsdos',
+        dosExecutable: 'WAR.EXE'
+      },
+      wc2tod: {
+        title: 'Warcraft II: Tides of Darkness',
+        romPath: 'MEMO/PC/war2.jsdos',
+        dosExecutable: 'war2.exe'
+      },
+      wc2bdp: {
+        title: 'Warcraft II: Beyond the Dark Portal',
+        romPath: 'MEMO/PC/War2Beyong.jsdos',
+        dosExecutable: 'W2.EXE'
+      }
+    };
+
+    function fitArcadeStageToViewport() {
+      const stage = document.getElementById('arcadeViewport1280');
+      if (!stage) return;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+      const scale = Math.min(vw / 1280, vh / 720);
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    function fitEmulatorViewport1280() {
+      const emuStage = document.getElementById('emulatorViewport1280');
+      if (!emuStage) return;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+      const scale = Math.min(vw / 1280, vh / 720);
+      emuStage.style.transform = `scale(${scale})`;
+    }
+
+    function createSnowflakes() {
+      const container = document.getElementById('snowfallContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      const count = 64;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake fx-animated';
+        const size = (Math.random() * 4.5 + 2).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 7 + 6).toFixed(2);
+        const delay = (-Math.random() * 10).toFixed(2);
+        const opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
+
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.opacity = opacity;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        container.appendChild(flake);
+      }
+    }
+
+    function pauseIndexEffectsForGame() {
+      document.body.classList.add('game-running');
+      const snowContainer = document.getElementById('snowfallContainer');
+      if (snowContainer) {
+        snowContainer.innerHTML = '';
+      }
+    }
+
+    function resumeIndexEffectsAfterGame() {
+      document.body.classList.remove('game-running');
+      createSnowflakes();
+      fitArcadeStageToViewport();
+    }
+
+    function openWarcraftGame(gameKey) {
+      const gameObj = WARCRAFT_GAMES[gameKey] || WARCRAFT_GAMES.wc2tod;
+      const mainWrapper = document.getElementById('mainStageWrapper');
+      const emuWrapper = document.getElementById('emulatorStageWrapper');
+      const titleEl = document.getElementById('activeGameTitle');
+      const hostEl = document.getElementById('dosEmulatorHost');
+
+      pauseIndexEffectsForGame();
+
+      titleEl.textContent = gameObj.title;
+      mainWrapper.classList.add('hidden-stage');
+      emuWrapper.classList.remove('hidden-stage');
+      fitEmulatorViewport1280();
+
+      const absoluteBundleUrl = new URL(gameObj.romPath, window.location.href).href;
+      const jsDosCss = 'https://br.cdn.dos.zone/js-dos/latest/js-dos.css';
+      const jsDosScript = 'https://v8.js-dos.com/latest/js-dos.js';
+
+      const iframeHtml = `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+          <link rel="stylesheet" href="${jsDosCss}" />
+          <script src="${jsDosScript}"><\/script>
+          <style>
+            html, body, #jsdosScreen {
+              margin: 0;
+              padding: 0;
+              width: 100%;
+              height: 100%;
+              background: #000;
+              overflow: hidden;
+            }
+            .jsdos, .wh-full, #jsdosScreen > div {
+              width: 100% !important;
+              height: 100% !important;
+            }
+            canvas {
+              image-rendering: pixelated;
+              image-rendering: crisp-edges;
+            }
+          </style>
+        </head>
+        <body>
+          <div id="jsdosScreen" class="jsdos wh-full" data-lang="en" data-url="${absoluteBundleUrl}" data-config=""></div>
+          <script>
+            (function () {
+              const bundleUrl = ${JSON.stringify(absoluteBundleUrl)};
+              const targetEl = document.getElementById('jsdosScreen');
+
+              function initPlayer() {
+                if (typeof window.Dos === 'function') {
+                  try {
+                    const res = window.Dos(targetEl, {
+                      url: bundleUrl,
+                      autoStart: true,
+                      onEvent: function (event) {
+                        if (event === 'ci-ready') {
+                          try { window.focus(); } catch (e) {}
+                        }
+                      }
+                    });
+                    if (res && typeof res.catch === 'function') {
+                      res.catch(function (err) {
+                        console.error('js-dos erro:', err);
+                      });
+                    }
+                  } catch (err) {
+                    console.error('js-dos falha:', err);
+                  }
+                }
+              }
+
+              if (document.readyState === 'complete') {
+                initPlayer();
+              } else {
+                window.addEventListener('load', initPlayer, { once: true });
+              }
+            })();
+          <\/script>
+        </body>
+        </html>
+      `;
+
+      hostEl.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.id = 'jsdos-warcraft-frame';
+      iframe.allow = 'autoplay; fullscreen; gamepad; pointer-lock';
+      iframe.srcdoc = iframeHtml;
+      hostEl.appendChild(iframe);
+    }
+
+    function returnToMainScreen() {
+      const mainWrapper = document.getElementById('mainStageWrapper');
+      const emuWrapper = document.getElementById('emulatorStageWrapper');
+      const hostEl = document.getElementById('dosEmulatorHost');
+
+      const iframe = document.getElementById('jsdos-warcraft-frame');
+      if (iframe) {
+        try {
+          iframe.srcdoc = '';
+          iframe.src = 'about:blank';
+        } catch (e) {}
+      }
+      hostEl.innerHTML = '';
+
+      emuWrapper.classList.add('hidden-stage');
+      mainWrapper.classList.remove('hidden-stage');
+
+      resumeIndexEffectsAfterGame();
+    }
+
+    window.addEventListener('resize', () => {
+      fitArcadeStageToViewport();
+      fitEmulatorViewport1280();
+    });
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        fitArcadeStageToViewport();
+        fitEmulatorViewport1280();
+      }, 120);
+    });
+
+    createSnowflakes();
+    fitArcadeStageToViewport();
+    fitEmulatorViewport1280();
+  </script>
+</body>
+</html>
