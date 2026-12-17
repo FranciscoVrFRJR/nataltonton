@@ -639,8 +639,7 @@
       height: 62px;
       z-index: 3;
       pointer-events: none;
-      }
-    /* sem sombra embaixo */
+    }
 
     .cabin-chimney {
       position: absolute;
@@ -813,7 +812,6 @@
       filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.55));
     }
 
-    /* Articulações internas */
     .limb-leg-front,
     .limb-leg-back,
     .limb-arm-front,
@@ -938,206 +936,6 @@
       50% { transform: translate3d(880px, 8px, 0) rotate(-2deg); }
       75% { transform: translate3d(1320px, -8px, 0) rotate(2deg); }
       100% { transform: translate3d(1820px, 6px, 0) rotate(-2deg); }
-    }
-
-    .reindeer-team {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .reindeer {
-      position: relative;
-      width: 44px;
-      height: 28px;
-      animation: reindeerGallop 0.55s ease-in-out infinite alternate;
-    }
-
-    .reindeer.r2 {
-      animation-delay: -0.22s;
-      transform: translateY(-3px);
-    }
-
-    @keyframes reindeerGallop {
-      0% { transform: translateY(0px) rotate(-3deg); }
-      100% { transform: translateY(-6px) rotate(4deg); }
-    }
-
-    .reindeer-body {
-      position: absolute;
-      left: 8px;
-      top: 9px;
-      width: 24px;
-      height: 12px;
-      background: #854d0e;
-      border-radius: 7px;
-    }
-
-    .reindeer-head {
-      position: absolute;
-      right: 1px;
-      top: 3px;
-      width: 13px;
-      height: 10px;
-      background: #92400e;
-      border-radius: 5px;
-    }
-
-    .reindeer-nose {
-      position: absolute;
-      right: -2px;
-      top: 6px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-    }
-
-    .reindeer-antler {
-      position: absolute;
-      right: 4px;
-      top: -5px;
-      width: 8px;
-      height: 7px;
-      border-top: 2px solid #fde68a;
-      border-right: 2px solid #fde68a;
-      border-radius: 0 4px 0 0;
-    }
-
-    .reindeer-leg {
-      position: absolute;
-      bottom: 0;
-      width: 3px;
-      height: 8px;
-      background: #713f12;
-      border-radius: 2px;
-      transform-origin: top center;
-    }
-    .reindeer-leg.l1 { left: 10px; animation: legKickA 0.45s ease-in-out infinite alternate; }
-    .reindeer-leg.l2 { left: 15px; animation: legKickB 0.45s ease-in-out infinite alternate; }
-    .reindeer-leg.l3 { left: 25px; animation: legKickB 0.45s ease-in-out infinite alternate; }
-    .reindeer-leg.l4 { left: 29px; animation: legKickA 0.45s ease-in-out infinite alternate; }
-
-    @keyframes legKickA {
-      0% { transform: rotate(26deg); }
-      100% { transform: rotate(-28deg); }
-    }
-    @keyframes legKickB {
-      0% { transform: rotate(-28deg); }
-      100% { transform: rotate(26deg); }
-    }
-
-    .sleigh-rein {
-      width: 26px;
-      height: 1.5px;
-      background: rgba(254, 240, 138, 0.75);
-      align-self: center;
-    }
-
-    .santa-sleigh {
-      position: relative;
-      width: 96px;
-      height: 54px;
-    }
-
-    .sleigh-runner {
-      position: absolute;
-      left: 4px;
-      right: -4px;
-      bottom: 2px;
-      height: 11px;
-      border-bottom: 3.5px solid #f59e0b;
-      border-right: 3.5px solid #f59e0b;
-      border-bottom-right-radius: 12px;
-    }
-
-    .sleigh-runner::before,
-    .sleigh-runner::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      width: 3px;
-      height: 8px;
-      background: #d97706;
-    }
-    .sleigh-runner::before { left: 20px; }
-    .sleigh-runner::after { right: 16px; }
-
-    .sleigh-boat {
-      position: absolute;
-      left: 8px;
-      bottom: 10px;
-      width: 82px;
-      height: 22px;
-      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
-      border: 2px solid #fbbf24;
-      border-radius: 6px 26px 8px 14px;
-    }
-
-    .sleigh-sack {
-      position: absolute;
-      left: 14px;
-      bottom: 27px;
-      width: 24px;
-      height: 20px;
-      background: #a16207;
-      border-radius: 50% 50% 35% 35%;
-      border: 1.5px solid #fef08a;
-    }
-
-    .santa-body {
-      position: absolute;
-      left: 42px;
-      bottom: 28px;
-      width: 22px;
-      height: 18px;
-      background: #ef4444;
-      border-radius: 8px 8px 3px 3px;
-      border-bottom: 3px solid #ffffff;
-    }
-
-    .santa-head {
-      position: absolute;
-      left: 46px;
-      bottom: 44px;
-      width: 13px;
-      height: 12px;
-      background: #fed7aa;
-      border-radius: 50%;
-    }
-
-    .santa-beard {
-      position: absolute;
-      left: 47px;
-      bottom: 41px;
-      width: 12px;
-      height: 7px;
-      background: #ffffff;
-      border-radius: 0 0 8px 8px;
-    }
-
-    .santa-hat {
-      position: absolute;
-      left: 44px;
-      bottom: 53px;
-      width: 0;
-      height: 0;
-      border-left: 8px solid transparent;
-      border-right: 10px solid transparent;
-      border-bottom: 12px solid #dc2626;
-      transform: rotate(-16deg);
-    }
-
-    .santa-hat::after {
-      content: '';
-      position: absolute;
-      left: 6px;
-      top: 1px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffffff;
     }
 
     .snowfall-container {
@@ -1367,6 +1165,74 @@
       border: 0;
       display: block;
     }
+
+    /* =========================================================
+       SPLASH DE WALLPAPERS DURANTE CARREGAMENTO DO JS-DOS
+       + TEXTO INFERIOR SOBRE O SPLASH / #dosEmulatorHost
+    ========================================================= */
+    .wallpaper-splash-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: #000000;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .wallpaper-splash-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .wallpaper-splash-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 3s ease-in-out;
+      will-change: opacity;
+    }
+
+    .wallpaper-splash-slide.is-visible {
+      opacity: 1;
+    }
+
+    .tonton-bottom-loading-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      padding: 18px 24px 22px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(2, 6, 23, 0.78) 38%, rgba(2, 6, 23, 0.94) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .tonton-bottom-loading-banner.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .tonton-bottom-loading-text {
+      margin: 0;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.85);
+    }
   </style>
 </head>
 <body>
@@ -1441,7 +1307,7 @@
           <div class="tree-trunk"></div>
         </div>
 
-        <!-- Barracks dos Orcs no lado esquerdo da casinha (alta fidelidade: torres com espinhos/chifres, telhado amarelo/dourado, bandeira vermelha, ossos, degraus) -->
+        <!-- Barracks dos Orcs no lado esquerdo da casinha -->
         <div class="orc-barracks-structure fx-animated" title="Orc Barracks">
           <svg width="126" height="112" viewBox="0 0 126 112" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1479,20 +1345,14 @@
               </radialGradient>
             </defs>
 
-            <!-- Sombra e base na neve -->
-            
-
-            <!-- Torre traseira esquerda -->
             <g>
               <path d="M22 44 L40 38 L42 84 L20 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
               <path d="M19 42 Q31 35 43 42 L41 50 Q31 46 21 50 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
-              <!-- Espinhos e chifres da torre -->
               <polygon points="21,42 15,31 26,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
               <polygon points="39,40 43,29 44,41" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
               <polygon points="23,83 18,92 28,85" fill="#1e293b" stroke="#090d16" stroke-width="1"/>
             </g>
 
-            <!-- Torre traseira direita -->
             <g>
               <path d="M86 38 L104 44 L106 84 L84 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
               <path d="M83 42 Q95 35 107 42 L105 50 Q95 46 85 50 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
@@ -1501,38 +1361,29 @@
               <polygon points="102,83 108,92 98,85" fill="#1e293b" stroke="#090d16" stroke-width="1"/>
             </g>
 
-            <!-- Corpo principal circular fortificado da Barracks -->
             <path d="M32 48 Q63 35 94 48 L98 92 L28 92 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.8"/>
-            <!-- Faixa de pedra/osso na base -->
             <path d="M30 78 Q63 86 96 78 L98 92 L28 92 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.4"/>
 
-            <!-- Grande cúpula/telhado amarelo-dourado de guerra -->
             <path d="M30 48 Q63 22 96 48 Q63 58 30 48 Z" fill="url(#bkGoldRoof)" stroke="#422006" stroke-width="1.6"/>
-            <!-- Gomos do telhado -->
             <path d="M46 37 Q63 32 80 37" fill="none" stroke="#fef9c3" stroke-width="1.2" opacity="0.7"/>
             <line x1="63" y1="29" x2="63" y2="52" stroke="#713f12" stroke-width="1.3"/>
             <line x1="47" y1="36" x2="42" y2="50" stroke="#713f12" stroke-width="1.2"/>
             <line x1="79" y1="36" x2="84" y2="50" stroke="#713f12" stroke-width="1.2"/>
 
-            <!-- Pináculo e bandeira vermelha da Horda -->
             <line x1="63" y1="10" x2="63" y2="29" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
             <path class="bk-flag fx-animated" d="M63 10 L82 14 L76 18 L82 22 L63 20 Z" fill="url(#bkRedCloth)" stroke="#450a0a" stroke-width="1.1"/>
             <circle cx="71" cy="16" r="2" fill="#fde047"/>
 
-            <!-- Chifres grandes na frente do telhado -->
             <path d="M46 46 Q33 34 31 23 Q40 34 51 43 Z" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1.1"/>
             <path d="M80 46 Q93 34 95 23 Q86 34 75 43 Z" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1.1"/>
 
-            <!-- Ossos cruzados e crânio/símbolo tribal na fachada -->
             <line x1="43" y1="56" x2="54" y2="68" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round"/>
             <line x1="54" y1="56" x2="43" y2="68" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round"/>
             <circle cx="48.5" cy="62" r="2.5" fill="#fde68a" stroke="#78350f" stroke-width="0.9"/>
 
-            <!-- Marca vermelha de garra/runa na lateral direita -->
             <path d="M74 55 Q81 58 76 66" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
             <path d="M79 56 Q85 60 80 68" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
 
-            <!-- Torre dianteira esquerda -->
             <g>
               <path d="M18 60 L37 56 L40 94 L16 94 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
               <path d="M15 58 Q28 51 40 58 L38 66 Q28 62 17 66 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
@@ -1541,7 +1392,6 @@
               <circle cx="28" cy="62" r="2.2" fill="#facc15"/>
             </g>
 
-            <!-- Torre dianteira direita -->
             <g>
               <path d="M89 56 L108 60 L110 94 L86 94 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
               <path d="M86 58 Q99 51 112 58 L109 66 Q99 62 88 66 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
@@ -1550,10 +1400,8 @@
               <circle cx="99" cy="62" r="2.2" fill="#facc15"/>
             </g>
 
-            <!-- Entrada/portal arqueado iluminado + escadaria dourada -->
             <path d="M51 68 Q63 58 75 68 L77 94 L49 94 Z" fill="#090d16" stroke="#facc15" stroke-width="1.5"/>
             <circle cx="63" cy="77" r="14" fill="url(#bkPortalGlow)"/>
-            <!-- Degraus da entrada -->
             <path d="M53 94 L56 76 L70 76 L73 94 Z" fill="#eab308" stroke="#713f12" stroke-width="1.2"/>
             <line x1="55" y1="81" x2="71" y2="81" stroke="#713f12" stroke-width="1.1"/>
             <line x1="54" y1="86" x2="72" y2="86" stroke="#713f12" stroke-width="1.1"/>
@@ -1561,7 +1409,7 @@
           </svg>
         </div>
 
-        <!-- Pig Farm dos Orcs no centro (sem sombra embaixo, encaixada direto no chão) -->
+        <!-- Pig Farm dos Orcs no centro -->
         <div class="orc-pig-farm-structure fx-animated" title="Orc Pig Farm">
           <svg width="144" height="114" viewBox="0 0 144 114" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1593,45 +1441,36 @@
               </radialGradient>
             </defs>
 
-            <!-- Base de terra e palha no chão -->
             <path d="M22 72 Q42 54 76 54 Q112 54 126 74 Q124 96 92 104 Q52 108 24 92 Z" fill="url(#pfDirtGrad)" stroke="#291202" stroke-width="1.5"/>
 
-            <!-- Silo cilíndrico à esquerda com faixa vermelha e cobertura dourada -->
             <g>
               <path d="M32 42 L56 42 L56 76 Q44 82 32 76 Z" fill="url(#pfStoneGray)" stroke="#1e293b" stroke-width="1.5"/>
               <path d="M32 54 Q44 64 56 50 L56 60 Q44 74 32 64 Z" fill="url(#pfRedBand)" stroke="#450a0a" stroke-width="1"/>
               <circle cx="44" cy="62" r="2.2" fill="#fde047"/>
-              <!-- Cobertura cônica do silo -->
               <path d="M28 43 L44 22 L60 43 Q44 48 28 43 Z" fill="url(#pfRoofGold)" stroke="#422006" stroke-width="1.4"/>
               <line x1="44" y1="22" x2="44" y2="45" stroke="#713f12" stroke-width="1.1"/>
               <line x1="36" y1="33" x2="36" y2="44" stroke="#713f12" stroke-width="1"/>
               <line x1="52" y1="33" x2="52" y2="44" stroke="#713f12" stroke-width="1"/>
             </g>
 
-            <!-- Cabana principal da Pig Farm com telhado abobadado amarelo/dourado -->
             <g>
               <path d="M54 44 Q84 14 114 44 L116 78 L54 78 Z" fill="#78350f" stroke="#291202" stroke-width="1.5"/>
               <path d="M52 44 Q84 12 118 44 Q84 54 52 44 Z" fill="url(#pfRoofGold)" stroke="#422006" stroke-width="1.6"/>
-              <!-- Textura circular no topo do telhado -->
               <ellipse cx="84" cy="30" rx="14" ry="7" fill="none" stroke="#fef9c3" stroke-width="1.1" opacity="0.65"/>
               <ellipse cx="84" cy="30" rx="8" ry="4" fill="none" stroke="#713f12" stroke-width="1"/>
 
-              <!-- Janela arqueada brilhante -->
               <path d="M74 74 L74 56 Q84 46 94 56 L94 74 Z" fill="url(#pfWinGlow)" stroke="#94a3b8" stroke-width="2.2"/>
               <line x1="84" y1="50" x2="84" y2="74" stroke="#78350f" stroke-width="1.3"/>
               <line x1="74" y1="62" x2="94" y2="62" stroke="#78350f" stroke-width="1.3"/>
             </g>
 
-            <!-- Chiqueiro / canteiro cercado de pedras na frente -->
             <g>
               <path d="M42 74 Q76 66 112 76 Q114 92 84 98 Q50 100 38 86 Z" fill="#451a03" stroke="#1c0901" stroke-width="1.4"/>
-              <!-- Fileiras de cultivo e porquinhos/brotos -->
               <path d="M52 80 L98 82 M50 86 L96 88 M54 92 L92 93" stroke="#4d7c0f" stroke-width="2.2" stroke-linecap="round"/>
               <circle cx="64" cy="80" r="1.8" fill="#f472b6"/>
               <circle cx="82" cy="86" r="1.8" fill="#f472b6"/>
               <circle cx="72" cy="92" r="1.8" fill="#ef4444"/>
 
-              <!-- Pedras ao redor do chiqueiro -->
               <ellipse cx="44" cy="75" rx="5.5" ry="3.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
               <ellipse cx="38" cy="83" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/>
               <ellipse cx="44" cy="91" rx="6" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
@@ -1644,7 +1483,7 @@
           </svg>
         </div>
 
-        <!-- Lumber dos Trolls no lado direito da casinha (alta fidelidade: tora gigantesca, marcas vermelhas, pedra/fornalha, serra circular e toras cortadas) -->
+        <!-- Lumber dos Trolls no lado direito da casinha -->
         <div class="troll-lumber-structure fx-animated" title="Troll Lumber Mill">
           <svg width="130" height="108" viewBox="0 0 130 108" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1677,54 +1516,40 @@
               </radialGradient>
             </defs>
 
-            <!-- Sombra e base de musgo/neve -->
-            
             <path d="M18 76 Q38 66 64 74 Q92 84 114 70 Q116 84 96 92 Q58 98 22 88 Z" fill="#4d7c0f" opacity="0.72"/>
 
-            <!-- Pilha de toras cortadas na frente/direita -->
             <g>
-              <!-- Tora inferior -->
               <path d="M76 74 L112 58 L117 68 L81 84 Z" fill="url(#lmBarkGrad)" stroke="#1f0a01" stroke-width="1.3"/>
               <ellipse cx="114.5" cy="63" rx="4" ry="5.5" transform="rotate(24 114.5 63)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.1"/>
-              <!-- Tora superior -->
               <path d="M72 64 L106 49 L111 59 L77 74 Z" fill="url(#lmBarkGrad)" stroke="#1f0a01" stroke-width="1.3"/>
               <ellipse cx="108.5" cy="54" rx="4" ry="5.5" transform="rotate(24 108.5 54)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.1"/>
             </g>
 
-            <!-- Tronco gigante principal (Lumber Mill) -->
             <path d="M14 34 Q24 14 50 18 L108 46 Q118 58 108 76 L46 56 Q12 48 14 34 Z" fill="url(#lmBarkGrad)" stroke="#1c0901" stroke-width="1.8"/>
 
-            <!-- Galho quebrado superior -->
             <path d="M56 22 L84 10 L90 18 L64 31 Z" fill="url(#lmBarkGrad)" stroke="#1c0901" stroke-width="1.4"/>
             <ellipse cx="87" cy="14" rx="3" ry="4.5" transform="rotate(28 87 14)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1"/>
 
-            <!-- Nó da madeira e veios longitudinais -->
             <ellipse cx="52" cy="39" rx="7" ry="4.5" transform="rotate(-14 52 39)" fill="#3b1604" stroke="#92400e" stroke-width="1.2"/>
             <path d="M26 26 Q56 24 94 46" fill="none" stroke="#b45309" stroke-width="1.3" opacity="0.7"/>
             <path d="M22 36 Q58 38 98 56" fill="none" stroke="#a16207" stroke-width="1.2" opacity="0.65"/>
 
-            <!-- Faixas e marcas de guerra vermelhas dos Trolls -->
             <path d="M24 22 Q32 34 22 48" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
             <path d="M33 19 Q41 33 31 50" fill="none" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
             <path d="M88 38 Q96 52 86 68" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
             <path d="M60 45 Q66 50 61 57" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
 
-            <!-- Corte transversal na extremidade direita do tronco -->
             <ellipse cx="105" cy="61" rx="9" ry="15" transform="rotate(22 105 61)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.6"/>
             <ellipse cx="105" cy="61" rx="5.5" ry="10" transform="rotate(22 105 61)" fill="none" stroke="#92400e" stroke-width="1.1"/>
             <circle cx="105" cy="61" r="2.2" fill="#78350f"/>
 
-            <!-- Arco de pedra e fornalha/abertura iluminada na base -->
             <path d="M28 54 Q44 48 52 62 L46 82 L22 75 Z" fill="url(#lmStoneArch)" stroke="#0f172a" stroke-width="1.5"/>
             <ellipse cx="36" cy="68" rx="9" ry="8" fill="url(#lmFurnaceGlow)"/>
-            <!-- Tijolos/pedras do arco -->
             <path d="M26 55 L32 52 M34 51 L41 51 M43 52 L49 56" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
 
-            <!-- Bancada de madeira com serra circular animada na frente -->
             <path d="M46 72 L86 58 L92 70 L52 84 Z" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.3"/>
             <g class="lumber-saw fx-animated">
               <circle cx="66" cy="73" r="13" fill="url(#lmSawSteel)" stroke="#0f172a" stroke-width="1.4"/>
-              <!-- Dentes da serra -->
               <polygon points="66,58 68.5,61.5 63.5,61.5" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
               <polygon points="77,63 76.5,67 73,65" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
               <polygon points="80,74 76,75 77,71" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
@@ -1768,63 +1593,47 @@
               </radialGradient>
             </defs>
 
-            <!-- Brilho mágico e estrelas no rastro do trenó -->
             <ellipse cx="76" cy="64" rx="58" ry="26" fill="url(#sleighMagicGlow)"/>
             <polygon class="sleigh-sparkle fx-animated" points="16,42 18,47 23,49 18,51 16,56 14,51 9,49 14,47" fill="#fde047"/>
             <polygon class="sleigh-sparkle fx-animated" points="32,24 33.5,27.5 37,29 33.5,30.5 32,34 30.5,30.5 27,29 30.5,27.5" fill="#ffffff"/>
             <polygon class="sleigh-sparkle fx-animated" points="14,74 15.5,77.5 19,79 15.5,80.5 14,84 12.5,80.5 9,79 12.5,77.5" fill="#fef08a"/>
 
-            <!-- Rédeas conectando o trenó aos cervos -->
             <g class="sleigh-reins fx-animated">
               <path d="M114 48 Q162 42 204 42" fill="none" stroke="#fde68a" stroke-width="1.3" opacity="0.85"/>
               <path d="M204 42 Q238 38 272 38" fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.8"/>
             </g>
 
-            <!-- TRENÓ + PAPAI NOEL ARTICULADO -->
             <g class="sleigh-rocker fx-animated">
-              <!-- Patins dourados do trenó -->
               <path d="M24 78 L112 78 Q126 78 130 65" fill="none" stroke="url(#sleighGoldGrad)" stroke-width="4" stroke-linecap="round"/>
               <line x1="42" y1="68" x2="42" y2="78" stroke="#ca8a04" stroke-width="3"/>
               <line x1="94" y1="68" x2="94" y2="78" stroke="#ca8a04" stroke-width="3"/>
 
-              <!-- Saco de presentes dourado/marrom -->
               <path d="M30 62 Q24 44 38 36 Q52 34 54 52 Q56 62 46 65 Z" fill="#a16207" stroke="#451a03" stroke-width="1.5"/>
               <path d="M34 38 Q42 42 50 38" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-              <!-- Caixinha de presente verde com laço vermelho -->
               <rect x="44" y="47" width="12" height="11" rx="1.5" fill="#16a34a" stroke="#052e16" stroke-width="1.1"/>
               <line x1="50" y1="47" x2="50" y2="58" stroke="#ef4444" stroke-width="1.8"/>
               <line x1="44" y1="52.5" x2="56" y2="52.5" stroke="#ef4444" stroke-width="1.8"/>
 
-              <!-- Corpo do trenó vermelho com detalhes dourados -->
               <path d="M28 54 L108 54 Q118 54 122 42 L126 44 Q120 68 102 68 L36 68 Q26 68 28 54 Z" fill="url(#sleighRedGrad)" stroke="#450a0a" stroke-width="1.6"/>
               <path d="M34 61 Q72 65 110 58" fill="none" stroke="url(#sleighGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
 
-              <!-- Torso do Papai Noel balançando -->
               <g class="santa-torso-group fx-animated">
                 <path d="M62 34 Q75 30 86 36 L84 55 L60 55 Z" fill="url(#santaSuitGrad)" stroke="#450a0a" stroke-width="1.5"/>
-                <!-- Pelúcia branca na gola e barra -->
                 <path d="M62 34 Q74 37 85 35" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-                <!-- Cinto preto com fivela dourada -->
                 <rect x="61" y="45" width="23" height="5" rx="1" fill="#1e293b" stroke="#020617" stroke-width="1"/>
                 <rect x="73" y="44.5" width="6" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
 
-                <!-- Braço acenando / segurando as rédeas -->
                 <g class="santa-arm-wave fx-animated">
                   <path d="M81 38 L96 34 L98 40 L83 44 Z" fill="url(#santaSuitGrad)" stroke="#450a0a" stroke-width="1.3"/>
                   <circle cx="98" cy="37" r="3.5" fill="#1e293b" stroke="#020617" stroke-width="1"/>
                 </g>
 
-                <!-- Cabeça, barba farta e gorro do Papai Noel com movimento próprio -->
                 <g class="santa-head-group fx-animated">
-                  <!-- Rosto -->
                   <circle cx="72" cy="24" r="8.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2"/>
-                  <!-- Bochecha corada, olho e nariz -->
                   <circle cx="77" cy="25.5" r="2" fill="#fda4af" opacity="0.75"/>
                   <circle cx="75.5" cy="22.5" r="1.2" fill="#0f172a"/>
                   <circle cx="78.5" cy="24.5" r="1.6" fill="#fb923c"/>
-                  <!-- Barba branca volumosa -->
                   <path d="M65 25 Q63 35 72 37 Q81 36 80 26 Q74 29 65 25 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-                  <!-- Gorro vermelho com pompom -->
                   <path d="M63 20 Q72 6 88 15 Q82 17 79 20 Q71 17 63 20 Z" fill="#dc2626" stroke="#450a0a" stroke-width="1.3"/>
                   <rect x="62" y="18" width="19" height="4.5" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
                   <circle cx="89" cy="15.5" r="3.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
@@ -1832,22 +1641,16 @@
               </g>
             </g>
 
-            <!-- CERVO 1 (TRÁS) -->
             <g class="deer-gallop-a fx-animated">
-              <!-- Pernas traseiras -->
               <g class="deer-leg-back fx-animated">
                 <path d="M168 58 L160 76 L164 77 L172 58 Z" fill="#78350f" stroke="#291202" stroke-width="1.1"/>
               </g>
-              <!-- Pernas dianteiras -->
               <g class="deer-leg-front fx-animated">
                 <path d="M192 58 L201 76 L205 75 L196 58 Z" fill="#92400e" stroke="#291202" stroke-width="1.1"/>
               </g>
-              <!-- Corpo -->
               <ellipse cx="181" cy="52" rx="17" ry="9" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/>
-              <!-- Coleira natalina vermelha com sino dourado -->
               <path d="M193 46 L197 56" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
               <circle cx="196" cy="57" r="2.2" fill="#fde047" stroke="#78350f" stroke-width="0.8"/>
-              <!-- Cabeça e chifres do cervo 1 -->
               <g class="deer-head-nod fx-animated">
                 <path d="M194 46 L209 36 L213 43 L198 52 Z" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.2"/>
                 <circle cx="206" cy="40" r="1.3" fill="#0f172a"/>
@@ -1856,33 +1659,25 @@
               </g>
             </g>
 
-            <!-- CERVO 2 (FRENTE / LÍDER) -->
             <g class="deer-gallop-b fx-animated">
-              <!-- Pernas traseiras -->
               <g class="deer-leg-back fx-animated">
                 <path d="M242 54 L233 74 L237 75 L246 54 Z" fill="#78350f" stroke="#291202" stroke-width="1.2"/>
                 <path d="M248 54 L244 75 L248 75 L252 54 Z" fill="#92400e" stroke="#291202" stroke-width="1.2"/>
               </g>
-              <!-- Pernas dianteiras -->
               <g class="deer-leg-front fx-animated">
                 <path d="M268 54 L279 73 L283 72 L272 54 Z" fill="#b45309" stroke="#291202" stroke-width="1.2"/>
                 <path d="M273 53 L287 69 L290 67 L277 52 Z" fill="#92400e" stroke="#291202" stroke-width="1.2"/>
               </g>
-              <!-- Corpo -->
               <ellipse cx="257" cy="48" rx="18" ry="9.5" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.4"/>
-              <!-- Rabinho branco -->
               <circle cx="239" cy="46" r="2.8" fill="#ffffff"/>
-              <!-- Coleira vermelha com sino dourado -->
               <path d="M270 42 L274 52" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
               <circle cx="273" cy="53.5" r="2.5" fill="#fde047" stroke="#78350f" stroke-width="0.9"/>
-              <!-- Cabeça, focinho, nariz vermelho brilhante e galhadas -->
               <g class="deer-head-nod fx-animated">
                 <path d="M270 42 L287 31 L291 39 L274 49 Z" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/>
                 <circle cx="283" cy="35.5" r="1.5" fill="#0f172a"/>
                 <circle cx="282.5" cy="35" r="0.6" fill="#ffffff"/>
                 <circle cx="290.5" cy="35" r="2.8" fill="#ef4444"/>
                 <circle cx="289.8" cy="34.2" r="1" fill="#fecaca"/>
-                <!-- Chifres ramificados -->
                 <path d="M278 34 L274 21 M276 27 L270 25 M277 24 L281 19 M280 32 L282 21 M281 26 L286 24" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/>
               </g>
             </g>
@@ -1892,10 +1687,10 @@
         <div class="snow-ground"></div>
       </div>
 
-      <!-- MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA) • GRÁFICOS DETALHADOS & ANIMAÇÃO ARTICULADA -->
+      <!-- MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA) -->
       <div class="horde-march-track" aria-hidden="true">
 
-        <!-- 1. ORC GUERREIRO (GRUNT) - CAPACETE DE CHIFRES, OMBREIRA COM ESPINHOS, MACHADO E ANIMAÇÃO ARTICULADA -->
+        <!-- 1. ORC GUERREIRO (GRUNT) -->
         <div class="horde-unit u-orc fx-animated">
           <svg class="unit-sprite" width="92" height="96" viewBox="0 0 92 96" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1925,73 +1720,57 @@
               </linearGradient>
             </defs>
 
-            <!-- Perna traseira -->
             <g class="limb-leg-back fx-animated">
               <path d="M36 62 L32 82 L43 82 L46 62 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <path d="M31 78 L45 78 L46 88 L28 88 Q28 82 31 78 Z" fill="url(#leatherBootGrad)" stroke="#291202" stroke-width="1.5"/>
               <rect x="33" y="70" width="11" height="4" rx="1" fill="#991b1b" stroke="#450a0a" stroke-width="1"/>
             </g>
 
-            <!-- Braço traseiro com machado de guerra -->
             <g class="limb-arm-back fx-animated">
               <path d="M38 38 L24 52 L31 58 L44 45 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <circle cx="26" cy="55" r="5" fill="#15803d" stroke="#052e16" stroke-width="1.4"/>
-              <!-- Cabo do machado -->
               <rect x="22" y="24" width="4.5" height="42" rx="1.5" fill="#78350f" stroke="#291202" stroke-width="1.3" transform="rotate(-12 24 45)"/>
-              <!-- Lâmina dupla/pesada do machado -->
               <path d="M18 22 Q4 14 6 35 Q13 38 21 31 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.6"/>
               <path d="M8 19 Q4 26 8 33" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.85"/>
               <polygon points="19,25 25,24 24,30 19,29" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
             </g>
 
-            <!-- Tronco e cintura -->
             <g class="body-torso fx-animated">
-              <!-- Tanga e cinto com fivela dourada -->
               <path d="M33 54 L59 54 L61 68 L32 68 Z" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.5"/>
               <rect x="33" y="53" width="26" height="5" rx="1" fill="#451a03" stroke="#1c1917" stroke-width="1"/>
               <rect x="43" y="52.5" width="7" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
 
-              <!-- Peitoral musculoso verde -->
               <path d="M32 34 Q46 28 60 35 L58 55 L34 55 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.6"/>
-              <!-- Detalhes musculares e cicatriz/sombreamento -->
               <path d="M40 41 Q46 45 52 41" fill="none" stroke="#14532d" stroke-width="1.5" stroke-linecap="round"/>
               <line x1="46" y1="36" x2="46" y2="51" stroke="#14532d" stroke-width="1.2" opacity="0.7"/>
 
-              <!-- Ombreira vermelha com rebites e espinhos metálicos -->
               <path d="M28 34 Q44 24 61 35 L57 46 Q42 40 28 43 Z" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.6"/>
               <path d="M31 35 Q45 27 58 36" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.65"/>
               <polygon points="34,33 31,24 38,31" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
               <polygon points="45,31 44,21 49,30" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
               <polygon points="55,34 58,25 59,35" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
 
-              <!-- Cabeça + Capacete com Chifres -->
               <g class="head-group fx-animated">
                 <path d="M37 22 Q48 16 58 23 L57 34 Q47 37 37 33 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-                <!-- Orelha pontuda -->
                 <polygon points="37,25 27,23 36,30" fill="#16a34a" stroke="#052e16" stroke-width="1.3"/>
-                <!-- Olho brilhante e presa de marfim -->
                 <circle cx="52" cy="27" r="2.2" fill="#fef08a"/>
                 <circle cx="52.6" cy="27" r="1" fill="#dc2626"/>
                 <polygon points="53,33 55,29 57,33" fill="#fffbeb" stroke="#78350f" stroke-width="0.9"/>
 
-                <!-- Capacete metálico -->
                 <path d="M36 23 Q47 11 59 23 L58 26 Q47 21 36 25 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.5"/>
                 <rect x="45" y="15" width="4" height="9" fill="#b91c1c" stroke="#450a0a" stroke-width="0.9"/>
 
-                <!-- Chifres curvos grandes -->
                 <path d="M39 19 Q26 11 25 2 Q31 11 42 16 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
                 <path d="M55 19 Q68 11 70 2 Q63 11 52 16 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
               </g>
             </g>
 
-            <!-- Perna frontal -->
             <g class="limb-leg-front fx-animated">
               <path d="M47 62 L51 82 L61 82 L58 62 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <path d="M50 78 L63 78 L66 88 L47 88 Q48 82 50 78 Z" fill="url(#leatherBootGrad)" stroke="#291202" stroke-width="1.5"/>
               <rect x="49" y="70" width="11" height="4" rx="1" fill="#b91c1c" stroke="#450a0a" stroke-width="1"/>
             </g>
 
-            <!-- Braço frontal com braçadeira -->
             <g class="limb-arm-front fx-animated">
               <path d="M54 39 L66 53 L59 58 L48 45 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <rect x="57" y="48" width="10" height="6" rx="2" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.2" transform="rotate(36 62 51)"/>
@@ -2001,7 +1780,7 @@
           <div class="unit-shadow"></div>
         </div>
 
-        <!-- 2. TROLL AXETHROWER - MOICANO E MÁSCARA VERMELHA, PELE VERDE, MACHADINHA E ANIMAÇÃO ARTICULADA -->
+        <!-- 2. TROLL AXETHROWER -->
         <div class="horde-unit u-troll fx-animated">
           <svg class="unit-sprite" width="90" height="96" viewBox="0 0 90 96" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -2017,56 +1796,45 @@
               </linearGradient>
             </defs>
 
-            <!-- Perna traseira -->
             <g class="limb-leg-back fx-animated">
               <path d="M37 61 L31 83 L40 84 L45 61 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <rect x="30" y="75" width="10" height="5" rx="1" fill="#b91c1c" stroke="#450a0a" stroke-width="1"/>
               <ellipse cx="34" cy="86" rx="7" ry="3.5" fill="#14532d" stroke="#052e16" stroke-width="1.3"/>
             </g>
 
-            <!-- Braço traseiro -->
             <g class="limb-arm-back fx-animated">
               <path d="M38 40 L23 53 L28 58 L43 46 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <circle cx="24" cy="56" r="4.5" fill="#15803d" stroke="#052e16" stroke-width="1.3"/>
             </g>
 
-            <!-- Tronco curvado de Troll -->
             <g class="body-torso fx-animated">
               <path d="M34 54 L57 54 L56 66 L35 66 Z" fill="#78350f" stroke="#291202" stroke-width="1.5"/>
               <path d="M33 53 L58 53 L58 57 L33 57 Z" fill="#b45309" stroke="#451a03" stroke-width="1"/>
               <path d="M34 33 Q47 27 58 36 L56 54 L35 54 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.6"/>
-              <!-- Colar tribal e pinturas -->
               <path d="M38 35 Q46 43 54 36" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="3 2"/>
 
-              <!-- Cabeça + Moicano vermelho longo + Máscara -->
               <g class="head-group fx-animated">
-                <!-- Moicano esvoaçante -->
                 <path d="M44 17 Q24 14 12 31 Q23 26 33 25 Q25 20 44 21 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/>
                 <path d="M42 16 Q49 7 57 16 Q51 22 43 20 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/>
 
-                <!-- Rosto e orelha longa -->
                 <path d="M38 22 Q48 18 57 24 L56 35 Q46 38 38 34 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
                 <polygon points="38,25 25,21 37,31" fill="#16a34a" stroke="#052e16" stroke-width="1.3"/>
 
-                <!-- Máscara de guerra vermelha -->
                 <path d="M48 23 L63 28 L57 35 L47 32 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/>
                 <circle cx="54" cy="28" r="1.8" fill="#fef08a"/>
                 <polygon points="56,34 59,31 61,35" fill="#fffbeb"/>
               </g>
             </g>
 
-            <!-- Perna frontal -->
             <g class="limb-leg-front fx-animated">
               <path d="M48 61 L54 83 L63 83 L57 61 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <rect x="53" y="75" width="10" height="5" rx="1" fill="#dc2626" stroke="#450a0a" stroke-width="1"/>
               <ellipse cx="59" cy="86" rx="7.5" ry="3.5" fill="#15803d" stroke="#052e16" stroke-width="1.3"/>
             </g>
 
-            <!-- Braço frontal empunhando machadinha de arremesso -->
             <g class="limb-arm-front fx-animated">
               <path d="M51 39 L67 47 L63 53 L48 45 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
               <rect x="58" y="43" width="7" height="7" rx="1.5" fill="#b91c1c" stroke="#450a0a" stroke-width="1.1"/>
-              <!-- Machadinha -->
               <rect x="65" y="27" width="3.5" height="27" rx="1" fill="#78350f" stroke="#291202" stroke-width="1.1" transform="rotate(16 67 40)"/>
               <path d="M67 25 L81 29 L77 39 L66 34 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.4"/>
             </g>
@@ -2074,7 +1842,7 @@
           <div class="unit-shadow"></div>
         </div>
 
-        <!-- 3. OGRO DE DUAS CABEÇAS - PORTE GIGANTE, FAIXA VERMELHA, CHIFRES E ANIMAÇÃO ARTICULADA -->
+        <!-- 3. OGRO DE DUAS CABEÇAS -->
         <div class="horde-unit u-ogre fx-animated">
           <svg class="unit-sprite" width="108" height="104" viewBox="0 0 108 104" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -2090,26 +1858,21 @@
               </linearGradient>
             </defs>
 
-            <!-- Perna traseira -->
             <g class="limb-leg-back fx-animated">
               <path d="M38 66 L33 90 L47 90 L51 66 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
               <ellipse cx="39" cy="92" rx="10" ry="4.5" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
             </g>
 
-            <!-- Braço traseiro -->
             <g class="limb-arm-back fx-animated">
               <path d="M40 42 L22 58 L30 66 L48 50 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
               <rect x="20" y="57" width="11" height="11" rx="3" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.4"/>
             </g>
 
-            <!-- Tronco enorme + Faixa + Duas Cabeças -->
             <g class="body-torso fx-animated">
               <ellipse cx="54" cy="54" rx="28" ry="23" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.8"/>
-              <!-- Faixa diagonal vermelha -->
               <path d="M33 36 L74 68 L66 76 L27 44 Z" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.5"/>
               <circle cx="51" cy="54" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
 
-              <!-- Cabeça 1 (Esquerda/Trás) -->
               <g class="head-group fx-animated">
                 <circle cx="41" cy="27" r="12" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.6"/>
                 <path d="M35 17 L29 8 L40 15 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
@@ -2118,7 +1881,6 @@
                 <path d="M35 32 Q40 35 45 32" fill="none" stroke="#451a03" stroke-width="1.5"/>
               </g>
 
-              <!-- Cabeça 2 (Direita/Frente) -->
               <g class="head-group fx-animated">
                 <circle cx="62" cy="29" r="11.5" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.6"/>
                 <path d="M67 19 L75 10 L71 21 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
@@ -2128,13 +1890,11 @@
               </g>
             </g>
 
-            <!-- Perna frontal -->
             <g class="limb-leg-front fx-animated">
               <path d="M58 66 L64 90 L78 90 L72 66 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
               <ellipse cx="72" cy="92" rx="10.5" ry="4.5" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
             </g>
 
-            <!-- Braço frontal com manopla vermelha -->
             <g class="limb-arm-front fx-animated">
               <path d="M68 44 L86 60 L78 68 L61 52 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
               <rect x="77" y="58" width="13" height="12" rx="3" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.4"/>
@@ -2145,7 +1905,7 @@
           <div class="unit-shadow"></div>
         </div>
 
-        <!-- 4. CAVALEIRO DA MORTE (DEATH KNIGHT) - CAVALO ESQUELÉTICO, CAPA VERMELHA, CAJADO COM ORBE VERDE E ANIMAÇÃO -->
+        <!-- 4. CAVALEIRO DA MORTE (DEATH KNIGHT) -->
         <div class="horde-unit u-dk fx-animated">
           <svg class="unit-sprite" width="112" height="104" viewBox="0 0 112 104" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -2166,40 +1926,31 @@
               </radialGradient>
             </defs>
 
-            <!-- Capa vermelha esvoaçante atrás -->
             <path class="dk-cape fx-animated" d="M48 30 Q20 34 6 58 Q22 60 32 54 Q18 66 12 74 L48 64 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.5"/>
 
-            <!-- Patas traseiras do cavalo esquelético -->
             <g class="limb-leg-back fx-animated">
               <path d="M32 68 L25 91 L30 92 L37 68 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>
               <path d="M41 68 L36 91 L41 92 L46 68 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4"/>
             </g>
 
-            <!-- Patas dianteiras do cavalo esquelético -->
             <g class="limb-leg-front fx-animated">
               <path d="M66 68 L74 91 L79 91 L71 68 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
               <path d="M75 68 L84 90 L89 89 L80 68 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>
             </g>
 
-            <!-- Corpo do Cavalo + Cavaleiro -->
             <g class="body-torso fx-animated">
-              <!-- Corpo sombrio com costelas ósseas -->
               <ellipse cx="56" cy="62" rx="27" ry="13" fill="url(#dkHorseGrad)" stroke="#020617" stroke-width="1.7"/>
               <path d="M44 55 Q46 62 44 69 M50 54 Q52 62 50 70 M56 54 Q58 62 56 70 M62 55 Q64 62 62 69" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
 
-              <!-- Crânio do cavalo -->
               <path d="M77 54 L99 48 L103 58 L81 64 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
               <path d="M84 53 L80 42 L89 51 Z" fill="#fef3c7" stroke="#78350f" stroke-width="1.1"/>
               <circle cx="93" cy="54" r="2.4" fill="#ef4444"/>
 
-              <!-- Armadura sombria do Cavaleiro -->
               <path d="M46 32 L68 32 L66 54 L48 54 Z" fill="#1e293b" stroke="#020617" stroke-width="1.6"/>
               <path d="M46 32 L68 32 L67 39 L47 39 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.2"/>
-              <!-- Espinhos na ombreira -->
               <polygon points="48,32 45,22 52,31" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
               <polygon points="65,32 69,22 62,31" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
 
-              <!-- Elmo / Capuz do Cavaleiro -->
               <g class="head-group fx-animated">
                 <circle cx="58" cy="24" r="9.5" fill="#0f172a" stroke="#020617" stroke-width="1.5"/>
                 <path d="M49 23 Q58 10 68 23 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.2"/>
@@ -2207,12 +1958,9 @@
               </g>
             </g>
 
-            <!-- Braço erguendo o cajado com orbe verde brilhante -->
             <g class="limb-arm-front fx-animated">
               <path d="M64 38 L78 28 L82 34 L67 44 Z" fill="#1e293b" stroke="#020617" stroke-width="1.5"/>
-              <!-- Cajado -->
               <line x1="80" y1="14" x2="86" y2="58" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/>
-              <!-- Aura e orbe verde -->
               <circle cx="80" cy="12" r="12" fill="url(#felOrbGlow)"/>
               <circle cx="80" cy="12" r="5.5" fill="#4ade80" stroke="#14532d" stroke-width="1.3"/>
               <circle cx="78.5" cy="10.5" r="2" fill="#ffffff"/>
@@ -2221,7 +1969,9 @@
           <div class="unit-shadow"></div>
         </div>
 
-      </div>      <!-- Neve caindo -->
+      </div>
+
+      <!-- Neve caindo -->
       <div class="snowfall-container" id="snowfallContainer" aria-hidden="true"></div>
 
       <!-- 3 Catálogos -->
@@ -2276,6 +2026,13 @@
 
       <div class="emulator-frame-shell">
         <div id="dosEmulatorHost"></div>
+        <div id="wallpaperSplashOverlay" class="wallpaper-splash-overlay is-hidden" aria-hidden="true">
+          <img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
+        </div>
+        <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
+          <p class="tonton-bottom-loading-text">TONTON tá Carregando, espera 40 segundos...</p>
+        </div>
       </div>
     </section>
   </div>
@@ -2286,23 +2043,99 @@
         title: 'Warcraft 1: Orcs & Humans',
         romPath: 'MEMO/PC/warcraft.jsdos',
         dosExecutable: 'WAR.EXE',
-        type: 'dos'
+        type: 'dos',
+        wallpapers: ['imagens/Wallpaper3.jpeg', 'imagens/wallpaper4.jpeg']
       },
       wc2tod: {
         title: 'Warcraft II: Tides of Darkness',
         romPath: 'MEMO/PC/war2.jsdos',
         dosExecutable: 'war2.exe',
-        type: 'dos'
+        type: 'dos',
+        wallpapers: ['imagens/Wallpaper1.jpeg', 'imagens/wallpaper6.jpeg']
       },
       wc2bdp: {
         title: 'Warcraft II: Beyond the Dark Portal',
         romPath: 'MEMO/PC/War2Beyong.jsdos',
         dosExecutable: 'W2.EXE',
-        type: 'dos'
+        type: 'dos',
+        wallpapers: ['imagens/Wallpaper2.jpeg', 'imagens/wallpaper5.jpeg']
       }
     };
 
     let introStarted = false;
+    let splashTimers = [];
+
+    function clearWallpaperSplash() {
+      splashTimers.forEach((id) => clearTimeout(id));
+      splashTimers = [];
+
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const slideA = document.getElementById('splashWallpaperA');
+      const slideB = document.getElementById('splashWallpaperB');
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+
+      if (overlay) {
+        overlay.classList.add('is-hidden');
+      }
+      if (slideA) {
+        slideA.classList.remove('is-visible');
+        slideA.removeAttribute('src');
+      }
+      if (slideB) {
+        slideB.classList.remove('is-visible');
+        slideB.removeAttribute('src');
+      }
+      if (loadingBanner) {
+        loadingBanner.classList.add('is-hidden');
+      }
+    }
+
+    function startWallpaperSplash(wallpapers) {
+      clearWallpaperSplash();
+
+      const list = Array.isArray(wallpapers) && wallpapers.length >= 2 ? wallpapers : null;
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const slideA = document.getElementById('splashWallpaperA');
+      const slideB = document.getElementById('splashWallpaperB');
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+
+      if (loadingBanner) {
+        loadingBanner.classList.remove('is-hidden');
+      }
+
+      if (!list || !overlay || !slideA || !slideB) return;
+
+      const preloadA = new Image();
+      const preloadB = new Image();
+      preloadA.src = list[0];
+      preloadB.src = list[1];
+
+      slideA.src = list[0];
+      slideB.src = list[1];
+      slideA.classList.remove('is-visible');
+      slideB.classList.remove('is-visible');
+      overlay.classList.remove('is-hidden');
+
+      splashTimers.push(setTimeout(() => {
+        slideA.classList.add('is-visible');
+      }, 50));
+
+      splashTimers.push(setTimeout(() => {
+        slideB.classList.add('is-visible');
+        slideA.classList.remove('is-visible');
+      }, 12000));
+
+      splashTimers.push(setTimeout(() => {
+        slideB.classList.remove('is-visible');
+        overlay.classList.add('is-hidden');
+      }, 24000));
+
+      splashTimers.push(setTimeout(() => {
+        if (loadingBanner) {
+          loadingBanner.classList.add('is-hidden');
+        }
+      }, 40000));
+    }
 
     function startIntroAndCloseModal() {
       const overlay = document.getElementById('introModalOverlay');
@@ -2438,6 +2271,7 @@
       mainWrapper.classList.add('hidden-stage');
       emuWrapper.classList.remove('hidden-stage');
       fitEmulatorViewport1280();
+      startWallpaperSplash(gameObj.wallpapers);
 
       const absoluteBundleUrl = new URL(gameObj.romPath, window.location.href).href;
       const jsDosCss = 'https://br.cdn.dos.zone/js-dos/latest/js-dos.css';
@@ -2520,6 +2354,8 @@
     }
 
     function returnToMainScreen() {
+      clearWallpaperSplash();
+
       const mainWrapper = document.getElementById('mainStageWrapper');
       const emuWrapper = document.getElementById('emulatorStageWrapper');
       const hostEl = document.getElementById('dosEmulatorHost');
