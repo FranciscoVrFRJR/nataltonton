@@ -2031,7 +2031,7 @@
           <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
         </div>
         <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
-          <p class="tonton-bottom-loading-text">TONTON tá Carregando, espera 40 segundos...</p>
+          <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 40 segundos...</p>
         </div>
       </div>
     </section>
@@ -2064,6 +2064,11 @@
 
     let introStarted = false;
     let splashTimers = [];
+    let currentGameSessionId = 0;
+
+    function hideWallpaperSplashOnGameStart() {
+      clearWallpaperSplash();
+    }
 
     function clearWallpaperSplash() {
       splashTimers.forEach((id) => clearTimeout(id));
@@ -2258,7 +2263,17 @@
       }
     }
 
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'WarcraftGameStarted' && data.sessionId === currentGameSessionId) {
+        hideWallpaperSplashOnGameStart();
+      }
+    });
+
     function openWarcraftGame(gameKey) {
+      currentGameSessionId += 1;
+      const activeSessionId = currentGameSessionId;
       const gameObj = WARCRAFT_GAMES[gameKey] || WARCRAFT_GAMES.wc2tod;
       const mainWrapper = document.getElementById('mainStageWrapper');
       const emuWrapper = document.getElementById('emulatorStageWrapper');
@@ -2309,7 +2324,31 @@
           <script>
             (function () {
               const bundleUrl = ${JSON.stringify(absoluteBundleUrl)};
+              const sessionId = ${JSON.stringify(activeSessionId)};
               const targetEl = document.getElementById('jsdosScreen');
+              let gameStartedSent = false;
+
+              function notifyGameStarted() {
+                if (gameStartedSent) return;
+                gameStartedSent = true;
+                try {
+                  window.parent.postMessage({ type: 'WarcraftGameStarted', sessionId: sessionId }, '*');
+                } catch (e) {}
+              }
+
+              // Observa quando o canvas do jogo surge e ganha dimensões ativas
+              const canvasObserver = new MutationObserver(function () {
+                const canvases = document.querySelectorAll('canvas');
+                for (let i = 0; i < canvases.length; i++) {
+                  const c = canvases[i];
+                  if (c.width > 160 && c.height > 100) {
+                    setTimeout(notifyGameStarted, 400);
+                    canvasObserver.disconnect();
+                    break;
+                  }
+                }
+              });
+              canvasObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
 
               function initPlayer() {
                 if (typeof window.Dos === 'function') {
@@ -2320,11 +2359,14 @@
                       onEvent: function (event) {
                         if (event === 'ci-ready') {
                           try { window.focus(); } catch (e) {}
+                          setTimeout(notifyGameStarted, 600);
                         }
                       }
                     });
-                    if (res && typeof res.catch === 'function') {
-                      res.catch(function (err) {
+                    if (res && typeof res.then === 'function') {
+                      res.then(function () {
+                        setTimeout(notifyGameStarted, 600);
+                      }).catch(function (err) {
                         console.error('js-dos erro:', err);
                       });
                     }
@@ -2354,6 +2396,7 @@
     }
 
     function returnToMainScreen() {
+      currentGameSessionId += 1;
       clearWallpaperSplash();
 
       const mainWrapper = document.getElementById('mainStageWrapper');
