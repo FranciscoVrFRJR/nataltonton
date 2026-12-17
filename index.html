@@ -2,7 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#040b1c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Natal Warcraft" />
+  <link rel="apple-touch-icon" href="imagens/icon-192.png" />
   <title>Feliz NATAL TON TON! • Especial Warcraft (js-dos) (v13)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +42,96 @@
       background-color: var(--night-top);
       color: #f8fafc;
       font-family: 'Montserrat', sans-serif;
+    }
+
+/* =========================================================
+       MODO HORIZONTAL FORÇADO EM VERTICAL (DADOS MÓVEIS)
+       + MENSAGEM GRANDE ADAPTADA
+    ========================================================= */
+    html.force-landscape-mobile,
+    html.force-landscape-mobile body {
+      overflow: hidden !important;
+    }
+
+    html.force-landscape-mobile .stage-wrapper-1280 {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100dvh !important;
+      height: 100dvw !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      transform-origin: center center !important;
+    }
+
+    #mobileLandscapeAlertBanner {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      width: min(94vw, 720px);
+      background: linear-gradient(90deg, rgba(69, 10, 10, 0.96) 0%, rgba(15, 23, 42, 0.98) 50%, rgba(20, 83, 45, 0.96) 100%);
+      border: 2.5px solid #fbbf24;
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.45);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+      text-align: left;
+    }
+
+    html.force-landscape-mobile #mobileLandscapeAlertBanner {
+      display: flex;
+    }
+
+    .mobile-alert-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-alert-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .mobile-alert-title {
+      font-family: 'Cinzel', 'Montserrat', serif;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.2;
+      color: #fde047;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .mobile-alert-desc {
+      margin-top: 3px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .mobile-alert-close {
+      background: rgba(153, 27, 27, 0.9);
+      color: #fde047;
+      border: 1.5px solid #fbbf24;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* =========================================================
@@ -1273,6 +1370,17 @@
   </style>
 </head>
 <body>
+  <!-- Banner Grande de Orientação Horizontal nos Dados Móveis -->
+  <div id="mobileLandscapeAlertBanner" role="alert" aria-live="polite">
+    <div class="mobile-alert-content">
+      <span class="mobile-alert-icon" aria-hidden="true">📱↔️</span>
+      <div>
+        <div class="mobile-alert-title">Site Adaptado para Ficar na Horizontal</div>
+        <div class="mobile-alert-desc">Este site foi adaptado para ficar na horizontal nos dados móveis — gire o aparelho ou use a visualização deitada.</div>
+      </div>
+    </div>
+    <button type="button" class="mobile-alert-close" onclick="dismissMobileOrientationAlert()" aria-label="Fechar aviso">OK</button>
+  </div>
 
   <!-- Áudio de introdução na raiz junto com index.html -->
   <audio id="introMusic" src="intro.mp3" preload="auto" loop></audio>
@@ -2210,20 +2318,63 @@
       }
     }
 
+    let mobileAlertDismissed = false;
+
+    function dismissMobileOrientationAlert() {
+      mobileAlertDismissed = true;
+      const banner = document.getElementById('mobileLandscapeAlertBanner');
+      if (banner) {
+        banner.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    function isMobileDataOrTouchDevice() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const isCellular = Boolean(conn && (conn.type === 'cellular' || conn.effectiveType === '2g' || conn.effectiveType === '3g' || conn.effectiveType === '4g'));
+      const isTouchOrSmall = window.matchMedia('(max-width: 1024px)').matches || ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      return isCellular || isTouchOrSmall;
+    }
+
+    function syncMobileLandscapeLock() {
+      const isPortrait = window.innerHeight > window.innerWidth;
+      const shouldForce = isMobileDataOrTouchDevice() && isPortrait;
+      document.documentElement.classList.toggle('force-landscape-mobile', shouldForce);
+
+      const banner = document.getElementById('mobileLandscapeAlertBanner');
+      if (banner) {
+        if (shouldForce && !mobileAlertDismissed) {
+          banner.style.removeProperty('display');
+        } else if (!shouldForce) {
+          banner.style.setProperty('display', 'none', 'important');
+        }
+      }
+
+      if (shouldForce && screen.orientation && typeof screen.orientation.lock === 'function') {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }
+
+    function getEffectiveViewportSize() {
+      const rotated = document.documentElement.classList.contains('force-landscape-mobile');
+      const rawW = window.innerWidth || document.documentElement.clientWidth || 1280;
+      const rawH = window.innerHeight || document.documentElement.clientHeight || 720;
+      return rotated ? { vw: rawH, vh: rawW } : { vw: rawW, vh: rawH };
+    }
+
     function fitArcadeStageToViewport() {
+      syncMobileLandscapeLock();
       const stage = document.getElementById('arcadeViewport1280');
       if (!stage) return;
-      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-      const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+      const { vw, vh } = getEffectiveViewportSize();
       const scale = Math.min(vw / 1280, vh / 720);
       stage.style.transform = `scale(${scale})`;
     }
 
     function fitEmulatorViewport1280() {
+      syncMobileLandscapeLock();
       const emuStage = document.getElementById('emulatorViewport1280');
       if (!emuStage) return;
-      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-      const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+      const { vw, vh } = getEffectiveViewportSize();
       const scale = Math.min(vw / 1280, vh / 720);
       emuStage.style.transform = `scale(${scale})`;
     }
@@ -2403,6 +2554,14 @@
     createSnowflakes();
     fitArcadeStageToViewport();
     fitEmulatorViewport1280();
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => reg.update().catch(() => {}))
+          .catch((err) => console.warn('Falha ao registrar Service Worker:', err));
+      });
+    }
   </script>
 </body>
 </html>
