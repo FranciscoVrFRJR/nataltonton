@@ -1020,6 +1020,17 @@
         0 0 36px rgba(220, 38, 38, 0.35);
     }
 
+    .catalog-card.is-keyboard-selected,
+    .catalog-card:focus-visible {
+      outline: none;
+      transform: translateY(-6px) scale(1.025);
+      border-color: #fef08a;
+      box-shadow:
+        0 22px 42px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(254, 240, 138, 0.85),
+        0 0 44px rgba(220, 38, 38, 0.55);
+    }
+
     .catalog-thumb-wrap {
       width: 100%;
       height: 395px;
@@ -1976,7 +1987,7 @@
 
       <!-- 3 Catálogos -->
       <section class="bottom-catalog-row" aria-label="Catálogo de Jogos Warcraft">
-        <button type="button" class="catalog-card" onclick="openWarcraftGame('wc1')">
+        <button type="button" class="catalog-card" data-game-key="wc1" onclick="openWarcraftGame('wc1')">
           <div class="catalog-thumb-wrap">
             <img src="imagens/warcraft-1.jpg" alt="Warcraft 1 - Orcs & Humans" />
           </div>
@@ -1986,7 +1997,7 @@
           </div>
         </button>
 
-        <button type="button" class="catalog-card" onclick="openWarcraftGame('wc2tod')">
+        <button type="button" class="catalog-card" data-game-key="wc2tod" onclick="openWarcraftGame('wc2tod')">
           <div class="catalog-thumb-wrap">
             <img src="imagens/warcraft-2-tod.jpg" alt="Warcraft II: Tides of Darkness" />
           </div>
@@ -1996,7 +2007,7 @@
           </div>
         </button>
 
-        <button type="button" class="catalog-card" onclick="openWarcraftGame('wc2bdp')">
+        <button type="button" class="catalog-card" data-game-key="wc2bdp" onclick="openWarcraftGame('wc2bdp')">
           <div class="catalog-thumb-wrap">
             <img src="imagens/warcraft-2-bdp.jpg" alt="Warcraft II: Beyond the Dark Portal" />
           </div>
@@ -2031,7 +2042,7 @@
           <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
         </div>
         <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
-          <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 40 segundos...</p>
+          <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 2 minutos....</p>
         </div>
       </div>
     </section>
@@ -2272,6 +2283,7 @@
     });
 
     function openWarcraftGame(gameKey) {
+      backspaceExitTriggered = false;
       currentGameSessionId += 1;
       const activeSessionId = currentGameSessionId;
       const gameObj = WARCRAFT_GAMES[gameKey] || WARCRAFT_GAMES.wc2tod;
@@ -2396,6 +2408,7 @@
     }
 
     function returnToMainScreen() {
+      backspaceExitTriggered = true;
       currentGameSessionId += 1;
       clearWallpaperSplash();
 
@@ -2433,6 +2446,159 @@
     createSnowflakes();
     fitArcadeStageToViewport();
     fitEmulatorViewport1280();
+
+
+    // =========================================================
+    // NAVEGAÇÃO POR TECLADO:
+    // - Enter no modal inicial -> aciona .intro-ok-btn
+    // - Setas (Esquerda/Direita/Cima/Baixo) -> seleciona o jogo
+    // - Enter na seleção -> entra na tela do jogo
+    // - 1x Backspace na tela do jogo -> clica em .back-to-main-btn
+    // =========================================================
+    let selectedCatalogIndex = 0;
+    let backspaceExitTriggered = false;
+
+    function isIntroModalVisible() {
+      const overlay = document.getElementById('introModalOverlay');
+      return Boolean(overlay && !overlay.classList.contains('hidden-modal'));
+    }
+
+    function isEmulatorScreenActive() {
+      const emuWrapper = document.getElementById('emulatorStageWrapper');
+      return Boolean(emuWrapper && !emuWrapper.classList.contains('hidden-stage'));
+    }
+
+    function getCatalogCards() {
+      return Array.from(document.querySelectorAll('#arcadeViewport1280 .bottom-catalog-row .catalog-card'));
+    }
+
+    function updateCatalogSelection(newIndex, shouldFocus = false) {
+      const cards = getCatalogCards();
+      if (!cards.length) return;
+      const total = cards.length;
+      selectedCatalogIndex = ((newIndex % total) + total) % total;
+
+      cards.forEach((card, idx) => {
+        const isSelected = idx === selectedCatalogIndex;
+        card.classList.toggle('is-keyboard-selected', isSelected);
+        card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      });
+
+      if (shouldFocus && !isIntroModalVisible() && !isEmulatorScreenActive()) {
+        try {
+          cards[selectedCatalogIndex].focus({ preventScroll: true });
+        } catch (e) {}
+      }
+    }
+
+    function triggerIntroOkButton() {
+      const okBtn = document.querySelector('#introModalOverlay .intro-ok-btn');
+      if (okBtn) {
+        okBtn.click();
+      } else {
+        startIntroAndCloseModal();
+      }
+      setTimeout(() => {
+        updateCatalogSelection(selectedCatalogIndex, true);
+      }, 60);
+    }
+
+    function openSelectedCatalogGame() {
+      const cards = getCatalogCards();
+      if (!cards.length) return;
+      const targetCard = cards[selectedCatalogIndex] || cards[0];
+      const gameKey = targetCard.getAttribute('data-game-key');
+      if (gameKey) {
+        openWarcraftGame(gameKey);
+      } else {
+        targetCard.click();
+      }
+    }
+
+    function triggerBackToMainButton() {
+      if (backspaceExitTriggered) return;
+      backspaceExitTriggered = true;
+      const backBtn = document.querySelector('#emulatorStageWrapper .back-to-main-btn');
+      if (backBtn) {
+        backBtn.click();
+      } else {
+        returnToMainScreen();
+      }
+      setTimeout(() => {
+        updateCatalogSelection(selectedCatalogIndex, true);
+      }, 60);
+    }
+
+    function handleGlobalKeyDown(event) {
+      if (!event) return;
+      const key = event.key;
+
+      // 1) Se estiver na tela do jogo: 1x Backspace sai e clica no botão voltar
+      if (isEmulatorScreenActive()) {
+        if (key === 'Backspace') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!event.repeat) {
+            triggerBackToMainButton();
+          }
+        }
+        return;
+      }
+
+      // 2) Se o modal inicial estiver aberto: Enter aciona o botão .intro-ok-btn
+      if (isIntroModalVisible()) {
+        if (key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!event.repeat) {
+            triggerIntroOkButton();
+          }
+        }
+        return;
+      }
+
+      // 3) Tela principal visível: setas selecionam o jogo e Enter abre o jogo
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        event.preventDefault();
+        updateCatalogSelection(selectedCatalogIndex + 1, true);
+        return;
+      }
+
+      if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        event.preventDefault();
+        updateCatalogSelection(selectedCatalogIndex - 1, true);
+        return;
+      }
+
+      if (key === 'Enter') {
+        event.preventDefault();
+        if (!event.repeat) {
+          openSelectedCatalogGame();
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleGlobalKeyDown, true);
+
+    // Sincroniza seleção quando o usuário passa o mouse ou foca um card
+    function initCatalogKeyboardNav() {
+      const cards = getCatalogCards();
+      cards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          updateCatalogSelection(idx, false);
+        });
+        card.addEventListener('focus', () => {
+          updateCatalogSelection(idx, false);
+        });
+      });
+      updateCatalogSelection(0, false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCatalogKeyboardNav, { once: true });
+    } else {
+      initCatalogKeyboardNav();
+    }
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
