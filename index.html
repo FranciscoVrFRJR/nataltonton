@@ -2081,9 +2081,17 @@
       clearWallpaperSplash();
     }
 
+    let splashCycleInterval = null;
+    let activeSplashSessionId = 0;
+
     function clearWallpaperSplash() {
       splashTimers.forEach((id) => clearTimeout(id));
       splashTimers = [];
+      if (splashCycleInterval !== null) {
+        clearInterval(splashCycleInterval);
+        splashCycleInterval = null;
+      }
+      activeSplashSessionId = 0;
 
       const overlay = document.getElementById('wallpaperSplashOverlay');
       const slideA = document.getElementById('splashWallpaperA');
@@ -2106,10 +2114,14 @@
       }
     }
 
-    function startWallpaperSplash(wallpapers) {
+    function startWallpaperSplash(wallpapers, sessionId) {
       clearWallpaperSplash();
 
-      const list = Array.isArray(wallpapers) && wallpapers.length >= 2 ? wallpapers : null;
+      const expectedSessionId = Number(sessionId) || currentGameSessionId;
+      activeSplashSessionId = expectedSessionId;
+
+      // Usa exclusivamente apenas os 2 wallpapers do jogo selecionado (sem interferir nos outros)
+      const pair = Array.isArray(wallpapers) ? wallpapers.slice(0, 2) : [];
       const overlay = document.getElementById('wallpaperSplashOverlay');
       const slideA = document.getElementById('splashWallpaperA');
       const slideB = document.getElementById('splashWallpaperB');
@@ -2119,38 +2131,47 @@
         loadingBanner.classList.remove('is-hidden');
       }
 
-      if (!list || !overlay || !slideA || !slideB) return;
+      if (pair.length < 2 || !overlay || !slideA || !slideB) return;
 
       const preloadA = new Image();
       const preloadB = new Image();
-      preloadA.src = list[0];
-      preloadB.src = list[1];
+      preloadA.src = pair[0];
+      preloadB.src = pair[1];
 
-      slideA.src = list[0];
-      slideB.src = list[1];
+      slideA.src = pair[0];
+      slideB.src = pair[1];
       slideA.classList.remove('is-visible');
       slideB.classList.remove('is-visible');
       overlay.classList.remove('is-hidden');
 
+      let showFirst = true;
+
+      const applySlideState = (useFirst) => {
+        if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) {
+          return;
+        }
+        if (useFirst) {
+          slideA.classList.add('is-visible');
+          slideB.classList.remove('is-visible');
+        } else {
+          slideB.classList.add('is-visible');
+          slideA.classList.remove('is-visible');
+        }
+      };
+
       splashTimers.push(setTimeout(() => {
-        slideA.classList.add('is-visible');
+        applySlideState(true);
       }, 50));
 
-      splashTimers.push(setTimeout(() => {
-        slideB.classList.add('is-visible');
-        slideA.classList.remove('is-visible');
-      }, 12000));
-
-      splashTimers.push(setTimeout(() => {
-        slideB.classList.remove('is-visible');
-        overlay.classList.add('is-hidden');
-      }, 24000));
-
-      splashTimers.push(setTimeout(() => {
-        if (loadingBanner) {
-          loadingBanner.classList.add('is-hidden');
+      // Transição contínua entre os 2 wallpapers até o início real do jogo
+      splashCycleInterval = setInterval(() => {
+        if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) {
+          clearWallpaperSplash();
+          return;
         }
-      }, 40000));
+        showFirst = !showFirst;
+        applySlideState(showFirst);
+      }, 8000);
     }
 
     function startIntroAndCloseModal() {
@@ -2298,7 +2319,7 @@
       mainWrapper.classList.add('hidden-stage');
       emuWrapper.classList.remove('hidden-stage');
       fitEmulatorViewport1280();
-      startWallpaperSplash(gameObj.wallpapers);
+      startWallpaperSplash(gameObj.wallpapers, activeSessionId);
 
       const absoluteBundleUrl = new URL(gameObj.romPath, window.location.href).href;
       const jsDosCss = 'https://br.cdn.dos.zone/js-dos/latest/js-dos.css';
