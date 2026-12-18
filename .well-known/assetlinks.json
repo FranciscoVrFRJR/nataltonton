@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.nataltonton.warcraft",
+        "sha256_cert_fingerprints": ["B2:1A:D3:62:DF:8D:19:25:D4:A9:E5:ED:C3:23:1C:E6:F3:FD:37:0F:67:04:1F:06:C8:37:D8:07:FD:B1:6A:E3"]
+      }
+    }]
