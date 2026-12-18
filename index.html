@@ -1917,7 +1917,103 @@
                 e.preventDefault();
 
                 if (e.touches.length >= 2) {
-// ... existing code ... -->
+                  clearPanKeys();
+                  resetKnob();
+                  primaryTouch = null;
+                  twoFingerDown = true;
+                  twoFingerStartTime = performance.now();
+                  twoFingerMoved = false;
+                  rightClickFired = false;
+                  return;
+                }
+
+                const rect = analogBase.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const t = e.changedTouches[0];
+
+                layer.classList.add('is-active');
+                primaryTouch = {
+                  id: t.identifier,
+                  startX: t.clientX,
+                  startY: t.clientY,
+                  centerX,
+                  centerY,
+                  startTime: performance.now(),
+                  moved: false
+                };
+
+                setKnobOffset(t.clientX - centerX, t.clientY - centerY);
+              }, { passive: false });
+
+              layer.addEventListener('touchmove', (e) => {
+                if (!enabled) return;
+                e.preventDefault();
+
+                if (twoFingerDown && e.touches.length >= 2) {
+                  twoFingerMoved = true;
+                  return;
+                }
+
+                if (!primaryTouch) return;
+                const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
+                if (!t) return;
+
+                const dxFromStart = t.clientX - primaryTouch.startX;
+                const dyFromStart = t.clientY - primaryTouch.startY;
+                if (Math.hypot(dxFromStart, dyFromStart) > TAP_MAX_DIST) {
+                  primaryTouch.moved = true;
+                }
+
+                const dx = t.clientX - primaryTouch.centerX;
+                const dy = t.clientY - primaryTouch.centerY;
+                setKnobOffset(dx, dy);
+
+                sendKey('ArrowLeft',  dx < -DEADZONE);
+                sendKey('ArrowRight', dx >  DEADZONE);
+                sendKey('ArrowUp',    dy < -DEADZONE);
+                sendKey('ArrowDown',  dy >  DEADZONE);
+              }, { passive: false });
+
+              function onTouchEndOrCancel(e) {
+                if (!enabled) return;
+                e.preventDefault();
+
+                if (twoFingerDown) {
+                  if (e.touches.length === 0) {
+                    const elapsed = performance.now() - twoFingerStartTime;
+                    if (!rightClickFired && (!twoFingerMoved || elapsed < 350)) {
+                      const t = e.changedTouches[0];
+                      if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
+                      rightClickFired = true;
+                    }
+                    twoFingerDown = false;
+                    resetKnob();
+                  }
+                  return;
+                }
+
+                if (!primaryTouch) return;
+                const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
+                if (!ended) return;
+
+                const elapsed = performance.now() - primaryTouch.startTime;
+                const wasTap = !primaryTouch.moved && elapsed <= TAP_MAX_MS;
+                const x = ended.clientX;
+                const y = ended.clientY;
+
+                clearPanKeys();
+                resetKnob();
+                primaryTouch = null;
+
+                if (wasTap) {
+                  sendMouseButton(x, y, 0, false);
+                }
+              }
+
+              layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
+              layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
+
               // Double-tap (2 toques rápidos) no canvas do jogo = botão direito do mouse
               const screenEl = document.getElementById('jsdosScreen');
               if (screenEl) {
@@ -1986,7 +2082,7 @@
       hostEl.innerHTML = '';
       const iframe = document.createElement('iframe');
       iframe.id = 'jsdos-warcraft-frame';
-      iframe.allow = 'autoplay; fullscreen; gamepad; pointer-lock';
+      iframe.allow = 'autoplay; fullscreen; gamepad';
       iframe.srcdoc = iframeHtml;
       hostEl.appendChild(iframe);
     }
