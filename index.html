@@ -2598,6 +2598,234 @@
               }
             })();
           <\/script>
+
+          <style>
+            html, body, #jsdosScreen, canvas {
+              touch-action: none !important;
+              -webkit-user-select: none;
+              user-select: none;
+            }
+            #wargusTouchLayer {
+              position: fixed;
+              inset: 0;
+              z-index: 9990;
+              background: transparent;
+              touch-action: none;
+            }
+            #wargusTouchToggle {
+              position: fixed;
+              bottom: 10px;
+              left: 10px;
+              z-index: 9995;
+              padding: 6px 10px;
+              border-radius: 8px;
+              border: 1px solid rgba(251, 191, 36, 0.85);
+              background: rgba(15, 23, 42, 0.86);
+              color: #fde047;
+              font-family: sans-serif;
+              font-size: 11px;
+              font-weight: 700;
+              cursor: pointer;
+              touch-action: manipulation;
+            }
+          </style>
+          <div id="wargusTouchLayer" aria-hidden="true"></div>
+          <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
+          <script>
+            (function () {
+              const layer = document.getElementById('wargusTouchLayer');
+              const toggleBtn = document.getElementById('wargusTouchToggle');
+              if (!layer || !toggleBtn) return;
+
+              let enabled = true;
+              const DEADZONE = 16;
+              const TAP_MAX_DIST = 12;
+              const TAP_MAX_MS = 240;
+
+              let activeKeys = new Set();
+              let primaryTouch = null;
+              let twoFingerDown = false;
+              let twoFingerStartTime = 0;
+              let twoFingerMoved = false;
+              let rightClickFired = false;
+
+              const KEY_MAP = {
+                ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
+                ArrowDown:  { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
+                ArrowLeft:  { key: 'ArrowLeft',  code: 'ArrowLeft',  keyCode: 37 },
+                ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
+              };
+
+              function getCanvasTarget() {
+                const canvases = Array.from(document.querySelectorAll('canvas'));
+                return canvases.find(c => c.width > 160 && c.height > 100) || canvases[0] || document.body;
+              }
+
+              function sendKey(name, isDown) {
+                const spec = KEY_MAP[name];
+                if (!spec) return;
+                if (isDown && activeKeys.has(name)) return;
+                if (!isDown && !activeKeys.has(name)) return;
+
+                if (isDown) activeKeys.add(name);
+                else activeKeys.delete(name);
+
+                const evInit = {
+                  key: spec.key,
+                  code: spec.code,
+                  keyCode: spec.keyCode,
+                  which: spec.keyCode,
+                  bubbles: true,
+                  cancelable: true
+                };
+                const type = isDown ? 'keydown' : 'keyup';
+                window.dispatchEvent(new KeyboardEvent(type, evInit));
+                document.dispatchEvent(new KeyboardEvent(type, evInit));
+                const target = getCanvasTarget();
+                if (target && target.dispatchEvent) {
+                  target.dispatchEvent(new KeyboardEvent(type, evInit));
+                }
+              }
+
+              function clearPanKeys() {
+                ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false));
+              }
+
+              function sendMouseButton(clientX, clientY, button, isRight) {
+                const target = getCanvasTarget();
+                if (!target || !target.dispatchEvent) return;
+                const buttons = isRight ? 2 : 1;
+                const common = {
+                  clientX,
+                  clientY,
+                  button,
+                  buttons,
+                  bubbles: true,
+                  cancelable: true,
+                  view: window
+                };
+                target.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
+                target.dispatchEvent(new MouseEvent('mousedown', common));
+                setTimeout(() => {
+                  target.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
+                  if (isRight) {
+                    target.dispatchEvent(new MouseEvent('contextmenu', common));
+                  } else {
+                    target.dispatchEvent(new MouseEvent('click', { ...common, buttons: 0 }));
+                  }
+                }, 35);
+              }
+
+              function setLayerEnabled(state) {
+                enabled = state;
+                clearPanKeys();
+                layer.style.pointerEvents = enabled ? 'auto' : 'none';
+                layer.style.display = enabled ? 'block' : 'none';
+                toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
+              }
+
+              toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setLayerEnabled(!enabled);
+              });
+
+              const uiObserver = new MutationObserver(() => {
+                const menuOpen = Boolean(
+                  document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]')
+                );
+                if (menuOpen && enabled) {
+                  setLayerEnabled(false);
+                }
+              });
+              uiObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+
+              layer.addEventListener('touchstart', (e) => {
+                if (!enabled) return;
+                e.preventDefault();
+
+                if (e.touches.length >= 2) {
+                  clearPanKeys();
+                  primaryTouch = null;
+                  twoFingerDown = true;
+                  twoFingerStartTime = performance.now();
+                  twoFingerMoved = false;
+                  rightClickFired = false;
+                  return;
+                }
+
+                const t = e.changedTouches[0];
+                primaryTouch = {
+                  id: t.identifier,
+                  startX: t.clientX,
+                  startY: t.clientY,
+                  startTime: performance.now(),
+                  moved: false
+                };
+              }, { passive: false });
+
+              layer.addEventListener('touchmove', (e) => {
+                if (!enabled) return;
+                e.preventDefault();
+
+                if (twoFingerDown && e.touches.length >= 2) {
+                  twoFingerMoved = true;
+                  return;
+                }
+
+                if (!primaryTouch) return;
+                const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
+                if (!t) return;
+
+                const dx = t.clientX - primaryTouch.startX;
+                const dy = t.clientY - primaryTouch.startY;
+                if (Math.hypot(dx, dy) > TAP_MAX_DIST) {
+                  primaryTouch.moved = true;
+                }
+
+                sendKey('ArrowLeft',  dx < -DEADZONE);
+                sendKey('ArrowRight', dx >  DEADZONE);
+                sendKey('ArrowUp',    dy < -DEADZONE);
+                sendKey('ArrowDown',  dy >  DEADZONE);
+              }, { passive: false });
+
+              function onTouchEndOrCancel(e) {
+                if (!enabled) return;
+                e.preventDefault();
+
+                if (twoFingerDown) {
+                  if (e.touches.length === 0) {
+                    const elapsed = performance.now() - twoFingerStartTime;
+                    if (!rightClickFired && (!twoFingerMoved || elapsed < 350)) {
+                      const t = e.changedTouches[0];
+                      if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
+                      rightClickFired = true;
+                    }
+                    twoFingerDown = false;
+                  }
+                  return;
+                }
+
+                if (!primaryTouch) return;
+                const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
+                if (!ended) return;
+
+                const elapsed = performance.now() - primaryTouch.startTime;
+                const wasTap = !primaryTouch.moved && elapsed <= TAP_MAX_MS;
+                const x = ended.clientX;
+                const y = ended.clientY;
+
+                clearPanKeys();
+                primaryTouch = null;
+
+                if (wasTap) {
+                  sendMouseButton(x, y, 0, false);
+                }
+              }
+
+              layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
+              layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
+            })();
+          <\/script>
         </body>
         </html>
       `;
@@ -2818,225 +3046,6 @@
   </script>
 
 
-<style>
-  html, body, #jsdosScreen, canvas {
-    touch-action: none !important;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-
-  #wargusTouchLayer {
-    position: fixed;
-    inset: 0;
-    z-index: 9990;
-    background: transparent;
-    touch-action: none;
-  }
-
-  #wargusTouchToggle {
-    position: fixed;
-    bottom: 10px;
-    left: 10px;
-    z-index: 9995;
-    padding: 6px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(251, 191, 36, 0.85);
-    background: rgba(15, 23, 42, 0.82);
-    color: #fde047;
-    font-family: sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-</style>
-
-<div id="wargusTouchLayer" aria-hidden="true"></div>
-<button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
-
-<script>
-(function () {
-  const layer = document.getElementById('wargusTouchLayer');
-  const toggleBtn = document.getElementById('wargusTouchToggle');
-  if (!layer || !toggleBtn) return;
-
-  let enabled = true;
-  const DEADZONE = 16; // px de arraste para começar a rolar o mapa
-  const TAP_MAX_DIST = 12;
-  const TAP_MAX_MS = 240;
-
-  let activeKeys = new Set();
-  let primaryTouch = null;
-  let twoFingerDown = false;
-  let twoFingerStartTime = 0;
-  let twoFingerMoved = false;
-  let rightClickFired = false;
-
-  const KEY_MAP = {
-    ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
-    ArrowDown:  { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
-    ArrowLeft:  { key: 'ArrowLeft',  code: 'ArrowLeft',  keyCode: 37 },
-    ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
-  };
-
-  function getCanvasTarget() {
-    const canvases = Array.from(document.querySelectorAll('canvas'));
-    return canvases.find(c => c.width > 160 && c.height > 100) || canvases[0] || document.body;
-  }
-
-  function sendKey(name, isDown) {
-    const spec = KEY_MAP[name];
-    if (!spec) return;
-    if (isDown && activeKeys.has(name)) return;
-    if (!isDown && !activeKeys.has(name)) return;
-
-    if (isDown) activeKeys.add(name);
-    else activeKeys.delete(name);
-
-    const evInit = {
-      key: spec.key,
-      code: spec.code,
-      keyCode: spec.keyCode,
-      which: spec.keyCode,
-      bubbles: true,
-      cancelable: true
-    };
-    const type = isDown ? 'keydown' : 'keyup';
-    window.dispatchEvent(new KeyboardEvent(type, evInit));
-    document.dispatchEvent(new KeyboardEvent(type, evInit));
-    const target = getCanvasTarget();
-    if (target && target.dispatchEvent) {
-      target.dispatchEvent(new KeyboardEvent(type, evInit));
-    }
-  }
-
-  function clearPanKeys() {
-    ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false));
-  }
-
-  function sendMouseButton(clientX, clientY, button, isRight) {
-    const target = getCanvasTarget();
-    if (!target || !target.dispatchEvent) return;
-    const buttons = isRight ? 2 : 1;
-    const common = {
-      clientX,
-      clientY,
-      button,
-      buttons,
-      bubbles: true,
-      cancelable: true,
-      view: window
-    };
-    target.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
-    target.dispatchEvent(new MouseEvent('mousedown', common));
-    setTimeout(() => {
-      target.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
-      if (isRight) {
-        target.dispatchEvent(new MouseEvent('contextmenu', common));
-      } else {
-        target.dispatchEvent(new MouseEvent('click', { ...common, buttons: 0 }));
-      }
-    }, 35);
-  }
-
-  toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    enabled = !enabled;
-    clearPanKeys();
-    layer.style.pointerEvents = enabled ? 'auto' : 'none';
-    layer.style.display = enabled ? 'block' : 'none';
-    toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
-  });
-
-  layer.addEventListener('touchstart', (e) => {
-    if (!enabled) return;
-    e.preventDefault();
-
-    if (e.touches.length >= 2) {
-      // 2 dedos: cancela rolagem de 1 dedo e prepara clique direito
-      clearPanKeys();
-      primaryTouch = null;
-      twoFingerDown = true;
-      twoFingerStartTime = performance.now();
-      twoFingerMoved = false;
-      rightClickFired = false;
-      return;
-    }
-
-    const t = e.changedTouches[0];
-    primaryTouch = {
-      id: t.identifier,
-      startX: t.clientX,
-      startY: t.clientY,
-      startTime: performance.now(),
-      moved: false
-    };
-  }, { passive: false });
-
-  layer.addEventListener('touchmove', (e) => {
-    if (!enabled) return;
-    e.preventDefault();
-
-    if (twoFingerDown && e.touches.length >= 2) {
-      twoFingerMoved = true;
-      return;
-    }
-
-    if (!primaryTouch) return;
-    const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
-    if (!t) return;
-
-    const dx = t.clientX - primaryTouch.startX;
-    const dy = t.clientY - primaryTouch.startY;
-    if (Math.hypot(dx, dy) > TAP_MAX_DIST) {
-      primaryTouch.moved = true;
-    }
-
-    // Mapeia arraste para setas do teclado (estilo Wargus)
-    sendKey('ArrowLeft',  dx < -DEADZONE);
-    sendKey('ArrowRight', dx >  DEADZONE);
-    sendKey('ArrowUp',    dy < -DEADZONE);
-    sendKey('ArrowDown',  dy >  DEADZONE);
-  }, { passive: false });
-
-  function onTouchEndOrCancel(e) {
-    if (!enabled) return;
-    e.preventDefault();
-
-    if (twoFingerDown) {
-      if (e.touches.length === 0) {
-        const elapsed = performance.now() - twoFingerStartTime;
-        if (!rightClickFired && (!twoFingerMoved || elapsed < 350)) {
-          const t = e.changedTouches[0];
-          if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
-          rightClickFired = true;
-        }
-        twoFingerDown = false;
-      }
-      return;
-    }
-
-    if (!primaryTouch) return;
-    const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
-    if (!ended) return;
-
-    const elapsed = performance.now() - primaryTouch.startTime;
-    const wasTap = !primaryTouch.moved && elapsed <= TAP_MAX_MS;
-    const x = ended.clientX;
-    const y = ended.clientY;
-
-    clearPanKeys();
-    primaryTouch = null;
-
-    if (wasTap) {
-      sendMouseButton(x, y, 0, false);
-    }
-  }
-
-  layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
-  layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
-})();
-</script>
 
 
 </body>
