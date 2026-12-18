@@ -980,18 +980,18 @@
     }
 
     :fullscreen, ::backdrop {
-      background: #020612 !important;
-    }
-
-    body.app-immersive-fullscreen .game-topbar {
+    body.app-immersive-fullscreen .game-topbar,
+    body.wargus-layout-fullscreen .game-topbar {
       display: none !important;
     }
 
-    body.app-immersive-fullscreen #emulatorViewport1280 {
+    body.app-immersive-fullscreen #emulatorViewport1280,
+    body.wargus-layout-fullscreen #emulatorViewport1280 {
       padding: 0 !important;
     }
 
-    body.app-immersive-fullscreen .emulator-frame-shell {
+    body.app-immersive-fullscreen .emulator-frame-shell,
+    body.wargus-layout-fullscreen .emulator-frame-shell {
       border: none !important;
       border-radius: 0 !important;
     }
@@ -1541,6 +1541,19 @@
       if (data.type === 'WargusTouchState') {
         document.body.classList.toggle('wargus-touch-off', !data.enabled);
       }
+      if (data.type === 'WargusLayoutFullscreen') {
+        const active = Boolean(data.enabled);
+        document.body.classList.toggle('wargus-layout-fullscreen', active);
+        if (active) {
+          requestAndroidFullscreen();
+        } else {
+          exitAndroidFullscreen();
+        }
+        setTimeout(() => {
+          fitArcadeStageToViewport();
+          fitEmulatorViewport1280();
+        }, 60);
+      }
     });
 
     function openWarcraftGame(gameKey) {
@@ -1629,6 +1642,26 @@
             #wargusTouchLayer.is-disabled {
               display: none !important;
             }
+            #wargusFullscreenBtn {
+              width: 200px;
+              margin-bottom: 10%;
+              padding: 9px 12px;
+              border-radius: 10px;
+              border: 1.5px solid rgba(251, 191, 36, 0.9);
+              background: linear-gradient(180deg, rgba(185, 28, 28, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+              color: #fef08a;
+              font-family: sans-serif;
+              font-size: 12px;
+              font-weight: 800;
+              letter-spacing: 0.4px;
+              cursor: pointer;
+              touch-action: manipulation;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+              flex-shrink: 0;
+            }
+            #wargusFullscreenBtn:active {
+              transform: scale(0.97);
+            }
             #wargusAnalogBase {
               position: relative;
               width: 200px;
@@ -1665,6 +1698,7 @@
               height: 100%;
               background: #000;
               overflow: hidden;
+              touch-action: none !important;
             }
             .jsdos, .wh-full, #jsdosScreen > div {
               width: 100% !important;
@@ -1696,6 +1730,7 @@
         <body>
           <div id="wargusLayoutRow">
             <div id="wargusTouchLayer" aria-label="Analógico Touch Wargus">
+              <button type="button" id="wargusFullscreenBtn" aria-pressed="false">⛶ Fullscreen</button>
               <div id="wargusAnalogBase">
                 <div id="wargusAnalogKnob" aria-hidden="true"></div>
               </div>
@@ -1773,9 +1808,11 @@
               const analogBase = document.getElementById('wargusAnalogBase');
               const knob = document.getElementById('wargusAnalogKnob');
               const toggleBtn = document.getElementById('wargusTouchToggle');
+              const fsBtn = document.getElementById('wargusFullscreenBtn');
               if (!layer || !analogBase || !knob || !toggleBtn) return;
 
               let enabled = true;
+              let layoutFullscreen = false;
               const MAX_KNOB_OFFSET = 56;
               const DEADZONE = 16;
               const TAP_MAX_DIST = 12;
@@ -1883,6 +1920,18 @@
                 e.stopPropagation();
                 setLayerEnabled(!enabled);
               });
+
+              if (fsBtn) {
+                fsBtn.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  layoutFullscreen = !layoutFullscreen;
+                  fsBtn.setAttribute('aria-pressed', layoutFullscreen ? 'true' : 'false');
+                  fsBtn.textContent = layoutFullscreen ? '🗗 Sair Fullscreen' : '⛶ Fullscreen';
+                  try {
+                    window.parent.postMessage({ type: 'WargusLayoutFullscreen', enabled: layoutFullscreen }, '*');
+                  } catch (err) {}
+                });
+              }
 
               const uiObserver = new MutationObserver(() => {
                 const menuOpen = Boolean(
@@ -1995,6 +2044,66 @@
 
               layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
               layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
+
+              // Double-tap (2 toques rápidos) no canvas do jogo = botão direito do mouse
+              const screenEl = document.getElementById('jsdosScreen');
+              if (screenEl) {
+                let lastTapTime = 0;
+                let lastTapX = 0;
+                let lastTapY = 0;
+                let tapMoved = false;
+                let suppressNextLeftClickTimer = null;
+                const DOUBLE_TAP_MAX_MS = 320;
+                const DOUBLE_TAP_MAX_DIST = 28;
+
+                screenEl.addEventListener('touchstart', (e) => {
+                  if (!enabled || e.touches.length !== 1) return;
+                  const t = e.touches[0];
+                  tapMoved = false;
+                  const now = performance.now();
+                  const dist = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY);
+
+                  if (lastTapTime > 0 && (now - lastTapTime) <= DOUBLE_TAP_MAX_MS && dist <= DOUBLE_TAP_MAX_DIST) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    lastTapTime = 0;
+                    sendMouseButton(t.clientX, t.clientY, 2, true);
+                    if (suppressNextLeftClickTimer) clearTimeout(suppressNextLeftClickTimer);
+                    suppressNextLeftClickTimer = setTimeout(() => {
+                      suppressNextLeftClickTimer = null;
+                    }, 360);
+                  }
+                }, { passive: false, capture: true });
+
+                screenEl.addEventListener('touchmove', (e) => {
+                  if (!enabled || e.touches.length !== 1) return;
+                  const t = e.touches[0];
+                  if (Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) > DOUBLE_TAP_MAX_DIST) {
+                    tapMoved = true;
+                  }
+                }, { passive: true, capture: true });
+
+                screenEl.addEventListener('touchend', (e) => {
+                  if (!enabled || e.changedTouches.length !== 1) return;
+                  const t = e.changedTouches[0];
+                  if (suppressNextLeftClickTimer) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                  }
+                  if (!tapMoved) {
+                    lastTapTime = performance.now();
+                    lastTapX = t.clientX;
+                    lastTapY = t.clientY;
+                  } else {
+                    lastTapTime = 0;
+                  }
+                }, { passive: false, capture: true });
+
+                screenEl.addEventListener('contextmenu', (e) => {
+                  if (enabled) e.preventDefault();
+                }, { capture: true });
+              }
             })();
           <\/script>
         </body>
@@ -2028,6 +2137,7 @@
       hostEl.innerHTML = '';
 
       document.body.classList.remove('app-immersive-fullscreen');
+      document.body.classList.remove('wargus-layout-fullscreen');
       emuWrapper.classList.add('hidden-stage');
       mainWrapper.classList.remove('hidden-stage');
 
