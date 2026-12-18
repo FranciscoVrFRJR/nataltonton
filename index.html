@@ -1811,100 +1811,58 @@
               const fsBtn = document.getElementById('wargusFullscreenBtn');
               if (!layer || !analogBase || !knob || !toggleBtn) return;
 
+              function isInsideFullscreenBtn(target) {
+                return Boolean(fsBtn && target && (target === fsBtn || fsBtn.contains(target)));
+              }
+
               let enabled = true;
               let layoutFullscreen = false;
               const MAX_KNOB_OFFSET = 56;
-              const DEADZONE = 16;
-              const TAP_MAX_DIST = 12;
-              const TAP_MAX_MS = 240;
-
-              let activeKeys = new Set();
-              let primaryTouch = null;
-              let twoFingerDown = false;
-              let twoFingerStartTime = 0;
-              let twoFingerMoved = false;
-              let rightClickFired = false;
-
-              const KEY_MAP = {
-                ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
-                ArrowDown:  { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
-                ArrowLeft:  { key: 'ArrowLeft',  code: 'ArrowLeft',  keyCode: 37 },
-                ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
-              };
-
-              function getCanvasTarget() {
-                const canvases = Array.from(document.querySelectorAll('canvas'));
-                return canvases.find(c => c.width > 160 && c.height > 100) || canvases[0] || document.body;
-              }
-
-              function setKnobOffset(dx, dy) {
-                const dist = Math.hypot(dx, dy);
-                if (dist > MAX_KNOB_OFFSET && dist > 0) {
-                  const ratio = MAX_KNOB_OFFSET / dist;
-                  dx *= ratio;
-                  dy *= ratio;
-                }
-                knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
-              }
-
-              function resetKnob() {
-                layer.classList.remove('is-active');
-                knob.style.transform = 'translate3d(0, 0, 0)';
-              }
-
-              function sendKey(name, isDown) {
-                const spec = KEY_MAP[name];
-                if (!spec) return;
-                if (isDown && activeKeys.has(name)) return;
-                if (!isDown && !activeKeys.has(name)) return;
-
-                if (isDown) activeKeys.add(name);
-                else activeKeys.delete(name);
-
-                const evInit = {
-                  key: spec.key,
-                  code: spec.code,
-                  keyCode: spec.keyCode,
-                  which: spec.keyCode,
-                  bubbles: true,
-                  cancelable: true
-                };
-                const type = isDown ? 'keydown' : 'keyup';
-                window.dispatchEvent(new KeyboardEvent(type, evInit));
-                document.dispatchEvent(new KeyboardEvent(type, evInit));
-                const target = getCanvasTarget();
-                if (target && target.dispatchEvent) {
-                  target.dispatchEvent(new KeyboardEvent(type, evInit));
-                }
-              }
-
-              function clearPanKeys() {
-                ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false));
-              }
-
+// ... existing code ... -->
               function sendMouseButton(clientX, clientY, button, isRight) {
                 const target = getCanvasTarget();
                 if (!target || !target.dispatchEvent) return;
                 const buttons = isRight ? 2 : 1;
+                const rect = target.getBoundingClientRect ? target.getBoundingClientRect() : null;
+                const offsetX = rect ? (clientX - rect.left) : clientX;
+                const offsetY = rect ? (clientY - rect.top) : clientY;
                 const common = {
                   clientX,
                   clientY,
+                  screenX: clientX,
+                  screenY: clientY,
+                  offsetX,
+                  offsetY,
                   button,
                   buttons,
                   bubbles: true,
                   cancelable: true,
+                  composed: true,
                   view: window
                 };
+
+                try {
+                  if (typeof PointerEvent === 'function') {
+                    target.dispatchEvent(new PointerEvent('pointermove', { ...common, pointerId: 1, pointerType: 'mouse', isPrimary: true, buttons: 0 }));
+                    target.dispatchEvent(new PointerEvent('pointerdown', { ...common, pointerId: 1, pointerType: 'mouse', isPrimary: true }));
+                  }
+                } catch (e) {}
+
                 target.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
                 target.dispatchEvent(new MouseEvent('mousedown', common));
                 setTimeout(() => {
+                  try {
+                    if (typeof PointerEvent === 'function') {
+                      target.dispatchEvent(new PointerEvent('pointerup', { ...common, pointerId: 1, pointerType: 'mouse', isPrimary: true, buttons: 0 }));
+                    }
+                  } catch (e) {}
                   target.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
                   if (isRight) {
                     target.dispatchEvent(new MouseEvent('contextmenu', common));
                   } else {
                     target.dispatchEvent(new MouseEvent('click', { ...common, buttons: 0 }));
                   }
-                }, 35);
+                }, 45);
               }
 
               function setLayerEnabled(state) {
@@ -1922,7 +1880,8 @@
               });
 
               if (fsBtn) {
-                fsBtn.addEventListener('click', (e) => {
+                const toggleWargusFullscreen = (e) => {
+                  e.preventDefault();
                   e.stopPropagation();
                   layoutFullscreen = !layoutFullscreen;
                   fsBtn.setAttribute('aria-pressed', layoutFullscreen ? 'true' : 'false');
@@ -1930,7 +1889,13 @@
                   try {
                     window.parent.postMessage({ type: 'WargusLayoutFullscreen', enabled: layoutFullscreen }, '*');
                   } catch (err) {}
-                });
+                };
+
+                fsBtn.addEventListener('touchstart', (e) => {
+                  e.stopPropagation();
+                }, { passive: true });
+                fsBtn.addEventListener('touchend', toggleWargusFullscreen, { passive: false });
+                fsBtn.addEventListener('click', toggleWargusFullscreen);
               }
 
               const uiObserver = new MutationObserver(() => {
@@ -1945,106 +1910,14 @@
 
               layer.addEventListener('touchstart', (e) => {
                 if (!enabled) return;
+                if (isInsideFullscreenBtn(e.target)) {
+                  e.stopPropagation();
+                  return;
+                }
                 e.preventDefault();
 
                 if (e.touches.length >= 2) {
-                  clearPanKeys();
-                  resetKnob();
-                  primaryTouch = null;
-                  twoFingerDown = true;
-                  twoFingerStartTime = performance.now();
-                  twoFingerMoved = false;
-                  rightClickFired = false;
-                  return;
-                }
-
-                const rect = analogBase.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-                const t = e.changedTouches[0];
-
-                layer.classList.add('is-active');
-                primaryTouch = {
-                  id: t.identifier,
-                  startX: t.clientX,
-                  startY: t.clientY,
-                  centerX,
-                  centerY,
-                  startTime: performance.now(),
-                  moved: false
-                };
-
-                setKnobOffset(t.clientX - centerX, t.clientY - centerY);
-              }, { passive: false });
-
-              layer.addEventListener('touchmove', (e) => {
-                if (!enabled) return;
-                e.preventDefault();
-
-                if (twoFingerDown && e.touches.length >= 2) {
-                  twoFingerMoved = true;
-                  return;
-                }
-
-                if (!primaryTouch) return;
-                const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
-                if (!t) return;
-
-                const dxFromStart = t.clientX - primaryTouch.startX;
-                const dyFromStart = t.clientY - primaryTouch.startY;
-                if (Math.hypot(dxFromStart, dyFromStart) > TAP_MAX_DIST) {
-                  primaryTouch.moved = true;
-                }
-
-                const dx = t.clientX - primaryTouch.centerX;
-                const dy = t.clientY - primaryTouch.centerY;
-                setKnobOffset(dx, dy);
-
-                sendKey('ArrowLeft',  dx < -DEADZONE);
-                sendKey('ArrowRight', dx >  DEADZONE);
-                sendKey('ArrowUp',    dy < -DEADZONE);
-                sendKey('ArrowDown',  dy >  DEADZONE);
-              }, { passive: false });
-
-              function onTouchEndOrCancel(e) {
-                if (!enabled) return;
-                e.preventDefault();
-
-                if (twoFingerDown) {
-                  if (e.touches.length === 0) {
-                    const elapsed = performance.now() - twoFingerStartTime;
-                    if (!rightClickFired && (!twoFingerMoved || elapsed < 350)) {
-                      const t = e.changedTouches[0];
-                      if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
-                      rightClickFired = true;
-                    }
-                    twoFingerDown = false;
-                    resetKnob();
-                  }
-                  return;
-                }
-
-                if (!primaryTouch) return;
-                const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
-                if (!ended) return;
-
-                const elapsed = performance.now() - primaryTouch.startTime;
-                const wasTap = !primaryTouch.moved && elapsed <= TAP_MAX_MS;
-                const x = ended.clientX;
-                const y = ended.clientY;
-
-                clearPanKeys();
-                resetKnob();
-                primaryTouch = null;
-
-                if (wasTap) {
-                  sendMouseButton(x, y, 0, false);
-                }
-              }
-
-              layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
-              layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
-
+// ... existing code ... -->
               // Double-tap (2 toques rápidos) no canvas do jogo = botão direito do mouse
               const screenEl = document.getElementById('jsdosScreen');
               if (screenEl) {
@@ -2053,8 +1926,8 @@
                 let lastTapY = 0;
                 let tapMoved = false;
                 let suppressNextLeftClickTimer = null;
-                const DOUBLE_TAP_MAX_MS = 320;
-                const DOUBLE_TAP_MAX_DIST = 28;
+                const DOUBLE_TAP_MAX_MS = 800;
+                const DOUBLE_TAP_MAX_DIST = 42;
 
                 screenEl.addEventListener('touchstart', (e) => {
                   if (!enabled || e.touches.length !== 1) return;
@@ -2071,7 +1944,7 @@
                     if (suppressNextLeftClickTimer) clearTimeout(suppressNextLeftClickTimer);
                     suppressNextLeftClickTimer = setTimeout(() => {
                       suppressNextLeftClickTimer = null;
-                    }, 360);
+                    }, 450);
                   }
                 }, { passive: false, capture: true });
 
