@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Natal Warcraft" />
   <link rel="apple-touch-icon" href="imagens/icon-192.png" />
-  <title>Feliz NATAL TON TON! • Especial Warcraft (js-dos) (v14)</title>
+  <title>Feliz NATAL TON TON! • Especial Warcraft (js-dos) (v15 - Fullscreen App)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@700;800;900&family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
@@ -1271,6 +1271,68 @@
       letter-spacing: 0.4px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.85);
     }
+
+    /* =========================================================
+       MODO APP ANDROID / FULLSCREEN (OCULTA BARRAS DO SISTEMA)
+    ========================================================= */
+    html, body {
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      height: 100dvh;
+      min-height: 100dvh;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :fullscreen,
+    ::backdrop {
+      background: #020612 !important;
+    }
+
+    body.app-immersive-fullscreen .game-topbar {
+      display: none !important;
+    }
+
+    body.app-immersive-fullscreen #emulatorViewport1280 {
+      padding: 0 !important;
+    }
+
+    body.app-immersive-fullscreen .emulator-frame-shell {
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    .exit-fullscreen-floating-btn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(251, 191, 36, 0.85);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fde047;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    body.app-immersive-fullscreen .exit-fullscreen-floating-btn {
+      display: inline-flex;
+    }
+
+    .exit-fullscreen-floating-btn:hover,
+    .exit-fullscreen-floating-btn:active {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
   </style>
 </head>
 <body>
@@ -1288,6 +1350,16 @@
 
   <!-- Áudio de introdução na raiz junto com index.html -->
   <audio id="introMusic" src="intro.mp3" preload="auto" loop></audio>
+
+  <button
+    type="button"
+    id="exitFullscreenFloatingBtn"
+    class="exit-fullscreen-floating-btn"
+    onclick="exitAndroidFullscreen()"
+    aria-label="Sair da tela cheia"
+  >
+    ✕ Sair Fullscreen
+  </button>
 
   <!-- TELA PRINCIPAL TRAVADA EM 1280x720 -->
   <div class="stage-wrapper-1280" id="mainStageWrapper">
@@ -2217,11 +2289,77 @@
       }, 8000);
     }
 
+
+    function requestAndroidFullscreen() {
+      const root = document.documentElement;
+      const req =
+        root.requestFullscreen ||
+        root.webkitRequestFullscreen ||
+        root.mozRequestFullScreen ||
+        root.msRequestFullscreen;
+
+      if (typeof req === 'function') {
+        try {
+          const p = req.call(root);
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+      syncFullscreenBodyClass();
+    }
+
+    function exitAndroidFullscreen() {
+      const exitFn =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.mozCancelFullScreen ||
+        document.msExitFullscreen;
+
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (typeof exitFn === 'function') {
+          try {
+            const p = exitFn.call(document);
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {});
+            }
+          } catch (e) {}
+        }
+      }
+      document.body.classList.remove('app-immersive-fullscreen');
+      fitArcadeStageToViewport();
+      fitEmulatorViewport1280();
+    }
+
+    function syncFullscreenBodyClass() {
+      const isFs = Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+      const inGame = isEmulatorScreenActive();
+      document.body.classList.toggle('app-immersive-fullscreen', isFs && inGame);
+      setTimeout(() => {
+        fitArcadeStageToViewport();
+        fitEmulatorViewport1280();
+      }, 80);
+    }
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((ev) => {
+      document.addEventListener(ev, syncFullscreenBodyClass);
+    });
+
     function startIntroAndCloseModal() {
       const overlay = document.getElementById('introModalOverlay');
       if (overlay) {
         overlay.classList.add('hidden-modal');
       }
+      requestAndroidFullscreen();
       const audio = document.getElementById('introMusic');
       if (audio) {
         introStarted = true;
@@ -2357,6 +2495,7 @@
       const hostEl = document.getElementById('dosEmulatorHost');
 
       pauseIndexEffectsForGame();
+      requestAndroidFullscreen();
 
       titleEl.textContent = gameObj.title;
       mainWrapper.classList.add('hidden-stage');
@@ -2489,6 +2628,7 @@
       }
       hostEl.innerHTML = '';
 
+      document.body.classList.remove('app-immersive-fullscreen');
       emuWrapper.classList.add('hidden-stage');
       mainWrapper.classList.remove('hidden-stage');
 
