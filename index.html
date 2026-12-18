@@ -1334,6 +1334,53 @@
     }
 
   </style>
+  <script>
+    window.__pendingWarcraftGameKey = null;
+    window.openWarcraftGame = window.openWarcraftGame || function (gameKey) {
+      window.__pendingWarcraftGameKey = gameKey || 'wc2tod';
+      var overlay = document.getElementById('introModalOverlay');
+      if (overlay) {
+        overlay.classList.add('hidden-modal');
+        overlay.style.display = 'none';
+      }
+      var mainWrapper = document.getElementById('mainStageWrapper');
+      var emuWrapper = document.getElementById('emulatorStageWrapper');
+      var titleEl = document.getElementById('activeGameTitle');
+      var titles = {
+        wc1: 'Warcraft 1: Orcs & Humans',
+        wc2tod: 'Warcraft II: Tides of Darkness',
+        wc2bdp: 'Warcraft II: Beyond the Dark Portal'
+      };
+      if (titleEl) titleEl.textContent = titles[window.__pendingWarcraftGameKey] || titles.wc2tod;
+      if (mainWrapper) mainWrapper.classList.add('hidden-stage');
+      if (emuWrapper) emuWrapper.classList.remove('hidden-stage');
+      var banner = document.getElementById('tontonBottomLoadingBanner');
+      if (banner) banner.classList.remove('is-hidden');
+      document.body.classList.add('game-running');
+      var audio = document.getElementById('introMusic');
+      if (audio && typeof audio.pause === 'function') {
+        try { audio.pause(); } catch (e) {}
+      }
+    };
+    window.returnToMainScreen = window.returnToMainScreen || function () {
+      var emuWrapper = document.getElementById('emulatorStageWrapper');
+      var mainWrapper = document.getElementById('mainStageWrapper');
+      if (emuWrapper) emuWrapper.classList.add('hidden-stage');
+      if (mainWrapper) mainWrapper.classList.remove('hidden-stage');
+      document.body.classList.remove('game-running');
+    };
+    window.startIntroAndCloseModal = window.startIntroAndCloseModal || function () {
+      var overlay = document.getElementById('introModalOverlay');
+      if (overlay) {
+        overlay.classList.add('hidden-modal');
+        overlay.style.display = 'none';
+      }
+      var audio = document.getElementById('introMusic');
+      if (audio && typeof audio.play === 'function') {
+        try { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+    };
+  </script>
 </head>
 <body>
   <!-- Banner Grande de Orientação Horizontal nos Dados Móveis -->
@@ -1377,6 +1424,51 @@
           </button>
         </div>
       </div>
+
+  <script>
+    (function () {
+      function fallbackStartIntroAndCloseModal() {
+        var overlay = document.getElementById('introModalOverlay');
+        if (overlay) {
+          overlay.classList.add('hidden-modal');
+          overlay.style.display = 'none';
+        }
+        var root = document.documentElement;
+        var req = root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen;
+        if (typeof req === 'function') {
+          try {
+            var p = req.call(root);
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } catch (e) {}
+        }
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {}
+        }
+        var audio = document.getElementById('introMusic');
+        if (audio) {
+          try {
+            var ap = audio.play();
+            if (ap && typeof ap.catch === 'function') ap.catch(function () {});
+          } catch (e) {}
+        }
+      }
+      if (typeof window.startIntroAndCloseModal !== 'function') {
+        window.startIntroAndCloseModal = fallbackStartIntroAndCloseModal;
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.querySelector('#introModalOverlay .intro-ok-btn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            if (typeof window.startIntroAndCloseModal === 'function') {
+              window.startIntroAndCloseModal();
+            } else {
+              fallbackStartIntroAndCloseModal();
+            }
+          });
+        }
+      });
+    })();
+  </script>
 
       <!-- Cenário de Fundo Natalino -->
       <div class="christmas-sky-scene" aria-hidden="true">
@@ -2358,6 +2450,7 @@
       const overlay = document.getElementById('introModalOverlay');
       if (overlay) {
         overlay.classList.add('hidden-modal');
+        overlay.style.display = 'none';
       }
       requestAndroidFullscreen();
       const audio = document.getElementById('introMusic');
@@ -2468,7 +2561,8 @@
 
     function resumeIndexEffectsAfterGame() {
       document.body.classList.remove('game-running');
-      createSnowflakes();
+      if (window.__pendingWarcraftGameKey && typeof openWarcraftGame === 'function') { var _k = window.__pendingWarcraftGameKey; window.__pendingWarcraftGameKey = null; setTimeout(function () { openWarcraftGame(_k); }, 0); }
+    createSnowflakes();
       fitArcadeStageToViewport();
       const audio = document.getElementById('introMusic');
       if (audio && introStarted) {
@@ -2612,12 +2706,44 @@
               -webkit-user-select: none;
               user-select: none;
             }
+            /* Analógico Wargus 200x200 estilo EmulatorJS (vermelho semitransparente) */
             #wargusTouchLayer {
               position: fixed;
-              inset: 0;
+              left: 16px;
+              bottom: 52px;
+              width: 200px;
+              height: 200px;
               z-index: 9990;
-              background: transparent;
+              border-radius: 50%;
+              background: radial-gradient(circle at center, rgba(185, 28, 28, 0.24) 0%, rgba(127, 29, 29, 0.42) 66%, rgba(69, 10, 10, 0.52) 100%);
+              border: 2px solid rgba(248, 113, 113, 0.36);
+              box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.32);
               touch-action: none;
+              opacity: 0.72;
+              transition: opacity 0.15s ease, border-color 0.15s ease;
+            }
+            #wargusTouchLayer.is-active {
+              opacity: 0.92;
+              border-color: rgba(252, 165, 165, 0.62);
+            }
+            #wargusAnalogKnob {
+              position: absolute;
+              left: 50%;
+              top: 50%;
+              width: 74px;
+              height: 74px;
+              margin-left: -37px;
+              margin-top: -37px;
+              border-radius: 50%;
+              background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.68) 0%, rgba(185, 28, 28, 0.62) 62%, rgba(127, 29, 29, 0.72) 100%);
+              border: 2px solid rgba(254, 202, 202, 0.55);
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+              pointer-events: none;
+              transform: translate3d(0px, 0px, 0px);
+              transition: transform 0.08s ease-out;
+            }
+            #wargusTouchLayer.is-active #wargusAnalogKnob {
+              transition: none;
             }
             #wargusTouchToggle {
               position: fixed;
@@ -2636,15 +2762,21 @@
               touch-action: manipulation;
             }
           </style>
-          <div id="wargusTouchLayer" aria-hidden="true"></div>
+          <div id="wargusTouchLayer" aria-label="Analógico Touch Wargus">
+            <div id="wargusAnalogKnob" aria-hidden="true"></div>
+          </div>
           <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
           <script>
             (function () {
               const layer = document.getElementById('wargusTouchLayer');
+              const knob = document.getElementById('wargusAnalogKnob');
               const toggleBtn = document.getElementById('wargusTouchToggle');
-              if (!layer || !toggleBtn) return;
+              if (!layer || !knob || !toggleBtn) return;
 
               let enabled = true;
+              const PAD_SIZE = 200;
+              const PAD_RADIUS = PAD_SIZE / 2;
+              const MAX_KNOB_OFFSET = 56;
               const DEADZONE = 16;
               const TAP_MAX_DIST = 12;
               const TAP_MAX_MS = 240;
@@ -2666,6 +2798,21 @@
               function getCanvasTarget() {
                 const canvases = Array.from(document.querySelectorAll('canvas'));
                 return canvases.find(c => c.width > 160 && c.height > 100) || canvases[0] || document.body;
+              }
+
+              function setKnobOffset(dx, dy) {
+                const dist = Math.hypot(dx, dy);
+                if (dist > MAX_KNOB_OFFSET && dist > 0) {
+                  const ratio = MAX_KNOB_OFFSET / dist;
+                  dx *= ratio;
+                  dy *= ratio;
+                }
+                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+              }
+
+              function resetKnob() {
+                layer.classList.remove('is-active');
+                knob.style.transform = 'translate3d(0px, 0px, 0px)';
               }
 
               function sendKey(name, isDown) {
@@ -2726,6 +2873,7 @@
               function setLayerEnabled(state) {
                 enabled = state;
                 clearPanKeys();
+                resetKnob();
                 layer.style.pointerEvents = enabled ? 'auto' : 'none';
                 layer.style.display = enabled ? 'block' : 'none';
                 toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
@@ -2752,6 +2900,7 @@
 
                 if (e.touches.length >= 2) {
                   clearPanKeys();
+                  resetKnob();
                   primaryTouch = null;
                   twoFingerDown = true;
                   twoFingerStartTime = performance.now();
@@ -2760,14 +2909,25 @@
                   return;
                 }
 
+                const rect = layer.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
                 const t = e.changedTouches[0];
+
+                layer.classList.add('is-active');
                 primaryTouch = {
                   id: t.identifier,
                   startX: t.clientX,
                   startY: t.clientY,
+                  centerX,
+                  centerY,
                   startTime: performance.now(),
                   moved: false
                 };
+
+                const initDx = t.clientX - centerX;
+                const initDy = t.clientY - centerY;
+                setKnobOffset(initDx, initDy);
               }, { passive: false });
 
               layer.addEventListener('touchmove', (e) => {
@@ -2783,11 +2943,15 @@
                 const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
                 if (!t) return;
 
-                const dx = t.clientX - primaryTouch.startX;
-                const dy = t.clientY - primaryTouch.startY;
-                if (Math.hypot(dx, dy) > TAP_MAX_DIST) {
+                const dxFromStart = t.clientX - primaryTouch.startX;
+                const dyFromStart = t.clientY - primaryTouch.startY;
+                if (Math.hypot(dxFromStart, dyFromStart) > TAP_MAX_DIST) {
                   primaryTouch.moved = true;
                 }
+
+                const dx = t.clientX - primaryTouch.centerX;
+                const dy = t.clientY - primaryTouch.centerY;
+                setKnobOffset(dx, dy);
 
                 sendKey('ArrowLeft',  dx < -DEADZONE);
                 sendKey('ArrowRight', dx >  DEADZONE);
@@ -2808,6 +2972,7 @@
                       rightClickFired = true;
                     }
                     twoFingerDown = false;
+                    resetKnob();
                   }
                   return;
                 }
@@ -2822,6 +2987,7 @@
                 const y = ended.clientY;
 
                 clearPanKeys();
+                resetKnob();
                 primaryTouch = null;
 
                 if (wasTap) {
