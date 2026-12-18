@@ -46,21 +46,21 @@
     {
       "src": "imagens/index.png",
       "sizes": "1753x955",
-      "type": "image/png",
+      "type": "imagens/png",
       "form_factor": "wide",
       "label": "Modal de boas-vindas do Especial de Natal Warcraft"
     },
     {
       "src": "imagens/index2.png",
       "sizes": "1798x967",
-      "type": "image/png",
+      "type": "imagens/png",
       "form_factor": "wide",
       "label": "Catálogo de jogos Warcraft e download APK"
     },
     {
       "src": "imagens/Sala.png",
       "sizes": "1780x957",
-      "type": "image/png",
+      "type": "imagens/png",
       "form_factor": "wide",
       "label": "Tela de carregamento do Warcraft I no js-dos"
     }
