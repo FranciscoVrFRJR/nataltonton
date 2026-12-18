@@ -2476,6 +2476,13 @@
       }
     }
 
+
+    window.startIntroAndCloseModal = startIntroAndCloseModal;
+    window.openWarcraftGame = openWarcraftGame;
+    window.returnToMainScreen = returnToMainScreen;
+    window.dismissMobileOrientationAlert = dismissMobileOrientationAlert;
+    window.exitAndroidFullscreen = exitAndroidFullscreen;
+
     window.addEventListener('message', (event) => {
       const data = event && event.data;
       if (!data || typeof data !== 'object') return;
