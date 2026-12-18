@@ -2,7 +2,7 @@
  * Otimiza o cache para assets locais (HTML, manifest, áudio e capas) e recursos estáticos externos,
  * evitando cachear ROMs/bundles pesados (.jsdos/.zip/.wasm/.exe) ou requisições Range parciais.
  */
-const CACHE_VERSION = 'warcraft-natal-v13-2026-12-17';
+const CACHE_VERSION = 'warcraft-natal-v14-2026-12-17';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -14,6 +14,9 @@ const PRECACHE_ASSETS = [
   './imagens/warcraft-1.jpg',
   './imagens/warcraft-2-tod.jpg',
   './imagens/warcraft-2-bdp.jpg',
+  './imagens/index.png',
+  './imagens/index2.png',
+  './imagens/sala.png',
   './imagens/icon.svg'
 ];
 

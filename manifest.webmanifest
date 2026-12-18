@@ -20,6 +20,14 @@
     "games",
     "entertainment"
   ],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+  "scope_extensions": [
+    {
+      "origin": "https://*.vercel.app"
+    }
+  ],
   "icons": [
     {
       "src": "imagens/icon-192.png",
@@ -32,6 +40,29 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "imagens/index.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Modal de boas-vindas do Especial de Natal Warcraft"
+    },
+    {
+      "src": "imagens/index2.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Catálogo de jogos Warcraft e download APK"
+    },
+    {
+      "src": "imagens/sala.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela de carregamento do Warcraft I no js-dos"
     }
   ]
 }
