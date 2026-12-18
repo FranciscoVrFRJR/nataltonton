@@ -32,13 +32,13 @@
     {
       "src": "imagens/icon-192.png",
       "sizes": "192x192",
-      "type": "imagens/png",
+      "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "imagens/icon-512.png",
       "sizes": "512x512",
-      "type": "imagens/png",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
@@ -46,21 +46,21 @@
     {
       "src": "imagens/index.png",
       "sizes": "1753x955",
-      "type": "imagens/png",
+      "type": "image/png",
       "form_factor": "wide",
       "label": "Modal de boas-vindas do Especial de Natal Warcraft"
     },
     {
       "src": "imagens/index2.png",
       "sizes": "1798x967",
-      "type": "imagens/png",
+      "type": "image/png",
       "form_factor": "wide",
       "label": "Catálogo de jogos Warcraft e download APK"
     },
     {
       "src": "imagens/Sala.png",
       "sizes": "1780x957",
-      "type": "imagens/png",
+      "type": "image/png",
       "form_factor": "wide",
       "label": "Tela de carregamento do Warcraft I no js-dos"
     }
