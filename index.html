@@ -26,7 +26,8 @@
       --night-top: #040b1c;
       --night-mid: #0c2340;
       --night-horizon: #1e3a5f;
-      --wargus-dock-width: 0px;
+      --wargus-dock-left: 0px;
+      --wargus-dock-right: 0px;
     }
 
     * {
@@ -37,8 +38,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: calc(100% - var(--wargus-dock-width));
-      margin-left: var(--wargus-dock-width);
+      width: calc(100% - var(--wargus-dock-left, 0px) - var(--wargus-dock-right, 0px));
+      margin-left: var(--wargus-dock-left, 0px);
+      margin-right: var(--wargus-dock-right, 0px);
       height: 100%;
       overflow: hidden;
       background-color: var(--night-top);
@@ -176,7 +178,8 @@
     }
 
     #emulatorViewport1280 {
-      --wargus-dock-width: 236px;
+      --wargus-dock-left: 236px;
+      --wargus-dock-right: 236px;
       background: #03081c;
       padding: 14px 20px 16px;
       display: flex;
@@ -433,303 +436,6 @@
       border-radius: 0 0 2px 2px;
     }
 
-    .orc-barracks-structure {
-      position: absolute;
-      bottom: 2.2%;
-      left: calc(50% - 172px);
-      transform: translateX(-50%) scale(1.22);
-      transform-origin: bottom center;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .troll-lumber-structure {
-      position: absolute;
-      bottom: 2.2%;
-      left: calc(50% + 172px);
-      transform: translateX(-50%) scale(1.22);
-      transform-origin: bottom center;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .orc-pig-farm-structure {
-      position: absolute;
-      bottom: 2.2%;
-      left: 50%;
-      transform: translateX(-50%) scale(1.25);
-      transform-origin: bottom center;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .ft-eye-glow,
-    .ft-banner,
-    .sleigh-rocker,
-    .santa-torso-group,
-    .santa-head-group,
-    .santa-arm-wave,
-    .deer-gallop-a,
-    .deer-gallop-b,
-    .deer-head-nod,
-    .deer-leg-front,
-    .deer-leg-back,
-    .sleigh-sparkle {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .ft-eye-glow {
-      animation: fortressEyePulse 1.8s ease-in-out infinite alternate;
-    }
-
-    .ft-banner {
-      transform-origin: left center;
-      animation: flagWave 1.15s ease-in-out infinite alternate;
-    }
-
-    @keyframes fortressEyePulse {
-      0% { opacity: 0.7; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .sleigh-rocker {
-      transform-origin: bottom center;
-      animation: sleighFloatBob 1.35s ease-in-out infinite alternate;
-    }
-
-    .santa-torso-group {
-      transform-origin: bottom center;
-      animation: santaBodySway 1.1s ease-in-out infinite alternate;
-    }
-
-    .santa-head-group {
-      transform-origin: bottom center;
-      animation: santaHeadLook 0.9s ease-in-out infinite alternate;
-    }
-
-    .santa-arm-wave {
-      transform-origin: left center;
-      animation: santaArmWaveAnim 0.65s ease-in-out infinite alternate;
-    }
-
-    .deer-gallop-a {
-      transform-origin: bottom center;
-      animation: deerGallopBody 0.56s ease-in-out infinite alternate;
-    }
-
-    .deer-gallop-b {
-      transform-origin: bottom center;
-      animation: deerGallopBody 0.56s ease-in-out infinite alternate;
-      animation-delay: -0.22s;
-    }
-
-    .deer-head-nod {
-      transform-origin: left bottom;
-      animation: deerHeadNodAnim 0.56s ease-in-out infinite alternate;
-    }
-
-    .deer-leg-front {
-      transform-origin: top center;
-      animation: deerLegFrontAnim 0.46s ease-in-out infinite alternate;
-    }
-
-    .deer-leg-back {
-      transform-origin: top center;
-      animation: deerLegBackAnim 0.46s ease-in-out infinite alternate;
-    }
-
-    .sleigh-sparkle {
-      animation: sparkleTwinkle 1.1s ease-in-out infinite alternate;
-    }
-
-    @keyframes sleighFloatBob {
-      0% { transform: translateY(2px) rotate(-2.5deg); }
-      100% { transform: translateY(-4px) rotate(3deg); }
-    }
-
-    @keyframes santaBodySway {
-      0% { transform: rotate(-3deg); }
-      100% { transform: rotate(4deg); }
-    }
-
-    @keyframes santaHeadLook {
-      0% { transform: rotate(-7deg) translateY(0.5px); }
-      100% { transform: rotate(9deg) translateY(-1px); }
-    }
-
-    @keyframes santaArmWaveAnim {
-      0% { transform: rotate(-18deg); }
-      100% { transform: rotate(22deg); }
-    }
-
-    @keyframes deerGallopBody {
-      0% { transform: translateY(2px) rotate(-3deg); }
-      100% { transform: translateY(-5px) rotate(4deg); }
-    }
-
-    @keyframes deerHeadNodAnim {
-      0% { transform: rotate(-8deg); }
-      100% { transform: rotate(9deg); }
-    }
-
-    @keyframes deerLegFrontAnim {
-      0% { transform: rotate(-28deg); }
-      100% { transform: rotate(28deg); }
-    }
-
-    @keyframes deerLegBackAnim {
-      0% { transform: rotate(28deg); }
-      100% { transform: rotate(-28deg); }
-    }
-
-    @keyframes sparkleTwinkle {
-      0% { transform: scale(0.75); opacity: 0.5; }
-      100% { transform: scale(1.25); opacity: 1; }
-    }
-
-    .bk-flag {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: flagWave 1.1s ease-in-out infinite alternate;
-    }
-
-    @keyframes flagWave {
-      0% { transform: skewY(-4deg) scaleX(0.96); }
-      100% { transform: skewY(5deg) scaleX(1.04); }
-    }
-
-    .lumber-saw {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: sawSpin 1.4s linear infinite;
-    }
-
-    @keyframes sawSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .horde-march-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 8px;
-      height: 112px;
-      z-index: 6;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .horde-unit {
-      position: absolute;
-      bottom: 0;
-      left: auto;
-      right: -150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: bottom center;
-      animation: marchRightToLeft 18s linear infinite;
-    }
-
-    .horde-unit.u-orc { animation-duration: 18s; animation-delay: 0s; }
-    .horde-unit.u-troll { animation-duration: 18s; animation-delay: -4.5s; }
-    .horde-unit.u-ogre { animation-duration: 18s; animation-delay: -9s; }
-    .horde-unit.u-dk { animation-duration: 18s; animation-delay: -13.5s; }
-
-    @keyframes marchRightToLeft {
-      0% { transform: translateX(0px); }
-      100% { transform: translateX(-1580px); }
-    }
-
-    .unit-sprite {
-      transform: scaleX(-1);
-      transform-origin: bottom center;
-      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.55));
-    }
-
-    .limb-leg-front,
-    .limb-leg-back,
-    .limb-arm-front,
-    .limb-arm-back,
-    .body-torso,
-    .head-group,
-    .dk-cape {
-      transform-box: fill-box;
-      transform-origin: top center;
-    }
-
-    .limb-leg-front { animation: legStrideFront 0.56s ease-in-out infinite alternate; }
-    .limb-leg-back { animation: legStrideBack 0.56s ease-in-out infinite alternate; }
-    .limb-arm-front { animation: armSwingFront 0.56s ease-in-out infinite alternate; }
-    .limb-arm-back { animation: armSwingBack 0.56s ease-in-out infinite alternate; }
-    .body-torso { transform-origin: bottom center; animation: torsoBreatheBob 0.56s ease-in-out infinite alternate; }
-    .head-group { transform-origin: bottom center; animation: headLookBob 0.72s ease-in-out infinite alternate; }
-    .dk-cape { transform-origin: top right; animation: capeFlutter 0.48s ease-in-out infinite alternate; }
-
-    .horde-unit.u-ogre .limb-leg-front,
-    .horde-unit.u-ogre .limb-leg-back,
-    .horde-unit.u-ogre .limb-arm-front,
-    .horde-unit.u-ogre .limb-arm-back,
-    .horde-unit.u-ogre .body-torso {
-      animation-duration: 0.72s;
-    }
-
-    .horde-unit.u-dk .limb-leg-front,
-    .horde-unit.u-dk .limb-leg-back,
-    .horde-unit.u-dk .limb-arm-front,
-    .horde-unit.u-dk .limb-arm-back,
-    .horde-unit.u-dk .body-torso {
-      animation-duration: 0.44s;
-    }
-
-    @keyframes legStrideFront { 0% { transform: rotate(-24deg) translateY(-1px); } 100% { transform: rotate(24deg) translateY(1px); } }
-    @keyframes legStrideBack { 0% { transform: rotate(24deg) translateY(1px); } 100% { transform: rotate(-24deg) translateY(-1px); } }
-    @keyframes armSwingFront { 0% { transform: rotate(22deg); } 100% { transform: rotate(-20deg); } }
-    @keyframes armSwingBack { 0% { transform: rotate(-22deg); } 100% { transform: rotate(24deg); } }
-    @keyframes torsoBreatheBob { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-3.5px) rotate(2.5deg); } }
-    @keyframes headLookBob { 0% { transform: rotate(-5deg) translateY(0px); } 100% { transform: rotate(6deg) translateY(-1.5px); } }
-    @keyframes capeFlutter { 0% { transform: rotate(-4deg) skewY(1deg); } 100% { transform: rotate(7deg) skewY(-2deg); } }
-
-    .unit-shadow {
-      width: 52px;
-      height: 9px;
-      background: rgba(15, 23, 42, 0.28);
-      border-radius: 50%;
-      margin-top: -6px;
-      animation: shadowPulse 0.56s ease-in-out infinite alternate;
-    }
-
-    .horde-unit.u-ogre .unit-shadow { width: 68px; animation-duration: 0.72s; }
-    .horde-unit.u-dk .unit-shadow { width: 72px; animation-duration: 0.44s; }
-
-    @keyframes shadowPulse {
-      0% { transform: scaleX(1.05); opacity: 0.32; }
-      100% { transform: scaleX(0.92); opacity: 0.22; }
-    }
-
-    .santa-sleigh-flight {
-      position: absolute;
-      top: 48px;
-      left: -460px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-      animation: flySantaAcrossSky 22s linear infinite;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
-    }
-
-    @keyframes flySantaAcrossSky {
-      0% { transform: translate3d(-100px, 10px, 0) rotate(-3deg); }
-      25% { transform: translate3d(420px, -10px, 0) rotate(2deg); }
-      50% { transform: translate3d(880px, 8px, 0) rotate(-2deg); }
-      75% { transform: translate3d(1320px, -8px, 0) rotate(2deg); }
-      100% { transform: translate3d(1820px, 6px, 0) rotate(-2deg); }
-    }
-
     .snowfall-container {
       position: absolute;
       inset: 0;
@@ -966,22 +672,16 @@
     }
 
     body.wargus-touch-off #emulatorViewport1280 {
-      --wargus-dock-width: 0px;
+      --wargus-dock-left: 0px;
+      --wargus-dock-right: 0px;
     }
 
-    body.app-immersive-fullscreen .wargus-external-dock {
+    body.app-immersive-fullscreen .wargus-external-dock.wargus-external-dock--left {
       left: 0; top: 0; bottom: 0; width: 236px; border-radius: 0;
     }
 
-    .wargus-dock-label {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: rgba(254, 240, 138, 0.75);
-      text-align: center;
-      margin-bottom: 6px;
+    body.app-immersive-fullscreen .wargus-external-dock.wargus-external-dock--right {
+      right: 0; top: 0; bottom: 0; width: 236px; border-radius: 0;
     }
 
     .emulator-frame-shell {
@@ -1551,27 +1251,107 @@
           <style>
             html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; touch-action: none !important; -webkit-user-select: none; user-select: none; }
             #wargusLayoutRow { display: flex; flex-direction: row; align-items: stretch; width: 100%; height: 100%; background: #000; }
-            #wargusTouchLayer { position: relative; flex: 0 0 232px; width: 232px; height: 100%; background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%); border-right: 2px solid rgba(251, 191, 36, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 10px 10px 52px; gap: 8px; touch-action: none; opacity: 0.94; transition: opacity 0.15s ease, border-color 0.15s ease; }
+            #wargusTouchLayer {
+              --wargus-matrix-btn-w: 88px;
+              --wargus-matrix-btn-h: 68px;
+              position: relative;
+              flex: 0 0 232px;
+              width: 232px;
+              height: 100%;
+              background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
+              border-right: 2px solid rgba(251, 191, 36, 0.45);
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: flex-end;
+              padding: 10px 10px 52px;
+              gap: 8px;
+              touch-action: none;
+              opacity: 0.94;
+              transition: opacity 0.15s ease, border-color 0.15s ease;
+            }
             #wargusTouchLayer.is-active { opacity: 1; border-right-color: rgba(252, 165, 165, 0.72); }
             #wargusTouchLayer.is-disabled { display: none !important; }
-            #wargusPadsCluster { position: relative; width: 212px; flex: 1 1 auto; min-height: 250px; max-height: 390px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-            .wargus-pad-top-row { display: grid; grid-template-columns: 1fr 24px; gap: 6px; flex: 1 1 auto; min-height: 0; }
+            #wargusPadsCluster { position: relative; width: 212px; flex: 1 1 auto; min-height: 210px; max-height: 330px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+            .wargus-pad-top-row { display: grid; grid-template-columns: 1fr; height: 100%; }
             .wargus-pad-matrix { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 5px; height: 100%; }
             .wargus-pad-btn { border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.35); color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 11px; letter-spacing: 0.2px; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.62; transition: opacity 0.12s ease, transform 0.08s ease; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
             .wargus-pad-btn:active, .wargus-pad-btn.is-pressed { opacity: 0.92; transform: scale(0.95); }
             .wargus-btn-green { background: rgba(74, 222, 128, 0.48); border-color: rgba(187, 247, 208, 0.75); color: #052e16; text-shadow: none; }
             .wargus-btn-orange { background: rgba(249, 115, 22, 0.52); border-color: rgba(254, 215, 170, 0.78); color: #fff7ed; }
-            .wargus-pink-col { display: flex; flex-direction: column; gap: 6px; height: 100%; }
-            .wargus-btn-pink { flex: 1 1 0; border-radius: 999px; border: 1.5px solid rgba(251, 207, 232, 0.78); background: rgba(236, 72, 153, 0.50); color: #fdf2f8; font-size: 16px; font-weight: 900; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.65; transition: opacity 0.12s ease, transform 0.08s ease; }
-            .wargus-btn-pink:active, .wargus-btn-pink.is-pressed { opacity: 0.94; transform: scale(0.95); }
-            .wargus-attack-row { display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding-left: 2px; }
-            #wargusAttackBtn { width: 108px; height: 42px; border-radius: 999px; border: 2px solid rgba(254, 240, 138, 0.85); background: rgba(250, 204, 21, 0.52); color: #1e293b; font-size: 20px; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; opacity: 0.68; transition: opacity 0.12s ease, transform 0.08s ease; flex-shrink: 0; }
-            #wargusAttackBtn:active, #wargusAttackBtn.is-pressed { opacity: 0.95; transform: scale(0.95); }
-            #wargusAltCBtn { width: 64px; height: 34px; border-radius: 999px; border: 2px solid rgba(233, 213, 255, 0.9); background: rgba(168, 85, 247, 0.62); color: #faf5ff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 11px; letter-spacing: 0.3px; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; opacity: 0.76; transition: opacity 0.12s ease, transform 0.08s ease; flex-shrink: 0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); }
-            #wargusAltCBtn:active, #wargusAltCBtn.is-pressed { opacity: 0.98; transform: scale(0.94); }
             #wargusAnalogBase { position: relative; width: 186px; height: 186px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
             #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin-left: -34px; margin-top: -34px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
             #wargusTouchLayer.is-active #wargusAnalogKnob { transition: none; }
+
+            #wargusRightTouchLayer {
+              position: relative;
+              width: 232px;
+              height: 100%;
+              background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
+              border-left: 2px solid rgba(251, 191, 36, 0.45);
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+              padding: 14px 10px 52px;
+              touch-action: none;
+              opacity: 0.94;
+              transition: opacity 0.15s ease, border-color 0.15s ease;
+            }
+            #wargusRightTouchLayer.is-disabled { display: none !important; }
+            .wargus-right-matrix {
+              display: grid;
+              grid-template-columns: repeat(1, var(--wargus-matrix-btn-w, 88px));
+              grid-template-rows: repeat(1, var(--wargus-matrix-btn-h, 68px));
+              gap: 5px;
+              align-content: start;
+              justify-content: center;
+            }
+            .wargus-btn-pink,
+            .wargus-attack-btn,
+            .wargus-altc-btn {
+              flex: none;
+              width: var(--wargus-matrix-btn-w, 88px);
+              height: var(--wargus-matrix-btn-h, 68px);
+              border-radius: 7px;
+              cursor: pointer;
+              touch-action: manipulation;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 0;
+              transition: opacity 0.12s ease, transform 0.08s ease;
+            }
+            .wargus-btn-pink {
+              border: 1.5px solid rgba(251, 207, 232, 0.78);
+              background: rgba(236, 72, 153, 0.50);
+              color: #fdf2f8;
+              font-family: 'Montserrat', sans-serif;
+              font-size: 20px;
+              font-weight: 900;
+              opacity: 0.65;
+            }
+            .wargus-btn-pink:active, .wargus-btn-pink.is-pressed { opacity: 0.94; transform: scale(0.95); }
+            .wargus-attack-btn {
+              border: 2px solid rgba(254, 240, 138, 0.85);
+              background: rgba(250, 204, 21, 0.52);
+              color: #1e293b;
+              font-size: 22px;
+              opacity: 0.68;
+            }
+            .wargus-attack-btn:active, .wargus-attack-btn.is-pressed { opacity: 0.95; transform: scale(0.95); }
+            .wargus-altc-btn {
+              border: 2px solid rgba(233, 213, 255, 0.9);
+              background: rgba(168, 85, 247, 0.62);
+              color: #faf5ff;
+              font-family: 'Montserrat', sans-serif;
+              font-weight: 900;
+              font-size: 13px;
+              letter-spacing: 0.3px;
+              opacity: 0.76;
+              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+            }
+            .wargus-altc-btn:active, .wargus-altc-btn.is-pressed { opacity: 0.98; transform: scale(0.94); }
+
             #jsdosScreen { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; background: #000; overflow: hidden; touch-action: none !important; }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
             canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
@@ -1594,19 +1374,19 @@
                     <button type="button" class="wargus-pad-btn wargus-btn-orange" data-fkey="F3" aria-label="Tecla F3">F3</button>
                     <button type="button" class="wargus-pad-btn wargus-btn-orange" data-fkey="F4" aria-label="Tecla F4">F4</button>
                   </div>
-                  <div class="wargus-pink-col">
-                    <button type="button" class="wargus-btn-pink" data-zoom-key="plus" aria-label="Zoom Mais">+</button>
-                    <button type="button" class="wargus-btn-pink" data-zoom-key="minus" aria-label="Zoom Menos">-</button>
-                  </div>
-                </div>
-                <div class="wargus-attack-row">
-                  <button type="button" id="wargusAttackBtn" aria-label="Atacar (Tecla A)">⚔️</button>
-                  <button type="button" id="wargusAltCBtn" aria-label="Atalho Alt+C">Alt+C</button>
                 </div>
               </div>
               <div id="wargusAnalogBase"><div id="wargusAnalogKnob" aria-hidden="true"></div></div>
             </div>
             <div id="jsdosScreen" class="jsdos wh-full" data-lang="en" data-url="${absoluteBundleUrl}" data-config=""></div>
+            <div id="wargusRightTouchLayer" aria-label="Atalhos Touch Wargus Direito">
+              <div class="wargus-right-matrix">
+                <button type="button" class="wargus-btn-pink" data-zoom-key="plus" aria-label="Zoom Mais">+</button>
+                <button type="button" class="wargus-btn-pink" data-zoom-key="minus" aria-label="Zoom Menos">-</button>
+                <button type="button" id="wargusAltCBtn" class="wargus-altc-btn" aria-label="Atalho Alt+C">Alt+C</button>
+		<button type="button" id="wargusAttackBtn" class="wargus-attack-btn" aria-label="Atacar (Tecla A)">⚔️</button>
+              </div>
+            </div>
           </div>
           <div class="wargus-bottom-bar">
             <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
@@ -1655,11 +1435,34 @@
           <script>
             (function () {
               const layer = document.getElementById('wargusTouchLayer');
+              const rightLayer = document.getElementById('wargusRightTouchLayer');
               const analogBase = document.getElementById('wargusAnalogBase');
               const knob = document.getElementById('wargusAnalogKnob');
               const toggleBtn = document.getElementById('wargusTouchToggle');
               const fsBtn = document.getElementById('wargusFullscreenBtn');
               if (!layer || !analogBase || !knob || !toggleBtn) return;
+
+              function syncMatrixButtonSizes() {
+                const sampleBtn = document.querySelector('#wargusTouchLayer .wargus-pad-matrix .wargus-pad-btn');
+                if (!sampleBtn) return;
+                const rect = sampleBtn.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                  const w = rect.width.toFixed(1) + 'px';
+                  const h = rect.height.toFixed(1) + 'px';
+                  layer.style.setProperty('--wargus-matrix-btn-w', w);
+                  layer.style.setProperty('--wargus-matrix-btn-h', h);
+                  if (rightLayer) {
+                    rightLayer.style.setProperty('--wargus-matrix-btn-w', w);
+                    rightLayer.style.setProperty('--wargus-matrix-btn-h', h);
+                  }
+                }
+              }
+              syncMatrixButtonSizes();
+              window.addEventListener('resize', syncMatrixButtonSizes);
+              if (typeof ResizeObserver !== 'undefined') {
+                const matrixEl = document.querySelector('#wargusTouchLayer .wargus-pad-matrix');
+                if (matrixEl) new ResizeObserver(syncMatrixButtonSizes).observe(matrixEl);
+              }
 
               let enabled = true, layoutFullscreen = false;
               const MAX_KNOB_OFFSET = 56, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_MS = 800, DOUBLE_TAP_MAX_DIST = 42;
@@ -1709,16 +1512,6 @@
                 document.dispatchEvent(new KeyboardEvent(type, evInit));
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
-              function triggerKeyCombo(digitStr) {
-                const digitSpec = CONTROL_KEYS['Digit' + digitStr];
-                if (!digitSpec) return;
-                dispatchRawKey(CONTROL_KEYS.ControlLeft, true);
-                setTimeout(() => dispatchRawKey(digitSpec, true), 15);
-                setTimeout(() => {
-                  dispatchRawKey(digitSpec, false);
-                  dispatchRawKey(CONTROL_KEYS.ControlLeft, false);
-                }, 95);
-              }
               function triggerShiftFKey(fkeyName) {
                 const fSpec = CONTROL_KEYS[fkeyName];
                 if (!fSpec) return;
@@ -1737,10 +1530,6 @@
                   dispatchRawKey(CONTROL_KEYS.AltLeft, false, { altKey: false });
                 }, 110);
               }
-              function triggerShiftF2() { triggerShiftFKey('F2'); }
-              function triggerShiftF3() { triggerShiftFKey('F3'); }
-              function triggerShiftF4() { triggerShiftFKey('F4'); }
-
               function triggerSingleKey(codeName) {
                 const spec = CONTROL_KEYS[codeName];
                 if (!spec) return;
@@ -1752,7 +1541,8 @@
                 if (fsBtn && (target === fsBtn || fsBtn.contains(target))) return true;
                 if (toggleBtn && (target === toggleBtn || toggleBtn.contains(target))) return true;
                 const cluster = document.getElementById('wargusPadsCluster');
-                return Boolean(cluster && (target === cluster || cluster.contains(target)));
+                if (cluster && (target === cluster || cluster.contains(target))) return true;
+                return Boolean(rightLayer && (target === rightLayer || rightLayer.contains(target)));
               }
               function isInsideFullscreenBtn(target) { return isInsideCustomPad(target); }
               function getCanvasTarget() { const c = Array.from(document.querySelectorAll('canvas')); return c.find(x => x.width > 160 && x.height > 100) || c[0] || document.body; }
@@ -1803,6 +1593,7 @@
               function setLayerEnabled(state) {
                 enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
                 layer.classList.toggle('is-disabled', !enabled);
+                if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
                 toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
                 try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
               }
@@ -1871,18 +1662,16 @@
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
-              const attackBtn = document.getElementById('wargusAttackBtn');
-              if (attackBtn) {
-                const pressAttack = (e) => { e.preventDefault(); e.stopPropagation(); attackBtn.classList.add('is-pressed'); triggerSingleKey('KeyA'); setTimeout(() => attackBtn.classList.remove('is-pressed'), 120); };
-                attackBtn.addEventListener('touchstart', pressAttack, { passive: false });
-                attackBtn.addEventListener('click', pressAttack);
-              }
-              const altCBtn = document.getElementById('wargusAltCBtn');
-              if (altCBtn) {
-                const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); altCBtn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => altCBtn.classList.remove('is-pressed'), 120); };
-                altCBtn.addEventListener('touchstart', pressAltC, { passive: false });
-                altCBtn.addEventListener('click', pressAltC);
-              }
+              document.querySelectorAll('#wargusAttackBtn, .wargus-attack-btn').forEach((btn) => {
+                const pressAttack = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey('KeyA'); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
+                btn.addEventListener('touchstart', pressAttack, { passive: false });
+                btn.addEventListener('click', pressAttack);
+              });
+              document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
+                const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
+                btn.addEventListener('touchstart', pressAltC, { passive: false });
+                btn.addEventListener('click', pressAltC);
+              });
 
               new MutationObserver(() => {
                 if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
