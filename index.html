@@ -1372,7 +1372,7 @@
           <h1 class="main-christmas-title">
             <span class="highlight-natal">Feliz Natal TON TON!</span>, escolha um joguinho
           </h1>
-          <button type="button" class="intro-ok-btn" onclick="startIntroAndCloseModal()">
+          <button type="button" id="introOkBtn" class="intro-ok-btn" onclick="startIntroAndCloseModal()">
             OK
           </button>
         </div>
@@ -2354,12 +2354,17 @@
       document.addEventListener(ev, syncFullscreenBodyClass);
     });
 
+    function isIntroModalOpen() {
+      const overlay = document.getElementById('introModalOverlay');
+      return Boolean(overlay && !overlay.classList.contains('hidden-modal'));
+    }
+
     function startIntroAndCloseModal() {
       const overlay = document.getElementById('introModalOverlay');
       if (overlay) {
         overlay.classList.add('hidden-modal');
+        overlay.setAttribute('aria-hidden', 'true');
       }
-      requestAndroidFullscreen();
       const audio = document.getElementById('introMusic');
       if (audio) {
         introStarted = true;
@@ -2367,7 +2372,45 @@
           console.warn('Não foi possível reproduzir intro.mp3:', err);
         });
       }
+      try {
+        requestAndroidFullscreen();
+      } catch (e) {}
+      const firstCard = document.querySelector('.bottom-catalog-row .catalog-card');
+      if (firstCard && typeof firstCard.focus === 'function') {
+        setTimeout(() => {
+          try { firstCard.focus({ preventScroll: true }); } catch (e) {}
+        }, 40);
+      }
     }
+
+    document.addEventListener('keydown', function (event) {
+      if (isIntroModalOpen() && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        event.stopPropagation();
+        startIntroAndCloseModal();
+      }
+    }, true);
+
+    (function bindIntroOkDirect() {
+      const attach = () => {
+        const okBtn = document.getElementById('introOkBtn');
+        if (!okBtn || okBtn.dataset.boundOk) return;
+        okBtn.dataset.boundOk = '1';
+        const handler = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          startIntroAndCloseModal();
+        };
+        okBtn.addEventListener('pointerup', handler, { passive: false });
+        okBtn.addEventListener('touchend', handler, { passive: false });
+        try { okBtn.focus({ preventScroll: true }); } catch (e) {}
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attach, { once: true });
+      } else {
+        attach();
+      }
+    })();
 
     let mobileAlertDismissed = false;
 
@@ -2599,19 +2642,27 @@
             })();
           <\/script>
           <style>
-            html, body, #jsdosScreen, canvas {
+            #wargusTouchLayer, #wargusTouchToggle {
+              display: none;
+            }
+            html.wargus-mobile-touch,
+            html.wargus-mobile-touch body,
+            html.wargus-mobile-touch #jsdosScreen,
+            html.wargus-mobile-touch canvas {
               touch-action: none !important;
               -webkit-user-select: none;
               user-select: none;
             }
-            #wargusTouchLayer {
+            html.wargus-mobile-touch #wargusTouchLayer {
+              display: block;
               position: fixed;
               inset: 0;
               z-index: 9990;
               background: transparent;
               touch-action: none;
             }
-            #wargusTouchToggle {
+            html.wargus-mobile-touch #wargusTouchToggle {
+              display: inline-flex;
               position: fixed;
               bottom: 10px;
               left: 10px;
@@ -2632,9 +2683,22 @@
           <button type="button" id="wargusTouchToggle">Touch Wargus: ON (Cursor Ativo)</button>
           <script>
             (function () {
+              const isMobileDevice =
+                /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+                (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+
               const layer = document.getElementById('wargusTouchLayer');
               const toggleBtn = document.getElementById('wargusTouchToggle');
               if (!layer || !toggleBtn) return;
+
+              // Em PC (teclado + mouse) o Touch Wargus fica totalmente desativado e removido
+              if (!isMobileDevice) {
+                layer.remove();
+                toggleBtn.remove();
+                return;
+              }
+
+              document.documentElement.classList.add('wargus-mobile-touch');
 
               let enabled = true;
               const DEADZONE = 16;
