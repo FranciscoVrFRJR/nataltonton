@@ -968,11 +968,11 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 1020px;
+      max-width: 1180px;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
       align-items: center;
       margin-top: -28px;
     }
@@ -1033,8 +1033,8 @@
 
     .catalog-thumb-wrap {
       width: 100%;
-      height: 395px;
-      min-height: 360px;
+      height: 350px;
+      min-height: 300px;
       border-radius: 11px;
       overflow: hidden;
       border: 2px solid rgba(251, 191, 36, 0.45);
@@ -1082,6 +1082,33 @@
       color: #e2e8f0;
       letter-spacing: 0.8px;
       text-transform: uppercase;
+    }
+
+    .catalog-card--apk {
+      text-decoration: none;
+      border-color: #22c55e;
+      background: linear-gradient(180deg, rgba(12, 34, 24, 0.96) 0%, rgba(9, 20, 34, 0.98) 100%);
+    }
+
+    .catalog-card--apk::before {
+      content: 'APK';
+      background: #15803d;
+      color: #fef08a;
+      border-color: #4ade80;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .catalog-card--apk:hover,
+    .catalog-card--apk.is-keyboard-selected,
+    .catalog-card--apk:focus-visible {
+      border-color: #4ade80;
+      box-shadow:
+        0 22px 42px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(74, 222, 128, 0.65),
+        0 0 40px rgba(251, 191, 36, 0.35);
     }
 
     /* =========================================================
@@ -2016,6 +2043,22 @@
             <div class="catalog-game-sub">Warcraft II Expansion</div>
           </div>
         </button>
+
+        <a
+          href="pwa/natal-warcraft.apk"
+          download="natal-warcraft.apk"
+          class="catalog-card catalog-card--apk"
+          data-apk-download="true"
+          aria-label="Baixar APK Android do PWA Builds"
+        >
+          <div class="catalog-thumb-wrap">
+            <img src="imagens/android.png" alt="Android APK - PWA Builds" />
+          </div>
+          <div class="catalog-caption-box">
+            <div class="catalog-game-title">Baixar APK</div>
+            <div class="catalog-game-sub">Android • PWA Builds</div>
+          </div>
+        </a>
       </section>
 
     </main>
@@ -2528,6 +2571,10 @@
       const cards = getCatalogCards();
       if (!cards.length) return;
       const targetCard = cards[selectedCatalogIndex] || cards[0];
+      if (targetCard.hasAttribute('data-apk-download')) {
+        targetCard.click();
+        return;
+      }
       const gameKey = targetCard.getAttribute('data-game-key');
       if (gameKey) {
         openWarcraftGame(gameKey);
