@@ -1840,6 +1840,12 @@
               let lastGameTapTime = 0;
               let lastGameTapX = 0;
               let lastGameTapY = 0;
+
+              const KEY_MAP = {
+                ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
+                ArrowDown:  { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
+                ArrowLeft:  { key: 'ArrowLeft',  code: 'ArrowLeft',  keyCode: 37 },
+                ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
               };
 
               function getCanvasTarget() {
