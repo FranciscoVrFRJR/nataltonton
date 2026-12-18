@@ -2605,127 +2605,49 @@
               -webkit-user-select: none;
               user-select: none;
             }
-            /* Zona mínima do analógico do dedão esquerdo (não cobre a tela inteira) */
-            #wargusThumbZone {
+            #wargusTouchLayer {
               position: fixed;
-              left: 12px;
-              bottom: 52px;
-              width: 176px;
-              height: 176px;
+              inset: 0;
               z-index: 9990;
-              border-radius: 26px;
-              border: 1.5px dashed rgba(251, 191, 36, 0.55);
-              background: rgba(15, 23, 42, 0.24);
+              background: transparent;
               touch-action: none;
-              display: none;
-              align-items: center;
-              justify-content: center;
-              pointer-events: auto;
-            }
-            #wargusThumbBase {
-              position: relative;
-              width: 124px;
-              height: 124px;
-              border-radius: 50%;
-              border: 2px solid rgba(251, 191, 36, 0.65);
-              background: radial-gradient(circle, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.78) 100%);
-              box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
-              pointer-events: none;
-            }
-            #wargusThumbKnob {
-              position: absolute;
-              left: 50%;
-              top: 50%;
-              width: 52px;
-              height: 52px;
-              margin-left: -26px;
-              margin-top: -26px;
-              border-radius: 50%;
-              border: 2px solid #fde047;
-              background: radial-gradient(circle at 35% 30%, #ef4444 0%, #991b1b 75%, #450a0a 100%);
-              box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-              transform: translate3d(0px, 0px, 0);
-              transition: transform 0.06s linear;
-              pointer-events: none;
-            }
-            #wargusThumbLabel {
-              position: absolute;
-              bottom: 6px;
-              left: 0;
-              right: 0;
-              text-align: center;
-              font-family: sans-serif;
-              font-size: 9px;
-              font-weight: 800;
-              letter-spacing: 0.6px;
-              color: #fde047;
-              text-transform: uppercase;
-              pointer-events: none;
             }
             #wargusTouchToggle {
               position: fixed;
               bottom: 10px;
-              left: 12px;
+              left: 10px;
               z-index: 9995;
-              padding: 6px 12px;
+              padding: 6px 10px;
               border-radius: 8px;
               border: 1px solid rgba(251, 191, 36, 0.85);
-              background: rgba(15, 23, 42, 0.88);
+              background: rgba(15, 23, 42, 0.86);
               color: #fde047;
               font-family: sans-serif;
               font-size: 11px;
               font-weight: 700;
               cursor: pointer;
               touch-action: manipulation;
-              display: none;
-            }
-            body.is-desktop-pc #wargusThumbZone,
-            body.is-desktop-pc #wargusTouchToggle {
-              display: none !important;
             }
           </style>
-          <div id="wargusThumbZone" aria-label="Analógico esquerdo Wargus">
-            <div id="wargusThumbBase">
-              <div id="wargusThumbKnob"></div>
-            </div>
-            <div id="wargusThumbLabel">Dedão Esq: Tela</div>
-          </div>
-          <button type="button" id="wargusTouchToggle">Wargus: ON</button>
+          <div id="wargusTouchLayer" aria-hidden="true"></div>
+          <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
           <script>
             (function () {
-              const zone = document.getElementById('wargusThumbZone');
-              const knob = document.getElementById('wargusThumbKnob');
+              const layer = document.getElementById('wargusTouchLayer');
               const toggleBtn = document.getElementById('wargusTouchToggle');
-              if (!zone || !knob || !toggleBtn) return;
-
-              function detectMobileDevice() {
-                const ua = navigator.userAgent || '';
-                const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-                const isIPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-                const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-                const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-                const finePointerOnly = window.matchMedia && window.matchMedia('(pointer: fine)').matches && !coarsePointer;
-
-                if (isMobileUA || isIPadOS) return true;
-                if (finePointerOnly && !hasTouch) return false;
-                return Boolean(hasTouch && coarsePointer);
-              }
-
-              const isMobile = detectMobileDevice();
-              if (!isMobile) {
-                document.body.classList.add('is-desktop-pc');
-                zone.style.display = 'none';
-                toggleBtn.style.display = 'none';
-                return;
-              }
+              if (!layer || !toggleBtn) return;
 
               let enabled = true;
               const DEADZONE = 16;
-              const MAX_RADIUS = 38;
+              const TAP_MAX_DIST = 12;
+              const TAP_MAX_MS = 240;
+
               let activeKeys = new Set();
-              let stickTouchId = null;
-              let centerX = 0;
-              let centerY = 0;
+              let primaryTouch = null;
+              let twoFingerDown = false;
+              let twoFingerStartTime = 0;
+              let twoFingerMoved = false;
+              let rightClickFired = false;
 
               const KEY_MAP = {
                 ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
@@ -2767,53 +2689,98 @@
 
               function clearPanKeys() {
                 ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false));
-                knob.style.transform = 'translate3d(0px, 0px, 0)';
+              }
+
+              function sendMouseButton(clientX, clientY, button, isRight) {
+                const target = getCanvasTarget();
+                if (!target || !target.dispatchEvent) return;
+                const buttons = isRight ? 2 : 1;
+                const common = {
+                  clientX,
+                  clientY,
+                  button,
+                  buttons,
+                  bubbles: true,
+                  cancelable: true,
+                  view: window
+                };
+                target.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
+                target.dispatchEvent(new MouseEvent('mousedown', common));
+                setTimeout(() => {
+                  target.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
+                  if (isRight) {
+                    target.dispatchEvent(new MouseEvent('contextmenu', common));
+                  } else {
+                    target.dispatchEvent(new MouseEvent('click', { ...common, buttons: 0 }));
+                  }
+                }, 35);
               }
 
               function setLayerEnabled(state) {
                 enabled = state;
                 clearPanKeys();
-                stickTouchId = null;
-                zone.style.display = enabled ? 'flex' : 'none';
-                toggleBtn.textContent = enabled ? 'Wargus: ON' : 'Wargus: OFF';
+                layer.style.pointerEvents = enabled ? 'auto' : 'none';
+                layer.style.display = enabled ? 'block' : 'none';
+                toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
               }
-
-              toggleBtn.style.display = 'block';
-              setLayerEnabled(true);
 
               toggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 setLayerEnabled(!enabled);
               });
 
-              zone.addEventListener('touchstart', (e) => {
+              const uiObserver = new MutationObserver(() => {
+                const menuOpen = Boolean(
+                  document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]')
+                );
+                if (menuOpen && enabled) {
+                  setLayerEnabled(false);
+                }
+              });
+              uiObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+
+              layer.addEventListener('touchstart', (e) => {
                 if (!enabled) return;
                 e.preventDefault();
-                e.stopPropagation();
-                if (stickTouchId !== null) return;
+
+                if (e.touches.length >= 2) {
+                  clearPanKeys();
+                  primaryTouch = null;
+                  twoFingerDown = true;
+                  twoFingerStartTime = performance.now();
+                  twoFingerMoved = false;
+                  rightClickFired = false;
+                  return;
+                }
+
                 const t = e.changedTouches[0];
-                if (!t) return;
-                stickTouchId = t.identifier;
-                const rect = zone.getBoundingClientRect();
-                centerX = rect.left + rect.width / 2;
-                centerY = rect.top + rect.height / 2;
+                primaryTouch = {
+                  id: t.identifier,
+                  startX: t.clientX,
+                  startY: t.clientY,
+                  startTime: performance.now(),
+                  moved: false
+                };
               }, { passive: false });
 
-              zone.addEventListener('touchmove', (e) => {
-                if (!enabled || stickTouchId === null) return;
+              layer.addEventListener('touchmove', (e) => {
+                if (!enabled) return;
                 e.preventDefault();
-                e.stopPropagation();
-                const t = Array.from(e.touches).find(touch => touch.identifier === stickTouchId);
+
+                if (twoFingerDown && e.touches.length >= 2) {
+                  twoFingerMoved = true;
+                  return;
+                }
+
+                if (!primaryTouch) return;
+                const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
                 if (!t) return;
 
-                let dx = t.clientX - centerX;
-                let dy = t.clientY - centerY;
-                const dist = Math.hypot(dx, dy);
-                if (dist > MAX_RADIUS) {
-                  dx = (dx / dist) * MAX_RADIUS;
-                  dy = (dy / dist) * MAX_RADIUS;
+                const dx = t.clientX - primaryTouch.startX;
+                const dy = t.clientY - primaryTouch.startY;
+                if (Math.hypot(dx, dy) > TAP_MAX_DIST) {
+                  primaryTouch.moved = true;
                 }
-                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
 
                 sendKey('ArrowLeft',  dx < -DEADZONE);
                 sendKey('ArrowRight', dx >  DEADZONE);
@@ -2821,19 +2788,265 @@
                 sendKey('ArrowDown',  dy >  DEADZONE);
               }, { passive: false });
 
-              function releaseStick(e) {
-                if (stickTouchId === null) return;
-                const ended = Array.from(e.changedTouches || []).some(touch => touch.identifier === stickTouchId);
-                if (!ended && e.touches && e.touches.length > 0) return;
+              function onTouchEndOrCancel(e) {
+                if (!enabled) return;
                 e.preventDefault();
-                e.stopPropagation();
-                stickTouchId = null;
+
+                if (twoFingerDown) {
+                  if (e.touches.length === 0) {
+                    const elapsed = performance.now() - twoFingerStartTime;
+                    if (!rightClickFired && (!twoFingerMoved || elapsed < 350)) {
+                      const t = e.changedTouches[0];
+                      if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
+                      rightClickFired = true;
+                    }
+                    twoFingerDown = false;
+                  }
+                  return;
+                }
+
+                if (!primaryTouch) return;
+                const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
+                if (!ended) return;
+
+                const elapsed = performance.now() - primaryTouch.startTime;
+                const wasTap = !primaryTouch.moved && elapsed <= TAP_MAX_MS;
+                const x = ended.clientX;
+                const y = ended.clientY;
+
                 clearPanKeys();
+                primaryTouch = null;
+
+                if (wasTap) {
+                  sendMouseButton(x, y, 0, false);
+                }
               }
 
-              zone.addEventListener('touchend', releaseStick, { passive: false });
-              zone.addEventListener('touchcancel', releaseStick, { passive: false });
+              layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
+              layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
             })();
           <\/script>
         </body>
+        </html>
+      `;
+
+      hostEl.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.id = 'jsdos-warcraft-frame';
+      iframe.allow = 'autoplay; fullscreen; gamepad; pointer-lock';
+      iframe.srcdoc = iframeHtml;
+      hostEl.appendChild(iframe);
+    }
+
+    function returnToMainScreen() {
+      backspaceExitTriggered = true;
+      currentGameSessionId += 1;
+      clearWallpaperSplash();
+
+      const mainWrapper = document.getElementById('mainStageWrapper');
+      const emuWrapper = document.getElementById('emulatorStageWrapper');
+      const hostEl = document.getElementById('dosEmulatorHost');
+
+      const iframe = document.getElementById('jsdos-warcraft-frame');
+      if (iframe) {
+        try {
+          iframe.srcdoc = '';
+          iframe.src = 'about:blank';
+        } catch (e) {}
+      }
+      hostEl.innerHTML = '';
+
+      document.body.classList.remove('app-immersive-fullscreen');
+      emuWrapper.classList.add('hidden-stage');
+      mainWrapper.classList.remove('hidden-stage');
+
+      resumeIndexEffectsAfterGame();
+    }
+
+    window.addEventListener('resize', () => {
+      fitArcadeStageToViewport();
+      fitEmulatorViewport1280();
+    });
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        fitArcadeStageToViewport();
+        fitEmulatorViewport1280();
+      }, 120);
+    });
+
+    createSnowflakes();
+    fitArcadeStageToViewport();
+    fitEmulatorViewport1280();
+
+
+    // =========================================================
+    // NAVEGAÇÃO POR TECLADO:
+    // - Enter no modal inicial -> aciona .intro-ok-btn
+    // - Setas (Esquerda/Direita/Cima/Baixo) -> seleciona o jogo
+    // - Enter na seleção -> entra na tela do jogo
+    // - 1x Backspace na tela do jogo -> clica em .back-to-main-btn
+    // =========================================================
+    let selectedCatalogIndex = 0;
+    let backspaceExitTriggered = false;
+
+    function isIntroModalVisible() {
+      const overlay = document.getElementById('introModalOverlay');
+      return Boolean(overlay && !overlay.classList.contains('hidden-modal'));
+    }
+
+    function isEmulatorScreenActive() {
+      const emuWrapper = document.getElementById('emulatorStageWrapper');
+      return Boolean(emuWrapper && !emuWrapper.classList.contains('hidden-stage'));
+    }
+
+    function getCatalogCards() {
+      return Array.from(document.querySelectorAll('#arcadeViewport1280 .bottom-catalog-row .catalog-card'));
+    }
+
+    function updateCatalogSelection(newIndex, shouldFocus = false) {
+      const cards = getCatalogCards();
+      if (!cards.length) return;
+      const total = cards.length;
+      selectedCatalogIndex = ((newIndex % total) + total) % total;
+
+      cards.forEach((card, idx) => {
+        const isSelected = idx === selectedCatalogIndex;
+        card.classList.toggle('is-keyboard-selected', isSelected);
+        card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      });
+
+      if (shouldFocus && !isIntroModalVisible() && !isEmulatorScreenActive()) {
+        try {
+          cards[selectedCatalogIndex].focus({ preventScroll: true });
+        } catch (e) {}
+      }
+    }
+
+    function triggerIntroOkButton() {
+      const okBtn = document.querySelector('#introModalOverlay .intro-ok-btn');
+      if (okBtn) {
+        okBtn.click();
+      } else {
+        startIntroAndCloseModal();
+      }
+      setTimeout(() => {
+        updateCatalogSelection(selectedCatalogIndex, true);
+      }, 60);
+    }
+
+    function openSelectedCatalogGame() {
+      const cards = getCatalogCards();
+      if (!cards.length) return;
+      const targetCard = cards[selectedCatalogIndex] || cards[0];
+      if (targetCard.hasAttribute('data-apk-download')) {
+        targetCard.click();
+        return;
+      }
+      const gameKey = targetCard.getAttribute('data-game-key');
+      if (gameKey) {
+        openWarcraftGame(gameKey);
+      } else {
+        targetCard.click();
+      }
+    }
+
+    function triggerBackToMainButton() {
+      if (backspaceExitTriggered) return;
+      backspaceExitTriggered = true;
+      const backBtn = document.querySelector('#emulatorStageWrapper .back-to-main-btn');
+      if (backBtn) {
+        backBtn.click();
+      } else {
+        returnToMainScreen();
+      }
+      setTimeout(() => {
+        updateCatalogSelection(selectedCatalogIndex, true);
+      }, 60);
+    }
+
+    function handleGlobalKeyDown(event) {
+      if (!event) return;
+      const key = event.key;
+
+      // 1) Se estiver na tela do jogo: 1x Backspace sai e clica no botão voltar
+      if (isEmulatorScreenActive()) {
+        if (key === 'Backspace') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!event.repeat) {
+            triggerBackToMainButton();
+          }
+        }
+        return;
+      }
+
+      // 2) Se o modal inicial estiver aberto: Enter aciona o botão .intro-ok-btn
+      if (isIntroModalVisible()) {
+        if (key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!event.repeat) {
+            triggerIntroOkButton();
+          }
+        }
+        return;
+      }
+
+      // 3) Tela principal visível: setas selecionam o jogo e Enter abre o jogo
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        event.preventDefault();
+        updateCatalogSelection(selectedCatalogIndex + 1, true);
+        return;
+      }
+
+      if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        event.preventDefault();
+        updateCatalogSelection(selectedCatalogIndex - 1, true);
+        return;
+      }
+
+      if (key === 'Enter') {
+        event.preventDefault();
+        if (!event.repeat) {
+          openSelectedCatalogGame();
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleGlobalKeyDown, true);
+
+    // Sincroniza seleção quando o usuário passa o mouse ou foca um card
+    function initCatalogKeyboardNav() {
+      const cards = getCatalogCards();
+      cards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          updateCatalogSelection(idx, false);
+        });
+        card.addEventListener('focus', () => {
+          updateCatalogSelection(idx, false);
+        });
+      });
+      updateCatalogSelection(0, false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCatalogKeyboardNav, { once: true });
+    } else {
+      initCatalogKeyboardNav();
+    }
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => reg.update().catch(() => {}))
+          .catch((err) => console.warn('Falha ao registrar Service Worker:', err));
+      });
+    }
+  </script>
+
+
+
+
+</body>
 </html>
