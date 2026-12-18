@@ -1823,6 +1823,7 @@
               const TAP_MAX_MS = 240;
               const DOUBLE_TAP_MAX_MS = 800;
               const DOUBLE_TAP_MAX_DIST = 42;
+              const KEY_M = { key: 'm', code: 'KeyM', keyCode: 77 };
 
               let activeKeys = new Set();
               let primaryTouch = null;
@@ -1835,11 +1836,10 @@
               let lastLayerTapX = 0;
               let lastLayerTapY = 0;
 
-              const KEY_MAP = {
-                ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',    keyCode: 38 },
-                ArrowDown:  { key: 'ArrowDown',  code: 'ArrowDown',  keyCode: 40 },
-                ArrowLeft:  { key: 'ArrowLeft',  code: 'ArrowLeft',  keyCode: 37 },
-                ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
+              let lastToggleTapTime = 0;
+              let lastGameTapTime = 0;
+              let lastGameTapX = 0;
+              let lastGameTapY = 0;
               };
 
               function getCanvasTarget() {
@@ -1892,6 +1892,30 @@
                 ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false));
               }
 
+              function sendKeyM() {
+                const evInit = {
+                  key: KEY_M.key,
+                  code: KEY_M.code,
+                  keyCode: KEY_M.keyCode,
+                  which: KEY_M.keyCode,
+                  bubbles: true,
+                  cancelable: true
+                };
+                const target = getCanvasTarget();
+                window.dispatchEvent(new KeyboardEvent('keydown', evInit));
+                document.dispatchEvent(new KeyboardEvent('keydown', evInit));
+                if (target && target.dispatchEvent) {
+                  target.dispatchEvent(new KeyboardEvent('keydown', evInit));
+                }
+                setTimeout(() => {
+                  window.dispatchEvent(new KeyboardEvent('keyup', evInit));
+                  document.dispatchEvent(new KeyboardEvent('keyup', evInit));
+                  if (target && target.dispatchEvent) {
+                    target.dispatchEvent(new KeyboardEvent('keyup', evInit));
+                  }
+                }, 55);
+              }
+
               function sendMouseButton(clientX, clientY, button, isRight) {
                 const target = getCanvasTarget();
                 if (!target || !target.dispatchEvent) return;
@@ -1932,8 +1956,48 @@
 
               toggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
+                const now = performance.now();
+                if (lastToggleTapTime > 0 && (now - lastToggleTapTime) <= DOUBLE_TAP_MAX_MS) {
+                  lastToggleTapTime = 0;
+                  sendKeyM();
+                  return;
+                }
+                lastToggleTapTime = now;
                 setLayerEnabled(!enabled);
               });
+
+              toggleBtn.addEventListener('dblclick', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                lastToggleTapTime = 0;
+                sendKeyM();
+              });
+
+              const gameScreenEl = document.getElementById('jsdosScreen');
+              if (gameScreenEl) {
+                gameScreenEl.addEventListener('touchend', (e) => {
+                  if (!enabled) return;
+                  if (e.touches.length > 0) return;
+                  const t = e.changedTouches && e.changedTouches[0];
+                  if (!t) return;
+                  const now = performance.now();
+                  const dist = Math.hypot(t.clientX - lastGameTapX, t.clientY - lastGameTapY);
+                  if (lastGameTapTime > 0 && (now - lastGameTapTime) <= DOUBLE_TAP_MAX_MS && dist <= DOUBLE_TAP_MAX_DIST) {
+                    lastGameTapTime = 0;
+                    sendKeyM();
+                  } else {
+                    lastGameTapTime = now;
+                    lastGameTapX = t.clientX;
+                    lastGameTapY = t.clientY;
+                  }
+                }, { passive: true });
+
+                gameScreenEl.addEventListener('dblclick', (e) => {
+                  if (!enabled) return;
+                  lastGameTapTime = 0;
+                  sendKeyM();
+                });
+              }
 
               if (fsBtn) {
                 const toggleWargusFullscreen = (e) => {
@@ -2076,7 +2140,7 @@
                   const dist = Math.hypot(x - lastLayerTapX, y - lastLayerTapY);
                   if (lastLayerTapTime > 0 && (now - lastLayerTapTime) <= DOUBLE_TAP_MAX_MS && dist <= DOUBLE_TAP_MAX_DIST) {
                     lastLayerTapTime = 0;
-                    sendMouseButton(x, y, 2, true);
+                    sendKeyM();
                   } else {
                     lastLayerTapTime = now;
                     lastLayerTapX = x;
@@ -2093,7 +2157,7 @@
                 if (!enabled || isInsideFullscreenBtn(e.target)) return;
                 e.preventDefault();
                 e.stopPropagation();
-                sendMouseButton(e.clientX, e.clientY, 2, true);
+                sendKeyM();
               });
             })();
           <\/script>
