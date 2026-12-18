@@ -2807,12 +2807,12 @@
                   dx *= ratio;
                   dy *= ratio;
                 }
-                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+                knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
               }
 
               function resetKnob() {
                 layer.classList.remove('is-active');
-                knob.style.transform = 'translate3d(0px, 0px, 0px)';
+                knob.style.transform = 'translate3d(0, 0, 0)';
               }
 
               function sendKey(name, isDown) {
