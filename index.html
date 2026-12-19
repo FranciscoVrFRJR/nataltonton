@@ -2333,9 +2333,11 @@
       <div class="emulator-frame-shell">
         <div id="dosEmulatorHost"></div>
         <div id="wallpaperSplashOverlay" class="wallpaper-splash-overlay is-hidden" aria-hidden="true">
-          <img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
-          <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
-        </div>
+  <img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
+  <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
+  <img id="splashWallpaperC" class="wallpaper-splash-slide" alt="" />
+  <img id="splashWallpaperD" class="wallpaper-splash-slide" alt="" />
+</div>
         <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
           <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 2 minutos....</p>
         </div>
@@ -2345,10 +2347,44 @@
 
   <script>
     const WARCRAFT_GAMES = {
-      wc1: { title: 'Warcraft 1: Orcs & Humans', romPath: 'MEMO/PC/warcraft.jsdos', dosExecutable: 'WAR.EXE', type: 'dos', wallpapers: ['imagens/Wallpaper3.jpeg', 'imagens/wallpaper4.jpeg'] },
-      wc2tod: { title: 'Warcraft II: Tides of Darkness', romPath: 'MEMO/PC/war2.jsdos', dosExecutable: 'war2.exe', type: 'dos', wallpapers: ['imagens/Wallpaper1.jpeg', 'imagens/wallpaper6.jpeg'] },
-      wc2bdp: { title: 'Warcraft II: Beyond the Dark Portal', romPath: 'MEMO/PC/War2Beyong.jsdos', dosExecutable: 'W2.EXE', type: 'dos', wallpapers: ['imagens/Wallpaper2.jpeg', 'imagens/wallpaper5.jpeg'] }
-    };
+  wc1: {
+    title: 'Warcraft 1: Orcs & Humans',
+    romPath: 'MEMO/PC/warcraft.jsdos',
+    dosExecutable: 'WAR.EXE',
+    type: 'dos',
+    wallpapers: [
+      'imagens/Wallpaper3.jpeg',
+      'imagens/wallpaper4.jpeg',
+      'imagens/Wallpaper13.png',
+      'imagens/wallpaper11.png'
+    ]
+  },
+  wc2tod: {
+    title: 'Warcraft II: Tides of Darkness',
+    romPath: 'MEMO/PC/war2.jsdos',
+    dosExecutable: 'war2.exe',
+    type: 'dos',
+    wallpapers: [
+      'imagens/Wallpaper1.jpeg',
+      'imagens/wallpaper6.jpeg',
+      'imagens/wallpaper9.png',
+      'imagens/wallpaper12.png'
+    ]
+  },
+  wc2bdp: {
+    title: 'Warcraft II: Beyond the Dark Portal',
+    romPath: 'MEMO/PC/War2Beyong.jsdos',
+    dosExecutable: 'W2.EXE',
+    type: 'dos',
+    wallpapers: [
+      'imagens/Wallpaper2.jpeg',
+      'imagens/wallpaper5.jpeg',
+      'imagens/wallpaper10.png',
+      'imagens/Wallpaper8.jpeg'
+    ]
+  }
+};
+
 
     let introStarted = false;
     let splashTimers = [];
@@ -2361,15 +2397,24 @@
     function clearWallpaperSplash() {
       splashTimers.forEach((id) => clearTimeout(id));
       splashTimers = [];
-      if (splashCycleInterval !== null) { clearInterval(splashCycleInterval); splashCycleInterval = null; }
+      if (splashCycleInterval !== null) {
+        clearInterval(splashCycleInterval);
+        splashCycleInterval = null;
+      }
       activeSplashSessionId = 0;
+
       const overlay = document.getElementById('wallpaperSplashOverlay');
-      const slideA = document.getElementById('splashWallpaperA');
-      const slideB = document.getElementById('splashWallpaperB');
       const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+      const slideIds = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD'];
+
       if (overlay) overlay.classList.add('is-hidden');
-      if (slideA) { slideA.classList.remove('is-visible'); slideA.removeAttribute('src'); }
-      if (slideB) { slideB.classList.remove('is-visible'); slideB.removeAttribute('src'); }
+      slideIds.forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.classList.remove('is-visible');
+          img.removeAttribute('src');
+        }
+      });
       if (loadingBanner) loadingBanner.classList.add('is-hidden');
     }
 
@@ -2377,35 +2422,47 @@
       clearWallpaperSplash();
       const expectedSessionId = Number(sessionId) || currentGameSessionId;
       activeSplashSessionId = expectedSessionId;
-      const pair = Array.isArray(wallpapers) ? wallpapers.slice(0, 2) : [];
-      const overlay = document.getElementById('wallpaperSplashOverlay');
-      const slideA = document.getElementById('splashWallpaperA');
-      const slideB = document.getElementById('splashWallpaperB');
-      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
-      if (loadingBanner) loadingBanner.classList.remove('is-hidden');
-      if (pair.length < 2 || !overlay || !slideA || !slideB) return;
 
-      new Image().src = pair[0];
-      new Image().src = pair[1];
-      slideA.src = pair[0];
-      slideB.src = pair[1];
-      slideA.classList.remove('is-visible');
-      slideB.classList.remove('is-visible');
+      const list = Array.isArray(wallpapers) ? wallpapers.slice(0, 4).filter(Boolean) : [];
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+      const slides = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if (loadingBanner) loadingBanner.classList.remove('is-hidden');
+      if (!list.length || !overlay || !slides.length) return;
+
+      const activeSlides = slides.slice(0, list.length);
+      list.forEach((src, i) => {
+        const preload = new Image();
+        preload.src = src;
+        activeSlides[i].src = src;
+        activeSlides[i].classList.remove('is-visible');
+      });
+
       overlay.classList.remove('is-hidden');
 
-      let showFirst = true;
-      const applySlideState = (useFirst) => {
+      let activeIndex = 0;
+      const applySlideState = (idx) => {
         if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
-        if (useFirst) { slideA.classList.add('is-visible'); slideB.classList.remove('is-visible'); }
-        else { slideB.classList.add('is-visible'); slideA.classList.remove('is-visible'); }
+        activeSlides.forEach((img, i) => {
+          img.classList.toggle('is-visible', i === idx);
+        });
       };
 
-      splashTimers.push(setTimeout(() => applySlideState(true), 50));
-      splashCycleInterval = setInterval(() => {
-        if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) { clearWallpaperSplash(); return; }
-        showFirst = !showFirst;
-        applySlideState(showFirst);
-      }, 8000);
+      splashTimers.push(setTimeout(() => applySlideState(0), 50));
+
+      if (activeSlides.length > 1) {
+        splashCycleInterval = setInterval(() => {
+          if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) {
+            clearWallpaperSplash();
+            return;
+          }
+          activeIndex = (activeIndex + 1) % activeSlides.length;
+          applySlideState(activeIndex);
+        }, 8000);
+      }
     }
 
     function requestAndroidFullscreen() {
@@ -2608,7 +2665,7 @@
               --wargus-matrix-btn-h: 68px;
               position: relative;
               flex: 0 0 0px;
-              width: 150px;
+              width: 180px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-right: 2px solid rgba(251, 191, 36, 0.45);
