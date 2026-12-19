@@ -92,6 +92,17 @@
       display: flex;
     }
 
+
+.dos-container,
+.dos-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain; /* ou fill, se quiser esticar tudo */
+  image-rendering: pixelated; /* mantém o pixel art nítido */
+}
+
     .mobile-alert-content {
       display: flex;
       align-items: center;
