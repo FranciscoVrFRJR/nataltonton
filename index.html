@@ -2370,7 +2370,7 @@
       'imagens/Wallpaper2.jpeg',
       'imagens/wallpaper5.jpeg',
       'imagens/wallpaper10.png',
-      'imagens/wallpaper8.jpeg'
+      'imagens/Wallpaper8.jpeg'
     ]
   }
 };
@@ -2812,7 +2812,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
             </div>
           </div>
           <div class="wargus-bottom-bar">
-            <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
+            <button type="button" id="wargusTouchToggle">Toque: ON</button>
             <button type="button" id="wargusFullscreenBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
           </div>
           <script>
@@ -3017,7 +3017,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
                 enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
-                toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
+                toggleBtn.textContent = enabled ? 'Toque: ON' : 'Toque: OFF (Teclado)';
                 try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
               }
 
