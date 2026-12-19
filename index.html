@@ -1893,6 +1893,14 @@
               text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
             }
             .wargus-altc-btn:active, .wargus-altc-btn.is-pressed { opacity: 0.98; transform: scale(0.94); }
+            .wargus-altc-btn.is-latched {
+              opacity: 1;
+              background: rgba(34, 197, 94, 0.85);
+              border-color: #fef08a;
+              color: #052e16;
+              text-shadow: none;
+              box-shadow: 0 0 12px rgba(74, 222, 128, 0.85);
+            }
 
             #jsdosScreen { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; background: #000; overflow: hidden; touch-action: none !important; }
             body.wargus-touch-mode .sidebar,
@@ -1957,6 +1965,7 @@
           <script>
             (function () {
               const bundleUrl = ${JSON.stringify(absoluteBundleUrl)};
+              const gameKey = ${JSON.stringify(gameKey)};
               const sessionId = ${JSON.stringify(activeSessionId)};
               window.__INITIAL_TOUCH_ENABLED__ = ${JSON.stringify(initialTouchEnabled)};
               const targetEl = document.getElementById('jsdosScreen');
@@ -2304,6 +2313,9 @@ function bindCanvasCursorHide(canvas) {
                     lilacTouchActive = false;
                     lilacTouchId = null;
                     updateRightClickModeVisual();
+                    if (typeof setShiftLatched === 'function' && shiftLatched) {
+                      setShiftLatched(false);
+                    }
                   }
                 }
                 layer.classList.toggle('is-disabled', !enabled);
@@ -2505,11 +2517,53 @@ function bindCanvasCursorHide(canvas) {
                 btn.addEventListener('touchstart', pressAttack, { passive: false });
                 btn.addEventListener('click', pressAttack);
               });
+              const altCBtn = document.getElementById('wargusAltCBtn');
+              const isWc1 = gameKey === 'wc1';
+              let shiftLatched = false;
+
+              function setShiftLatched(nextState) {
+                shiftLatched = Boolean(nextState);
+                if (!altCBtn) return;
+                altCBtn.textContent = shiftLatched ? 'S:ON' : 'S:OFF';
+                altCBtn.classList.toggle('is-latched', shiftLatched);
+                altCBtn.classList.toggle('is-pressed', shiftLatched);
+                altCBtn.setAttribute('aria-pressed', shiftLatched ? 'true' : 'false');
+                dispatchRawKey(CONTROL_KEYS.ShiftLeft, shiftLatched, { shiftKey: shiftLatched });
+              }
+
+              function syncAltCBtnForGame() {
+                if (!altCBtn) return;
+                shiftLatched = false;
+                altCBtn.classList.remove('is-latched', 'is-pressed');
+                altCBtn.setAttribute('aria-pressed', 'false');
+                if (isWc1) {
+                  altCBtn.textContent = 'S:OFF';
+                  altCBtn.setAttribute('aria-label', 'Alternar Shift (S:ON / S:OFF)');
+                } else {
+                  altCBtn.textContent = 'Alt+C';
+                  altCBtn.setAttribute('aria-label', 'Atalho Alt+C');
+                }
+              }
+              syncAltCBtnForGame();
+
               document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
-                const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
+                const pressAltC = (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (isWc1) {
+                    setShiftLatched(!shiftLatched);
+                    return;
+                  }
+                  btn.classList.add('is-pressed');
+                  triggerAltC();
+                  setTimeout(() => btn.classList.remove('is-pressed'), 120);
+                };
                 btn.addEventListener('touchstart', pressAltC, { passive: false });
                 btn.addEventListener('click', pressAltC);
               });
+
+              window.addEventListener('pagehide', () => { if (shiftLatched) setShiftLatched(false); });
+              window.addEventListener('beforeunload', () => { if (shiftLatched) setShiftLatched(false); });
 
               new MutationObserver(() => {
                 if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
