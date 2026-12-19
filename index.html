@@ -1529,6 +1529,55 @@
       opacity: 1;
       transform: scale(1.03);
     }
+  
+    /* Gameplay FX Pause & Hide Rules */
+    body.game-running .christmas-sky-scene,
+    body.game-running .snowfall-container,
+    body.game-running .orc-barracks-structure,
+    body.game-running .orc-pig-farm-structure,
+    body.game-running .troll-lumber-structure,
+    body.game-running .wooden-cabin,
+    body.game-running .horde-march-track,
+    body.game-running .santa-sleigh-flight,
+    body.game-running .stars-layer,
+    body.game-running .tree-star,
+    body.game-running .tree-ornament,
+    body.game-running .cabin-smoke,
+    body.game-running .horde-unit,
+    body.game-running .unit-shadow,
+    body.game-running .limb-leg-front,
+    body.game-running .limb-leg-back,
+    body.game-running .limb-arm-front,
+    body.game-running .limb-arm-back,
+    body.game-running .body-torso,
+    body.game-running .head-group,
+    body.game-running .dk-cape,
+    body.game-running .sleigh-rocker,
+    body.game-running .santa-torso-group,
+    body.game-running .santa-head-group,
+    body.game-running .santa-arm-wave,
+    body.game-running .deer-gallop-a,
+    body.game-running .deer-gallop-b,
+    body.game-running .deer-head-nod,
+    body.game-running .deer-leg-front,
+    body.game-running .deer-leg-back,
+    body.game-running .sleigh-sparkle,
+    body.game-running .bk-flag,
+    body.game-running .lumber-saw,
+    body.game-running .fx-animated {
+      animation-play-state: paused !important;
+      animation: none !important;
+    }
+
+    body.game-running .christmas-sky-scene,
+    body.game-running .snowfall-container,
+    body.game-running .horde-march-track,
+    body.game-running .santa-sleigh-flight,
+    body.game-running .snowflake {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
   </style>
   <script>
     window.__pendingWarcraftGameKey = null;
@@ -3142,7 +3191,57 @@
               layer.addEventListener('dblclick', (e) => { if (enabled && !isInsideFullscreenBtn(e.target)) { e.preventDefault(); e.stopPropagation(); sendKeyM(); } });
             })();
           <\/script>
-        </body>
+        <script>
+
+    function setAllFxAnimationState(paused) {
+      const state = paused ? 'paused' : 'running';
+      const nodes = document.querySelectorAll(
+        '.fx-animated, .snowflake, .horde-unit, .unit-shadow, .limb-leg-front, .limb-leg-back, ' +
+        '.limb-arm-front, .limb-arm-back, .body-torso, .head-group, .dk-cape, .santa-sleigh-flight, ' +
+        '.sleigh-rocker, .santa-torso-group, .santa-head-group, .santa-arm-wave, .deer-gallop-a, ' +
+        '.deer-gallop-b, .deer-head-nod, .deer-leg-front, .deer-leg-back, .sleigh-sparkle, ' +
+        '.bk-flag, .lumber-saw, .stars-layer, .tree-star, .tree-ornament, .cabin-smoke'
+      );
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].style.animationPlayState = state;
+      }
+    }
+
+    function pauseIndexEffectsForGame() {
+      document.body.classList.add('game-running');
+      setAllFxAnimationState(true);
+      const snowContainer = document.getElementById('snowfallContainer');
+      if (snowContainer) snowContainer.innerHTML = '';
+      const audio = document.getElementById('introMusic');
+      if (audio) audio.pause();
+    }
+
+    function resumeIndexEffectsAfterGame() {
+      document.body.classList.remove('game-running');
+      if (window.__pendingWarcraftGameKey && typeof openWarcraftGame === 'function') {
+        var _k = window.__pendingWarcraftGameKey;
+        window.__pendingWarcraftGameKey = null;
+        setTimeout(function () { openWarcraftGame(_k); }, 0);
+      }
+      if (typeof createSnowflakes === 'function') createSnowflakes();
+      setAllFxAnimationState(false);
+      if (typeof fitArcadeStageToViewport === 'function') fitArcadeStageToViewport();
+      const audio = document.getElementById('introMusic');
+      if (audio && typeof introStarted !== 'undefined' && introStarted) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        setAllFxAnimationState(true);
+      } else if (!document.body.classList.contains('game-running')) {
+        setAllFxAnimationState(false);
+      }
+    });
+
+  </script>
+</body>
         </html>
       `;
 
