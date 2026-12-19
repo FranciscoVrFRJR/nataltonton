@@ -38,18 +38,18 @@
     }
 
     html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
-  overflow: hidden;
-  background-color: var(--night-top);
-  color: #f8fafc;
-  font-family: 'Montserrat', sans-serif;
-  overscroll-behavior: none;
-  -webkit-tap-highlight-color: transparent;
-}
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--night-top);
+      color: #f8fafc;
+      font-family: 'Montserrat', sans-serif;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html.force-landscape-mobile,
     html.force-landscape-mobile body {
@@ -182,9 +182,9 @@
 
     #emulatorViewport1280 {
       --wargus-dock-left: 236px;
-      --wargus-dock-right: 236px;
+      --wargus-dock-right: 150px;
       background: #03081c;
-      padding: 14px 20px 16px;
+      padding: 12px 14px 12px;
       display: flex;
       flex-direction: column;
     }
@@ -439,7 +439,6 @@
       border-radius: 0 0 2px 2px;
     }
 
-    /* Barracks dos Orcs à esquerda da casinha */
     .orc-barracks-structure {
       position: absolute;
       bottom: 2.2%;
@@ -450,7 +449,6 @@
       pointer-events: none;
     }
 
-    /* Lumber dos Trolls à direita da casinha */
     .troll-lumber-structure {
       position: absolute;
       bottom: 2.2%;
@@ -619,7 +617,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Casinha de madeira na neve MAIOR e bem embaixo no centro */
     .wooden-cabin {
       position: absolute;
       bottom: 2.5%;
@@ -632,126 +629,6 @@
       pointer-events: none;
     }
 
-    .cabin-chimney {
-      position: absolute;
-      right: 13px;
-      top: 4px;
-      width: 11px;
-      height: 18px;
-      background: #57534e;
-      border: 1px solid #292524;
-      border-radius: 2px 2px 0 0;
-    }
-
-    .cabin-smoke {
-      position: absolute;
-      right: 14px;
-      top: -8px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(241, 245, 249, 0.65);
-      animation: chimneySmoke 2.8s ease-out infinite;
-    }
-
-    @keyframes chimneySmoke {
-      0% { transform: translate(0, 0) scale(0.7); opacity: 0.7; }
-      100% { transform: translate(-10px, -22px) scale(1.7); opacity: 0; }
-    }
-
-    .cabin-roof {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 46px solid transparent;
-      border-right: 46px solid transparent;
-      border-bottom: 24px solid #78350f;
-      z-index: 2;
-    }
-
-    .cabin-roof-snow {
-      position: absolute;
-      top: 11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 46px solid transparent;
-      border-right: 46px solid transparent;
-      border-bottom: 11px solid #ffffff;
-      z-index: 3;
-    }
-
-    .cabin-walls {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 66px;
-      height: 30px;
-      background: repeating-linear-gradient(
-        180deg,
-        #92400e 0px,
-        #92400e 5px,
-        #78350f 5px,
-        #78350f 6px
-      );
-      border: 1.5px solid #451a03;
-      border-radius: 0 0 3px 3px;
-      z-index: 1;
-    }
-
-    .cabin-door {
-      position: absolute;
-      bottom: 0;
-      left: 11px;
-      width: 14px;
-      height: 19px;
-      background: #451a03;
-      border: 1px solid #292524;
-      border-radius: 2px 2px 0 0;
-    }
-
-    .cabin-window {
-      position: absolute;
-      bottom: 9px;
-      right: 11px;
-      width: 16px;
-      height: 14px;
-      background: #fde047;
-      border: 2px solid #451a03;
-      box-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
-    }
-
-    .cabin-window::before,
-    .cabin-window::after {
-      content: '';
-      position: absolute;
-      background: #451a03;
-    }
-    .cabin-window::before {
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 1.5px;
-      transform: translateX(-50%);
-    }
-    .cabin-window::after {
-      top: 50%;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      transform: translateY(-50%);
-    }
-
-    /* =========================================================
-       MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA)
-       GRÁFICOS DETALHADOS & ANIMAÇÃO ARTICULADA DE CORPO,
-       CABEÇA, BRAÇOS E PERNAS
-    ========================================================= */
     .horde-march-track {
       position: absolute;
       left: 0;
@@ -775,22 +652,10 @@
       animation: marchRightToLeft 18s linear infinite;
     }
 
-    .horde-unit.u-orc {
-      animation-duration: 18s;
-      animation-delay: 0s;
-    }
-    .horde-unit.u-troll {
-      animation-duration: 18s;
-      animation-delay: -4.5s;
-    }
-    .horde-unit.u-ogre {
-      animation-duration: 18s;
-      animation-delay: -9s;
-    }
-    .horde-unit.u-dk {
-      animation-duration: 18s;
-      animation-delay: -13.5s;
-    }
+    .horde-unit.u-orc { animation-duration: 18s; animation-delay: 0s; }
+    .horde-unit.u-troll { animation-duration: 18s; animation-delay: -4.5s; }
+    .horde-unit.u-ogre { animation-duration: 18s; animation-delay: -9s; }
+    .horde-unit.u-dk { animation-duration: 18s; animation-delay: -13.5s; }
 
     @keyframes marchRightToLeft {
       0% { transform: translateX(0px); }
@@ -814,75 +679,33 @@
       transform-origin: top center;
     }
 
-    .limb-leg-front {
-      animation: legStrideFront 0.56s ease-in-out infinite alternate;
-    }
-    .limb-leg-back {
-      animation: legStrideBack 0.56s ease-in-out infinite alternate;
-    }
-    .limb-arm-front {
-      animation: armSwingFront 0.56s ease-in-out infinite alternate;
-    }
-    .limb-arm-back {
-      animation: armSwingBack 0.56s ease-in-out infinite alternate;
-    }
-    .body-torso {
-      transform-origin: bottom center;
-      animation: torsoBreatheBob 0.56s ease-in-out infinite alternate;
-    }
-    .head-group {
-      transform-origin: bottom center;
-      animation: headLookBob 0.72s ease-in-out infinite alternate;
-    }
-    .dk-cape {
-      transform-origin: top right;
-      animation: capeFlutter 0.48s ease-in-out infinite alternate;
-    }
+    .limb-leg-front { animation: legStrideFront 0.56s ease-in-out infinite alternate; }
+    .limb-leg-back { animation: legStrideBack 0.56s ease-in-out infinite alternate; }
+    .limb-arm-front { animation: armSwingFront 0.56s ease-in-out infinite alternate; }
+    .limb-arm-back { animation: armSwingBack 0.56s ease-in-out infinite alternate; }
+    .body-torso { transform-origin: bottom center; animation: torsoBreatheBob 0.56s ease-in-out infinite alternate; }
+    .head-group { transform-origin: bottom center; animation: headLookBob 0.72s ease-in-out infinite alternate; }
+    .dk-cape { transform-origin: top right; animation: capeFlutter 0.48s ease-in-out infinite alternate; }
 
     .horde-unit.u-ogre .limb-leg-front,
     .horde-unit.u-ogre .limb-leg-back,
     .horde-unit.u-ogre .limb-arm-front,
     .horde-unit.u-ogre .limb-arm-back,
-    .horde-unit.u-ogre .body-torso {
-      animation-duration: 0.72s;
-    }
+    .horde-unit.u-ogre .body-torso { animation-duration: 0.72s; }
 
     .horde-unit.u-dk .limb-leg-front,
     .horde-unit.u-dk .limb-leg-back,
     .horde-unit.u-dk .limb-arm-front,
     .horde-unit.u-dk .limb-arm-back,
-    .horde-unit.u-dk .body-torso {
-      animation-duration: 0.44s;
-    }
+    .horde-unit.u-dk .body-torso { animation-duration: 0.44s; }
 
-    @keyframes legStrideFront {
-      0% { transform: rotate(-24deg) translateY(-1px); }
-      100% { transform: rotate(24deg) translateY(1px); }
-    }
-    @keyframes legStrideBack {
-      0% { transform: rotate(24deg) translateY(1px); }
-      100% { transform: rotate(-24deg) translateY(-1px); }
-    }
-    @keyframes armSwingFront {
-      0% { transform: rotate(22deg); }
-      100% { transform: rotate(-20deg); }
-    }
-    @keyframes armSwingBack {
-      0% { transform: rotate(-22deg); }
-      100% { transform: rotate(24deg); }
-    }
-    @keyframes torsoBreatheBob {
-      0% { transform: translateY(0px) rotate(-2deg); }
-      100% { transform: translateY(-3.5px) rotate(2.5deg); }
-    }
-    @keyframes headLookBob {
-      0% { transform: rotate(-5deg) translateY(0px); }
-      100% { transform: rotate(6deg) translateY(-1.5px); }
-    }
-    @keyframes capeFlutter {
-      0% { transform: rotate(-4deg) skewY(1deg); }
-      100% { transform: rotate(7deg) skewY(-2deg); }
-    }
+    @keyframes legStrideFront { 0% { transform: rotate(-24deg) translateY(-1px); } 100% { transform: rotate(24deg) translateY(1px); } }
+    @keyframes legStrideBack { 0% { transform: rotate(24deg) translateY(1px); } 100% { transform: rotate(-24deg) translateY(-1px); } }
+    @keyframes armSwingFront { 0% { transform: rotate(22deg); } 100% { transform: rotate(-20deg); } }
+    @keyframes armSwingBack { 0% { transform: rotate(-22deg); } 100% { transform: rotate(24deg); } }
+    @keyframes torsoBreatheBob { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-3.5px) rotate(2.5deg); } }
+    @keyframes headLookBob { 0% { transform: rotate(-5deg) translateY(0px); } 100% { transform: rotate(6deg) translateY(-1.5px); } }
+    @keyframes capeFlutter { 0% { transform: rotate(-4deg) skewY(1deg); } 100% { transform: rotate(7deg) skewY(-2deg); } }
 
     .unit-shadow {
       width: 52px;
@@ -893,21 +716,11 @@
       animation: shadowPulse 0.56s ease-in-out infinite alternate;
     }
 
-    .horde-unit.u-ogre .unit-shadow {
-      width: 68px;
-      animation-duration: 0.72s;
-    }
-    .horde-unit.u-dk .unit-shadow {
-      width: 72px;
-      animation-duration: 0.44s;
-    }
+    .horde-unit.u-ogre .unit-shadow { width: 68px; animation-duration: 0.72s; }
+    .horde-unit.u-dk .unit-shadow { width: 72px; animation-duration: 0.44s; }
 
-    @keyframes shadowPulse {
-      0% { transform: scaleX(1.05); opacity: 0.32; }
-      100% { transform: scaleX(0.92); opacity: 0.22; }
-    }
+    @keyframes shadowPulse { 0% { transform: scaleX(1.05); opacity: 0.32; } 100% { transform: scaleX(0.92); opacity: 0.22; } }
 
-    /* Papai Noel voando de trenó puxado pelas renas */
     .santa-sleigh-flight {
       position: absolute;
       top: 48px;
@@ -928,213 +741,6 @@
       75% { transform: translate3d(1320px, -8px, 0) rotate(2deg); }
       100% { transform: translate3d(1820px, 6px, 0) rotate(-2deg); }
     }
-
-
-    /* =========================================================
-       MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA)
-       GRÁFICOS DETALHADOS & ANIMAÇÃO ARTICULADA DE CORPO,
-       CABEÇA, BRAÇOS E PERNAS
-    ========================================================= */
-    .horde-march-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 8px;
-      height: 112px;
-      z-index: 6;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .horde-unit {
-      position: absolute;
-      bottom: 0;
-      left: auto;
-      right: -150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: bottom center;
-      animation: marchRightToLeft 18s linear infinite;
-    }
-
-    .horde-unit.u-orc {
-      animation-duration: 18s;
-      animation-delay: 0s;
-    }
-    .horde-unit.u-troll {
-      animation-duration: 18s;
-      animation-delay: -4.5s;
-    }
-    .horde-unit.u-ogre {
-      animation-duration: 18s;
-      animation-delay: -9s;
-    }
-    .horde-unit.u-dk {
-      animation-duration: 18s;
-      animation-delay: -13.5s;
-    }
-
-    @keyframes marchRightToLeft {
-      0% { transform: translateX(0px); }
-      100% { transform: translateX(-1580px); }
-    }
-
-    .unit-sprite {
-      transform: scaleX(-1);
-      transform-origin: bottom center;
-      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.55));
-    }
-
-    .limb-leg-front,
-    .limb-leg-back,
-    .limb-arm-front,
-    .limb-arm-back,
-    .body-torso,
-    .head-group,
-    .dk-cape {
-      transform-box: fill-box;
-      transform-origin: top center;
-    }
-
-    .limb-leg-front {
-      animation: legStrideFront 0.56s ease-in-out infinite alternate;
-    }
-    .limb-leg-back {
-      animation: legStrideBack 0.56s ease-in-out infinite alternate;
-    }
-    .limb-arm-front {
-      animation: armSwingFront 0.56s ease-in-out infinite alternate;
-    }
-    .limb-arm-back {
-      animation: armSwingBack 0.56s ease-in-out infinite alternate;
-    }
-    .body-torso {
-      transform-origin: bottom center;
-      animation: torsoBreatheBob 0.56s ease-in-out infinite alternate;
-    }
-    .head-group {
-      transform-origin: bottom center;
-      animation: headLookBob 0.72s ease-in-out infinite alternate;
-    }
-    .dk-cape {
-      transform-origin: top right;
-      animation: capeFlutter 0.48s ease-in-out infinite alternate;
-    }
-
-    .horde-unit.u-ogre .limb-leg-front,
-    .horde-unit.u-ogre .limb-leg-back,
-    .horde-unit.u-ogre .limb-arm-front,
-    .horde-unit.u-ogre .limb-arm-back,
-    .horde-unit.u-ogre .body-torso {
-      animation-duration: 0.72s;
-    }
-
-    .horde-unit.u-dk .limb-leg-front,
-    .horde-unit.u-dk .limb-leg-back,
-    .horde-unit.u-dk .limb-arm-front,
-    .horde-unit.u-dk .limb-arm-back,
-    .horde-unit.u-dk .body-torso {
-      animation-duration: 0.44s;
-    }
-
-    @keyframes legStrideFront {
-      0% { transform: rotate(-24deg) translateY(-1px); }
-      100% { transform: rotate(24deg) translateY(1px); }
-    }
-    @keyframes legStrideBack {
-      0% { transform: rotate(24deg) translateY(1px); }
-      100% { transform: rotate(-24deg) translateY(-1px); }
-    }
-    @keyframes armSwingFront {
-      0% { transform: rotate(22deg); }
-      100% { transform: rotate(-20deg); }
-    }
-    @keyframes armSwingBack {
-      0% { transform: rotate(-22deg); }
-      100% { transform: rotate(24deg); }
-    }
-    @keyframes torsoBreatheBob {
-      0% { transform: translateY(0px) rotate(-2deg); }
-      100% { transform: translateY(-3.5px) rotate(2.5deg); }
-    }
-    @keyframes headLookBob {
-      0% { transform: rotate(-5deg) translateY(0px); }
-      100% { transform: rotate(6deg) translateY(-1.5px); }
-    }
-    @keyframes capeFlutter {
-      0% { transform: rotate(-4deg) skewY(1deg); }
-      100% { transform: rotate(7deg) skewY(-2deg); }
-    }
-
-    .unit-shadow {
-      width: 52px;
-      height: 9px;
-      background: rgba(15, 23, 42, 0.28);
-      border-radius: 50%;
-      margin-top: -6px;
-      animation: shadowPulse 0.56s ease-in-out infinite alternate;
-    }
-
-    .horde-unit.u-ogre .unit-shadow {
-      width: 68px;
-      animation-duration: 0.72s;
-    }
-    .horde-unit.u-dk .unit-shadow {
-      width: 72px;
-      animation-duration: 0.44s;
-    }
-
-    @keyframes shadowPulse {
-      0% { transform: scaleX(1.05); opacity: 0.32; }
-      100% { transform: scaleX(0.92); opacity: 0.22; }
-    }
-
-    /* Papai Noel voando de trenó puxado pelas renas */
-    .santa-sleigh-flight {
-      position: absolute;
-      top: 48px;
-      left: -460px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-      animation: flySantaAcrossSky 22s linear infinite;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
-    }
-
-    @keyframes flySantaAcrossSky {
-      0% { transform: translate3d(-100px, 10px, 0) rotate(-3deg); }
-      25% { transform: translate3d(420px, -10px, 0) rotate(2deg); }
-      50% { transform: translate3d(880px, 8px, 0) rotate(-2deg); }
-      75% { transform: translate3d(1320px, -8px, 0) rotate(2deg); }
-      100% { transform: translate3d(1820px, 6px, 0) rotate(-2deg); }
-    }
-
-    .snowfall-container {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -12px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
-      animation: fallSnow linear infinite;
-    }
-
-    @keyframes fallSnow {
-      0% { transform: translate3d(0, -12px, 0); }
-      50% { transform: translate3d(18px, 360px, 0); }
-      100% { transform: translate3d(-12px, 740px, 0); }
-    }
-
 
     .snowfall-container {
       position: absolute;
@@ -1209,10 +815,6 @@
     .catalog-card:hover {
       transform: translateY(-4px) scale(1.01);
       border-color: #fde047;
-      box-shadow:
-        0 20px 38px rgba(0, 0, 0, 0.85),
-        0 0 28px rgba(250, 204, 21, 0.55),
-        0 0 36px rgba(220, 38, 38, 0.35);
     }
 
     .catalog-card.is-keyboard-selected,
@@ -1220,10 +822,6 @@
       outline: none;
       transform: translateY(-6px) scale(1.025);
       border-color: #fef08a;
-      box-shadow:
-        0 22px 42px rgba(0, 0, 0, 0.9),
-        0 0 30px rgba(254, 240, 138, 0.85),
-        0 0 44px rgba(220, 38, 38, 0.55);
     }
 
     .catalog-thumb-wrap {
@@ -1246,10 +844,6 @@
       object-position: center center;
       display: block;
       transition: transform 0.28s ease;
-    }
-
-    .catalog-card:hover .catalog-thumb-wrap img {
-      transform: scale(1.03);
     }
 
     .catalog-caption-box {
@@ -1295,27 +889,17 @@
       letter-spacing: 0.5px;
     }
 
-    .catalog-card--apk:hover,
-    .catalog-card--apk.is-keyboard-selected,
-    .catalog-card--apk:focus-visible {
-      border-color: #4ade80;
-      box-shadow:
-        0 22px 42px rgba(0, 0, 0, 0.9),
-        0 0 30px rgba(74, 222, 128, 0.65),
-        0 0 40px rgba(251, 191, 36, 0.35);
-    }
-
     .game-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 10px 18px;
+      padding: 8px 16px;
       border-radius: 14px;
       background: linear-gradient(90deg, #450a0a 0%, #14532d 50%, #450a0a 100%);
       border: 2px solid #fbbf24;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-shrink: 0;
     }
 
@@ -1339,7 +923,7 @@
     .game-topbar-title {
       font-family: 'Cinzel', 'Montserrat', serif;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 19px;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
@@ -1351,7 +935,7 @@
       color: #ffffff;
       border: 2px solid #fde047;
       border-radius: 10px;
-      padding: 10px 18px;
+      padding: 8px 16px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
       font-size: 13px;
@@ -1359,19 +943,8 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 4px 0 #450a0a, 0 0 14px rgba(239, 68, 68, 0.45);
-      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .back-to-main-btn:hover {
-      filter: brightness(1.12);
-      transform: translateY(-2px);
-    }
-
-    .back-to-main-btn:active {
-      transform: translateY(2px);
-    }
-
-   
     .emulator-frame-shell {
       position: relative;
       flex: 1;
@@ -1462,10 +1035,6 @@
 
     html, body {
       padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-      height: 100dvh;
-      min-height: 100dvh;
-      overscroll-behavior: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
     :fullscreen,
@@ -1488,86 +1057,7 @@
       border: none !important;
       border-radius: 0 !important;
     }
-
-    .exit-fullscreen-floating-btn {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      z-index: 3000;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(251, 191, 36, 0.85);
-      background: rgba(15, 23, 42, 0.72);
-      color: #fde047;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      opacity: 0.35;
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-
-    body.app-immersive-fullscreen .exit-fullscreen-floating-btn {
-      display: inline-flex;
-    }
-
-    .exit-fullscreen-floating-btn:hover,
-    .exit-fullscreen-floating-btn:active {
-      opacity: 1;
-      transform: scale(1.03);
-    }
   </style>
-  <script>
-    window.__pendingWarcraftGameKey = null;
-    window.openWarcraftGame = window.openWarcraftGame || function (gameKey) {
-      window.__pendingWarcraftGameKey = gameKey || 'wc2tod';
-      var overlay = document.getElementById('introModalOverlay');
-      if (overlay) {
-        overlay.classList.add('hidden-modal');
-        overlay.style.display = 'none';
-      }
-      var mainWrapper = document.getElementById('mainStageWrapper');
-      var emuWrapper = document.getElementById('emulatorStageWrapper');
-      var titleEl = document.getElementById('activeGameTitle');
-      var titles = {
-        wc1: 'Warcraft 1: Orcs & Humans',
-        wc2tod: 'Warcraft II: Tides of Darkness',
-        wc2bdp: 'Warcraft II: Beyond the Dark Portal'
-      };
-      if (titleEl) titleEl.textContent = titles[window.__pendingWarcraftGameKey] || titles.wc2tod;
-      if (mainWrapper) mainWrapper.classList.add('hidden-stage');
-      if (emuWrapper) emuWrapper.classList.remove('hidden-stage');
-      var banner = document.getElementById('tontonBottomLoadingBanner');
-      if (banner) banner.classList.remove('is-hidden');
-      document.body.classList.add('game-running');
-      var audio = document.getElementById('introMusic');
-      if (audio && typeof audio.pause === 'function') {
-        try { audio.pause(); } catch (e) {}
-      }
-    };
-    window.returnToMainScreen = window.returnToMainScreen || function () {
-      var emuWrapper = document.getElementById('emulatorStageWrapper');
-      var mainWrapper = document.getElementById('mainStageWrapper');
-      if (emuWrapper) emuWrapper.classList.add('hidden-stage');
-      if (mainWrapper) mainWrapper.classList.remove('hidden-stage');
-      document.body.classList.remove('game-running');
-    };
-    window.startIntroAndCloseModal = window.startIntroAndCloseModal || function () {
-      var overlay = document.getElementById('introModalOverlay');
-      if (overlay) {
-        overlay.classList.add('hidden-modal');
-        overlay.style.display = 'none';
-      }
-      var audio = document.getElementById('introMusic');
-      if (audio && typeof audio.play === 'function') {
-        try { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-      }
-    };
-  </script>
 </head>
 <body>
   <div id="mobileLandscapeAlertBanner" role="alert" aria-live="polite">
@@ -1581,8 +1071,7 @@
     <button type="button" class="mobile-alert-close" onclick="dismissMobileOrientationAlert()" aria-label="Fechar aviso">OK</button>
   </div>
 
-  <audio id="introMusic" src="intro.mp3" preload="auto" loop></audio>
-
+  <audio id="introMusic" src="intro.mp3" preload="none" loop></audio>
 
   <div class="stage-wrapper-1280" id="mainStageWrapper">
     <main id="arcadeViewport1280">
@@ -1618,671 +1107,129 @@
           <div class="tree-trunk"></div>
         </div>
 
-        <!-- Barracks dos Orcs no lado esquerdo da casinha -->
         <div class="orc-barracks-structure fx-animated" title="Orc Barracks">
           <svg width="126" height="112" viewBox="0 0 126 112" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="bkGoldRoof" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="35%" stop-color="#eab308"/>
-                <stop offset="78%" stop-color="#a16207"/>
-                <stop offset="100%" stop-color="#422006"/>
-              </linearGradient>
-              <linearGradient id="bkDarkMetal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#475569"/>
-                <stop offset="45%" stop-color="#1e293b"/>
-                <stop offset="100%" stop-color="#090d16"/>
-              </linearGradient>
-              <linearGradient id="bkTowerStone" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e7e5e4"/>
-                <stop offset="55%" stop-color="#a8a29e"/>
-                <stop offset="100%" stop-color="#44403c"/>
-              </linearGradient>
-              <linearGradient id="bkIvoryHorn" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="60%" stop-color="#fde68a"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="bkRedCloth" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ef4444"/>
-                <stop offset="60%" stop-color="#b91c1c"/>
-                <stop offset="100%" stop-color="#450a0a"/>
-              </linearGradient>
-              <radialGradient id="bkPortalGlow" cx="50%" cy="55%" r="55%">
-                <stop offset="0%" stop-color="#fef9c3"/>
-                <stop offset="45%" stop-color="#f59e0b"/>
-                <stop offset="85%" stop-color="#b45309" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#451a03" stop-opacity="0"/>
-              </radialGradient>
+              <linearGradient id="bkGoldRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="35%" stop-color="#eab308"/><stop offset="78%" stop-color="#a16207"/><stop offset="100%" stop-color="#422006"/></linearGradient>
+              <linearGradient id="bkDarkMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></linearGradient>
+              <linearGradient id="bkTowerStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e7e5e4"/><stop offset="55%" stop-color="#a8a29e"/><stop offset="100%" stop-color="#44403c"/></linearGradient>
+              <linearGradient id="bkIvoryHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fde68a"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+              <linearGradient id="bkRedCloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="60%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
+              <radialGradient id="bkPortalGlow" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#f59e0b"/><stop offset="85%" stop-color="#b45309" stop-opacity="0.45"/><stop offset="100%" stop-color="#451a03" stop-opacity="0"/></radialGradient>
             </defs>
-
-            <g>
-              <path d="M22 44 L40 38 L42 84 L20 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
-              <path d="M19 42 Q31 35 43 42 L41 50 Q31 46 21 50 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
-              <polygon points="21,42 15,31 26,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <polygon points="39,40 43,29 44,41" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <polygon points="23,83 18,92 28,85" fill="#1e293b" stroke="#090d16" stroke-width="1"/>
-            </g>
-
-            <g>
-              <path d="M86 38 L104 44 L106 84 L84 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
-              <path d="M83 42 Q95 35 107 42 L105 50 Q95 46 85 50 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
-              <polygon points="86,40 83,29 91,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <polygon points="104,42 111,31 101,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <polygon points="102,83 108,92 98,85" fill="#1e293b" stroke="#090d16" stroke-width="1"/>
-            </g>
-
-            <path d="M32 48 Q63 35 94 48 L98 92 L28 92 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.8"/>
-            <path d="M30 78 Q63 86 96 78 L98 92 L28 92 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.4"/>
-
-            <path d="M30 48 Q63 22 96 48 Q63 58 30 48 Z" fill="url(#bkGoldRoof)" stroke="#422006" stroke-width="1.6"/>
-            <path d="M46 37 Q63 32 80 37" fill="none" stroke="#fef9c3" stroke-width="1.2" opacity="0.7"/>
-            <line x1="63" y1="29" x2="63" y2="52" stroke="#713f12" stroke-width="1.3"/>
-            <line x1="47" y1="36" x2="42" y2="50" stroke="#713f12" stroke-width="1.2"/>
-            <line x1="79" y1="36" x2="84" y2="50" stroke="#713f12" stroke-width="1.2"/>
-
-            <line x1="63" y1="10" x2="63" y2="29" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
-            <path class="bk-flag fx-animated" d="M63 10 L82 14 L76 18 L82 22 L63 20 Z" fill="url(#bkRedCloth)" stroke="#450a0a" stroke-width="1.1"/>
-            <circle cx="71" cy="16" r="2" fill="#fde047"/>
-
-            <path d="M46 46 Q33 34 31 23 Q40 34 51 43 Z" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1.1"/>
-            <path d="M80 46 Q93 34 95 23 Q86 34 75 43 Z" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1.1"/>
-
-            <line x1="43" y1="56" x2="54" y2="68" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round"/>
-            <line x1="54" y1="56" x2="43" y2="68" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="48.5" cy="62" r="2.5" fill="#fde68a" stroke="#78350f" stroke-width="0.9"/>
-
-            <path d="M74 55 Q81 58 76 66" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M79 56 Q85 60 80 68" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
-
-            <g>
-              <path d="M18 60 L37 56 L40 94 L16 94 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
-              <path d="M15 58 Q28 51 40 58 L38 66 Q28 62 17 66 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
-              <polygon points="18,58 11,47 24,56" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <polygon points="36,56 41,45 41,57" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <circle cx="28" cy="62" r="2.2" fill="#facc15"/>
-            </g>
-
-            <g>
-              <path d="M89 56 L108 60 L110 94 L86 94 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
-              <path d="M86 58 Q99 51 112 58 L109 66 Q99 62 88 66 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/>
-              <polygon points="90,56 85,45 95,56" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <polygon points="108,58 115,47 104,56" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/>
-              <circle cx="99" cy="62" r="2.2" fill="#facc15"/>
-            </g>
-
-            <path d="M51 68 Q63 58 75 68 L77 94 L49 94 Z" fill="#090d16" stroke="#facc15" stroke-width="1.5"/>
-            <circle cx="63" cy="77" r="14" fill="url(#bkPortalGlow)"/>
-            <path d="M53 94 L56 76 L70 76 L73 94 Z" fill="#eab308" stroke="#713f12" stroke-width="1.2"/>
-            <line x1="55" y1="81" x2="71" y2="81" stroke="#713f12" stroke-width="1.1"/>
-            <line x1="54" y1="86" x2="72" y2="86" stroke="#713f12" stroke-width="1.1"/>
-            <line x1="53.5" y1="91" x2="72.5" y2="91" stroke="#713f12" stroke-width="1.1"/>
+            <g><path d="M22 44 L40 38 L42 84 L20 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/><path d="M19 42 Q31 35 43 42 L41 50 Q31 46 21 50 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/><polygon points="21,42 15,31 26,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><polygon points="39,40 43,29 44,41" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><polygon points="23,83 18,92 28,85" fill="#1e293b" stroke="#090d16" stroke-width="1"/></g>
+            <g><path d="M86 38 L104 44 L106 84 L84 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/><path d="M83 42 Q95 35 107 42 L105 50 Q95 46 85 50 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/><polygon points="86,40 83,29 91,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><polygon points="104,42 111,31 101,40" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><polygon points="102,83 108,92 98,85" fill="#1e293b" stroke="#090d16" stroke-width="1"/></g>
+            <path d="M32 48 Q63 35 94 48 L98 92 L28 92 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.8"/><path d="M30 78 Q63 86 96 78 L98 92 L28 92 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.4"/><path d="M30 48 Q63 22 96 48 Q63 58 30 48 Z" fill="url(#bkGoldRoof)" stroke="#422006" stroke-width="1.6"/><path d="M46 37 Q63 32 80 37" fill="none" stroke="#fef9c3" stroke-width="1.2" opacity="0.7"/><line x1="63" y1="29" x2="63" y2="52" stroke="#713f12" stroke-width="1.3"/><line x1="47" y1="36" x2="42" y2="50" stroke="#713f12" stroke-width="1.2"/><line x1="79" y1="36" x2="84" y2="50" stroke="#713f12" stroke-width="1.2"/><line x1="63" y1="10" x2="63" y2="29" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/><path class="bk-flag fx-animated" d="M63 10 L82 14 L76 18 L82 22 L63 20 Z" fill="url(#bkRedCloth)" stroke="#450a0a" stroke-width="1.1"/><circle cx="71" cy="16" r="2" fill="#fde047"/><path d="M46 46 Q33 34 31 23 Q40 34 51 43 Z" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1.1"/><path d="M80 46 Q93 34 95 23 Q86 34 75 43 Z" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1.1"/><line x1="43" y1="56" x2="54" y2="68" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round"/><line x1="54" y1="56" x2="43" y2="68" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round"/><circle cx="48.5" cy="62" r="2.5" fill="#fde68a" stroke="#78350f" stroke-width="0.9"/><path d="M74 55 Q81 58 76 66" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><path d="M79 56 Q85 60 80 68" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><g><path d="M18 60 L37 56 L40 94 L16 94 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/><path d="M15 58 Q28 51 40 58 L38 66 Q28 62 17 66 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/><polygon points="18,58 11,47 24,56" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><polygon points="36,56 41,45 41,57" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><circle cx="28" cy="62" r="2.2" fill="#facc15"/></g><g><path d="M89 56 L108 60 L110 94 L86 94 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/><path d="M86 58 Q99 51 112 58 L109 66 Q99 62 88 66 Z" fill="url(#bkDarkMetal)" stroke="#090d16" stroke-width="1.5"/><polygon points="90,56 85,45 95,56" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><polygon points="108,58 115,47 104,56" fill="url(#bkIvoryHorn)" stroke="#78350f" stroke-width="1"/><circle cx="99" cy="62" r="2.2" fill="#facc15"/></g><path d="M51 68 Q63 58 75 68 L77 94 L49 94 Z" fill="#090d16" stroke="#facc15" stroke-width="1.5"/><circle cx="63" cy="77" r="14" fill="url(#bkPortalGlow)"/><path d="M53 94 L56 76 L70 76 L73 94 Z" fill="#eab308" stroke="#713f12" stroke-width="1.2"/><line x1="55" y1="81" x2="71" y2="81" stroke="#713f12" stroke-width="1.1"/><line x1="54" y1="86" x2="72" y2="86" stroke="#713f12" stroke-width="1.1"/><line x1="53.5" y1="91" x2="72.5" y2="91" stroke="#713f12" stroke-width="1.1"/>
           </svg>
         </div>
 
-        <!-- Pig Farm dos Orcs no centro -->
         <div class="orc-pig-farm-structure fx-animated" title="Orc Pig Farm">
           <svg width="144" height="114" viewBox="0 0 144 114" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pfRoofGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#eab308"/>
-                <stop offset="85%" stop-color="#a16207"/>
-                <stop offset="100%" stop-color="#422006"/>
-              </linearGradient>
-              <linearGradient id="pfStoneGray" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e2e8f0"/>
-                <stop offset="55%" stop-color="#94a3b8"/>
-                <stop offset="100%" stop-color="#334155"/>
-              </linearGradient>
-              <linearGradient id="pfDirtGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#92400e"/>
-                <stop offset="60%" stop-color="#5c280a"/>
-                <stop offset="100%" stop-color="#291202"/>
-              </linearGradient>
-              <linearGradient id="pfRedBand" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#991b1b"/>
-                <stop offset="50%" stop-color="#ef4444"/>
-                <stop offset="100%" stop-color="#450a0a"/>
-              </linearGradient>
-              <radialGradient id="pfWinGlow" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#fef9c3"/>
-                <stop offset="55%" stop-color="#facc15"/>
-                <stop offset="100%" stop-color="#ca8a04"/>
-              </radialGradient>
+              <linearGradient id="pfRoofGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#eab308"/><stop offset="85%" stop-color="#a16207"/><stop offset="100%" stop-color="#422006"/></linearGradient>
+              <linearGradient id="pfStoneGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+              <linearGradient id="pfDirtGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="60%" stop-color="#5c280a"/><stop offset="100%" stop-color="#291202"/></linearGradient>
+              <linearGradient id="pfRedBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#991b1b"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
+              <radialGradient id="pfWinGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient>
             </defs>
-
-            <path d="M22 72 Q42 54 76 54 Q112 54 126 74 Q124 96 92 104 Q52 108 24 92 Z" fill="url(#pfDirtGrad)" stroke="#291202" stroke-width="1.5"/>
-
-            <g>
-              <path d="M32 42 L56 42 L56 76 Q44 82 32 76 Z" fill="url(#pfStoneGray)" stroke="#1e293b" stroke-width="1.5"/>
-              <path d="M32 54 Q44 64 56 50 L56 60 Q44 74 32 64 Z" fill="url(#pfRedBand)" stroke="#450a0a" stroke-width="1"/>
-              <circle cx="44" cy="62" r="2.2" fill="#fde047"/>
-              <path d="M28 43 L44 22 L60 43 Q44 48 28 43 Z" fill="url(#pfRoofGold)" stroke="#422006" stroke-width="1.4"/>
-              <line x1="44" y1="22" x2="44" y2="45" stroke="#713f12" stroke-width="1.1"/>
-              <line x1="36" y1="33" x2="36" y2="44" stroke="#713f12" stroke-width="1"/>
-              <line x1="52" y1="33" x2="52" y2="44" stroke="#713f12" stroke-width="1"/>
-            </g>
-
-            <g>
-              <path d="M54 44 Q84 14 114 44 L116 78 L54 78 Z" fill="#78350f" stroke="#291202" stroke-width="1.5"/>
-              <path d="M52 44 Q84 12 118 44 Q84 54 52 44 Z" fill="url(#pfRoofGold)" stroke="#422006" stroke-width="1.6"/>
-              <ellipse cx="84" cy="30" rx="14" ry="7" fill="none" stroke="#fef9c3" stroke-width="1.1" opacity="0.65"/>
-              <ellipse cx="84" cy="30" rx="8" ry="4" fill="none" stroke="#713f12" stroke-width="1"/>
-
-              <path d="M74 74 L74 56 Q84 46 94 56 L94 74 Z" fill="url(#pfWinGlow)" stroke="#94a3b8" stroke-width="2.2"/>
-              <line x1="84" y1="50" x2="84" y2="74" stroke="#78350f" stroke-width="1.3"/>
-              <line x1="74" y1="62" x2="94" y2="62" stroke="#78350f" stroke-width="1.3"/>
-            </g>
-
-            <g>
-              <path d="M42 74 Q76 66 112 76 Q114 92 84 98 Q50 100 38 86 Z" fill="#451a03" stroke="#1c0901" stroke-width="1.4"/>
-              <path d="M52 80 L98 82 M50 86 L96 88 M54 92 L92 93" stroke="#4d7c0f" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="64" cy="80" r="1.8" fill="#f472b6"/>
-              <circle cx="82" cy="86" r="1.8" fill="#f472b6"/>
-              <circle cx="72" cy="92" r="1.8" fill="#ef4444"/>
-
-              <ellipse cx="44" cy="75" rx="5.5" ry="3.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="38" cy="83" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="44" cy="91" rx="6" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="69" cy="98" rx="6.5" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="84" cy="97" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="98" cy="93" rx="6" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="108" cy="85" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/>
-              <ellipse cx="111" cy="77" rx="5.5" ry="3.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/>
-            </g>
+            <path d="M22 72 Q42 54 76 54 Q112 54 126 74 Q124 96 92 104 Q52 108 24 92 Z" fill="url(#pfDirtGrad)" stroke="#291202" stroke-width="1.5"/><g><path d="M32 42 L56 42 L56 76 Q44 82 32 76 Z" fill="url(#pfStoneGray)" stroke="#1e293b" stroke-width="1.5"/><path d="M32 54 Q44 64 56 50 L56 60 Q44 74 32 64 Z" fill="url(#pfRedBand)" stroke="#450a0a" stroke-width="1"/><circle cx="44" cy="62" r="2.2" fill="#fde047"/><path d="M28 43 L44 22 L60 43 Q44 48 28 43 Z" fill="url(#pfRoofGold)" stroke="#422006" stroke-width="1.4"/><line x1="44" y1="22" x2="44" y2="45" stroke="#713f12" stroke-width="1.1"/><line x1="36" y1="33" x2="36" y2="44" stroke="#713f12" stroke-width="1"/><line x1="52" y1="33" x2="52" y2="44" stroke="#713f12" stroke-width="1"/></g><g><path d="M54 44 Q84 14 114 44 L116 78 L54 78 Z" fill="#78350f" stroke="#291202" stroke-width="1.5"/><path d="M52 44 Q84 12 118 44 Q84 54 52 44 Z" fill="url(#pfRoofGold)" stroke="#422006" stroke-width="1.6"/><ellipse cx="84" cy="30" rx="14" ry="7" fill="none" stroke="#fef9c3" stroke-width="1.1" opacity="0.65"/><ellipse cx="84" cy="30" rx="8" ry="4" fill="none" stroke="#713f12" stroke-width="1"/><path d="M74 74 L74 56 Q84 46 94 56 L94 74 Z" fill="url(#pfWinGlow)" stroke="#94a3b8" stroke-width="2.2"/><line x1="84" y1="50" x2="84" y2="74" stroke="#78350f" stroke-width="1.3"/><line x1="74" y1="62" x2="94" y2="62" stroke="#78350f" stroke-width="1.3"/></g><g><path d="M42 74 Q76 66 112 76 Q114 92 84 98 Q50 100 38 86 Z" fill="#451a03" stroke="#1c0901" stroke-width="1.4"/><path d="M52 80 L98 82 M50 86 L96 88 M54 92 L92 93" stroke="#4d7c0f" stroke-width="2.2" stroke-linecap="round"/><circle cx="64" cy="80" r="1.8" fill="#f472b6"/><circle cx="82" cy="86" r="1.8" fill="#f472b6"/><circle cx="72" cy="92" r="1.8" fill="#ef4444"/><ellipse cx="44" cy="75" rx="5.5" ry="3.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="38" cy="83" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="44" cy="91" rx="6" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="69" cy="98" rx="6.5" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="84" cy="97" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="98" cy="93" rx="6" ry="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="108" cy="85" rx="6" ry="4" fill="#64748b" stroke="#1e293b" stroke-width="1.1"/><ellipse cx="111" cy="77" rx="5.5" ry="3.8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.1"/></g>
           </svg>
         </div>
 
-        <!-- Lumber dos Trolls no lado direito da casinha -->
         <div class="troll-lumber-structure fx-animated" title="Troll Lumber Mill">
           <svg width="130" height="108" viewBox="0 0 130 108" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="lmBarkGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#92400e"/>
-                <stop offset="45%" stop-color="#5c280a"/>
-                <stop offset="85%" stop-color="#3b1604"/>
-                <stop offset="100%" stop-color="#1f0a01"/>
-              </linearGradient>
-              <linearGradient id="lmWoodGrainGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="48%" stop-color="#d97706"/>
-                <stop offset="100%" stop-color="#78350f"/>
-              </linearGradient>
-              <linearGradient id="lmSawSteel" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="45%" stop-color="#cbd5e1"/>
-                <stop offset="85%" stop-color="#475569"/>
-                <stop offset="100%" stop-color="#1e293b"/>
-              </linearGradient>
-              <linearGradient id="lmStoneArch" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#64748b"/>
-                <stop offset="60%" stop-color="#334155"/>
-                <stop offset="100%" stop-color="#0f172a"/>
-              </linearGradient>
-              <radialGradient id="lmFurnaceGlow" cx="50%" cy="55%" r="55%">
-                <stop offset="0%" stop-color="#fef9c3"/>
-                <stop offset="50%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
-              </radialGradient>
+              <linearGradient id="lmBarkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="45%" stop-color="#5c280a"/><stop offset="85%" stop-color="#3b1604"/><stop offset="100%" stop-color="#1f0a01"/></linearGradient>
+              <linearGradient id="lmWoodGrainGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+              <linearGradient id="lmSawSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="85%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+              <linearGradient id="lmStoneArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="60%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+              <radialGradient id="lmFurnaceGlow" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309" stop-opacity="0"/></radialGradient>
             </defs>
-
-            <path d="M18 76 Q38 66 64 74 Q92 84 114 70 Q116 84 96 92 Q58 98 22 88 Z" fill="#4d7c0f" opacity="0.72"/>
-
-            <g>
-              <path d="M76 74 L112 58 L117 68 L81 84 Z" fill="url(#lmBarkGrad)" stroke="#1f0a01" stroke-width="1.3"/>
-              <ellipse cx="114.5" cy="63" rx="4" ry="5.5" transform="rotate(24 114.5 63)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.1"/>
-              <path d="M72 64 L106 49 L111 59 L77 74 Z" fill="url(#lmBarkGrad)" stroke="#1f0a01" stroke-width="1.3"/>
-              <ellipse cx="108.5" cy="54" rx="4" ry="5.5" transform="rotate(24 108.5 54)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.1"/>
-            </g>
-
-            <path d="M14 34 Q24 14 50 18 L108 46 Q118 58 108 76 L46 56 Q12 48 14 34 Z" fill="url(#lmBarkGrad)" stroke="#1c0901" stroke-width="1.8"/>
-
-            <path d="M56 22 L84 10 L90 18 L64 31 Z" fill="url(#lmBarkGrad)" stroke="#1c0901" stroke-width="1.4"/>
-            <ellipse cx="87" cy="14" rx="3" ry="4.5" transform="rotate(28 87 14)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1"/>
-
-            <ellipse cx="52" cy="39" rx="7" ry="4.5" transform="rotate(-14 52 39)" fill="#3b1604" stroke="#92400e" stroke-width="1.2"/>
-            <path d="M26 26 Q56 24 94 46" fill="none" stroke="#b45309" stroke-width="1.3" opacity="0.7"/>
-            <path d="M22 36 Q58 38 98 56" fill="none" stroke="#a16207" stroke-width="1.2" opacity="0.65"/>
-
-            <path d="M24 22 Q32 34 22 48" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-            <path d="M33 19 Q41 33 31 50" fill="none" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
-            <path d="M88 38 Q96 52 86 68" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
-            <path d="M60 45 Q66 50 61 57" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
-
-            <ellipse cx="105" cy="61" rx="9" ry="15" transform="rotate(22 105 61)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.6"/>
-            <ellipse cx="105" cy="61" rx="5.5" ry="10" transform="rotate(22 105 61)" fill="none" stroke="#92400e" stroke-width="1.1"/>
-            <circle cx="105" cy="61" r="2.2" fill="#78350f"/>
-
-            <path d="M28 54 Q44 48 52 62 L46 82 L22 75 Z" fill="url(#lmStoneArch)" stroke="#0f172a" stroke-width="1.5"/>
-            <ellipse cx="36" cy="68" rx="9" ry="8" fill="url(#lmFurnaceGlow)"/>
-            <path d="M26 55 L32 52 M34 51 L41 51 M43 52 L49 56" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
-
-            <path d="M46 72 L86 58 L92 70 L52 84 Z" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.3"/>
-            <g class="lumber-saw fx-animated">
-              <circle cx="66" cy="73" r="13" fill="url(#lmSawSteel)" stroke="#0f172a" stroke-width="1.4"/>
-              <polygon points="66,58 68.5,61.5 63.5,61.5" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <polygon points="77,63 76.5,67 73,65" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <polygon points="80,74 76,75 77,71" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <polygon points="73,84 70,81 74,80.5" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <polygon points="60,84 62,80.5 64,83" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <polygon points="52,75 56,73.5 56,77" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <polygon points="54,63.5 58,65.5 55.5,68" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/>
-              <circle cx="66" cy="73" r="4.2" fill="#78350f" stroke="#1e293b" stroke-width="1"/>
-              <circle cx="66" cy="73" r="1.6" fill="#cbd5e1"/>
-            </g>
+            <path d="M18 76 Q38 66 64 74 Q92 84 114 70 Q116 84 96 92 Q58 98 22 88 Z" fill="#4d7c0f" opacity="0.72"/><g><path d="M76 74 L112 58 L117 68 L81 84 Z" fill="url(#lmBarkGrad)" stroke="#1f0a01" stroke-width="1.3"/><ellipse cx="114.5" cy="63" rx="4" ry="5.5" transform="rotate(24 114.5 63)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.1"/><path d="M72 64 L106 49 L111 59 L77 74 Z" fill="url(#lmBarkGrad)" stroke="#1f0a01" stroke-width="1.3"/><ellipse cx="108.5" cy="54" rx="4" ry="5.5" transform="rotate(24 108.5 54)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.1"/></g><path d="M14 34 Q24 14 50 18 L108 46 Q118 58 108 76 L46 56 Q12 48 14 34 Z" fill="url(#lmBarkGrad)" stroke="#1c0901" stroke-width="1.8"/><path d="M56 22 L84 10 L90 18 L64 31 Z" fill="url(#lmBarkGrad)" stroke="#1c0901" stroke-width="1.4"/><ellipse cx="87" cy="14" rx="3" ry="4.5" transform="rotate(28 87 14)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1"/><ellipse cx="52" cy="39" rx="7" ry="4.5" transform="rotate(-14 52 39)" fill="#3b1604" stroke="#92400e" stroke-width="1.2"/><path d="M26 26 Q56 24 94 46" fill="none" stroke="#b45309" stroke-width="1.3" opacity="0.7"/><path d="M22 36 Q58 38 98 56" fill="none" stroke="#a16207" stroke-width="1.2" opacity="0.65"/><path d="M24 22 Q32 34 22 48" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><path d="M33 19 Q41 33 31 50" fill="none" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/><path d="M88 38 Q96 52 86 68" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/><path d="M60 45 Q66 50 61 57" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="105" cy="61" rx="9" ry="15" transform="rotate(22 105 61)" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.6"/><ellipse cx="105" cy="61" rx="5.5" ry="10" transform="rotate(22 105 61)" fill="none" stroke="#92400e" stroke-width="1.1"/><circle cx="105" cy="61" r="2.2" fill="#78350f"/><path d="M28 54 Q44 48 52 62 L46 82 L22 75 Z" fill="url(#lmStoneArch)" stroke="#0f172a" stroke-width="1.5"/><ellipse cx="36" cy="68" rx="9" ry="8" fill="url(#lmFurnaceGlow)"/><path d="M26 55 L32 52 M34 51 L41 51 M43 52 L49 56" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/><path d="M46 72 L86 58 L92 70 L52 84 Z" fill="url(#lmWoodGrainGrad)" stroke="#451a03" stroke-width="1.3"/><g class="lumber-saw fx-animated"><circle cx="66" cy="73" r="13" fill="url(#lmSawSteel)" stroke="#0f172a" stroke-width="1.4"/><polygon points="66,58 68.5,61.5 63.5,61.5" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><polygon points="77,63 76.5,67 73,65" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><polygon points="80,74 76,75 77,71" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><polygon points="73,84 70,81 74,80.5" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><polygon points="60,84 62,80.5 64,83" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><polygon points="52,75 56,73.5 56,77" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><polygon points="54,63.5 58,65.5 55.5,68" fill="#f8fafc" stroke="#1e293b" stroke-width="0.7"/><circle cx="66" cy="73" r="4.2" fill="#78350f" stroke="#1e293b" stroke-width="1"/><circle cx="66" cy="73" r="1.6" fill="#cbd5e1"/></g>
           </svg>
         </div>
 
         <div class="santa-sleigh-flight fx-animated">
           <svg class="sleigh-rig-svg" width="330" height="104" viewBox="0 0 330 104" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="sleighRedGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f87171"/>
-                <stop offset="45%" stop-color="#dc2626"/>
-                <stop offset="100%" stop-color="#7f1d1d"/>
-              </linearGradient>
-              <linearGradient id="sleighGoldGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="50%" stop-color="#eab308"/>
-                <stop offset="100%" stop-color="#854d0e"/>
-              </linearGradient>
-              <linearGradient id="santaSuitGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ef4444"/>
-                <stop offset="60%" stop-color="#b91c1c"/>
-                <stop offset="100%" stop-color="#6b0f0f"/>
-              </linearGradient>
-              <linearGradient id="deerFurGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#b45309"/>
-                <stop offset="55%" stop-color="#92400e"/>
-                <stop offset="100%" stop-color="#451a03"/>
-              </linearGradient>
-              <radialGradient id="sleighMagicGlow" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#fef9c3"/>
-                <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-              </radialGradient>
+              <linearGradient id="sleighRedGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient>
+              <linearGradient id="sleighGoldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/></linearGradient>
+              <linearGradient id="santaSuitGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="60%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#6b0f0f"/></linearGradient>
+              <linearGradient id="deerFurGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="55%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
+              <radialGradient id="sleighMagicGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#fbbf24" stop-opacity="0.45"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
             </defs>
-
-            <ellipse cx="76" cy="64" rx="58" ry="26" fill="url(#sleighMagicGlow)"/>
-            <polygon class="sleigh-sparkle fx-animated" points="16,42 18,47 23,49 18,51 16,56 14,51 9,49 14,47" fill="#fde047"/>
-            <polygon class="sleigh-sparkle fx-animated" points="32,24 33.5,27.5 37,29 33.5,30.5 32,34 30.5,30.5 27,29 30.5,27.5" fill="#ffffff"/>
-            <polygon class="sleigh-sparkle fx-animated" points="14,74 15.5,77.5 19,79 15.5,80.5 14,84 12.5,80.5 9,79 12.5,77.5" fill="#fef08a"/>
-
-            <g class="sleigh-reins fx-animated">
-              <path d="M114 48 Q162 42 204 42" fill="none" stroke="#fde68a" stroke-width="1.3" opacity="0.85"/>
-              <path d="M204 42 Q238 38 272 38" fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.8"/>
-            </g>
-
-            <g class="sleigh-rocker fx-animated">
-              <path d="M24 78 L112 78 Q126 78 130 65" fill="none" stroke="url(#sleighGoldGrad)" stroke-width="4" stroke-linecap="round"/>
-              <line x1="42" y1="68" x2="42" y2="78" stroke="#ca8a04" stroke-width="3"/>
-              <line x1="94" y1="68" x2="94" y2="78" stroke="#ca8a04" stroke-width="3"/>
-
-              <path d="M30 62 Q24 44 38 36 Q52 34 54 52 Q56 62 46 65 Z" fill="#a16207" stroke="#451a03" stroke-width="1.5"/>
-              <path d="M34 38 Q42 42 50 38" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-              <rect x="44" y="47" width="12" height="11" rx="1.5" fill="#16a34a" stroke="#052e16" stroke-width="1.1"/>
-              <line x1="50" y1="47" x2="50" y2="58" stroke="#ef4444" stroke-width="1.8"/>
-              <line x1="44" y1="52.5" x2="56" y2="52.5" stroke="#ef4444" stroke-width="1.8"/>
-
-              <path d="M28 54 L108 54 Q118 54 122 42 L126 44 Q120 68 102 68 L36 68 Q26 68 28 54 Z" fill="url(#sleighRedGrad)" stroke="#450a0a" stroke-width="1.6"/>
-              <path d="M34 61 Q72 65 110 58" fill="none" stroke="url(#sleighGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
-
-              <g class="santa-torso-group fx-animated">
-                <path d="M62 34 Q75 30 86 36 L84 55 L60 55 Z" fill="url(#santaSuitGrad)" stroke="#450a0a" stroke-width="1.5"/>
-                <path d="M62 34 Q74 37 85 35" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-                <rect x="61" y="45" width="23" height="5" rx="1" fill="#1e293b" stroke="#020617" stroke-width="1"/>
-                <rect x="73" y="44.5" width="6" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
-
-                <g class="santa-arm-wave fx-animated">
-                  <path d="M81 38 L96 34 L98 40 L83 44 Z" fill="url(#santaSuitGrad)" stroke="#450a0a" stroke-width="1.3"/>
-                  <circle cx="98" cy="37" r="3.5" fill="#1e293b" stroke="#020617" stroke-width="1"/>
-                </g>
-
-                <g class="santa-head-group fx-animated">
-                  <circle cx="72" cy="24" r="8.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2"/>
-                  <circle cx="77" cy="25.5" r="2" fill="#fda4af" opacity="0.75"/>
-                  <circle cx="75.5" cy="22.5" r="1.2" fill="#0f172a"/>
-                  <circle cx="78.5" cy="24.5" r="1.6" fill="#fb923c"/>
-                  <path d="M65 25 Q63 35 72 37 Q81 36 80 26 Q74 29 65 25 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-                  <path d="M63 20 Q72 6 88 15 Q82 17 79 20 Q71 17 63 20 Z" fill="#dc2626" stroke="#450a0a" stroke-width="1.3"/>
-                  <rect x="62" y="18" width="19" height="4.5" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
-                  <circle cx="89" cy="15.5" r="3.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
-                </g>
-              </g>
-            </g>
-
-            <g class="deer-gallop-a fx-animated">
-              <g class="deer-leg-back fx-animated">
-                <path d="M168 58 L160 76 L164 77 L172 58 Z" fill="#78350f" stroke="#291202" stroke-width="1.1"/>
-              </g>
-              <g class="deer-leg-front fx-animated">
-                <path d="M192 58 L201 76 L205 75 L196 58 Z" fill="#92400e" stroke="#291202" stroke-width="1.1"/>
-              </g>
-              <ellipse cx="181" cy="52" rx="17" ry="9" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/>
-              <path d="M193 46 L197 56" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
-              <circle cx="196" cy="57" r="2.2" fill="#fde047" stroke="#78350f" stroke-width="0.8"/>
-              <g class="deer-head-nod fx-animated">
-                <path d="M194 46 L209 36 L213 43 L198 52 Z" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.2"/>
-                <circle cx="206" cy="40" r="1.3" fill="#0f172a"/>
-                <circle cx="212.5" cy="39.5" r="2.1" fill="#ef4444"/>
-                <path d="M201 38 L197 27 M199 32 L193 30 M203 36 L204 26" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/>
-              </g>
-            </g>
-
-            <g class="deer-gallop-b fx-animated">
-              <g class="deer-leg-back fx-animated">
-                <path d="M242 54 L233 74 L237 75 L246 54 Z" fill="#78350f" stroke="#291202" stroke-width="1.2"/>
-                <path d="M248 54 L244 75 L248 75 L252 54 Z" fill="#92400e" stroke="#291202" stroke-width="1.2"/>
-              </g>
-              <g class="deer-leg-front fx-animated">
-                <path d="M268 54 L279 73 L283 72 L272 54 Z" fill="#b45309" stroke="#291202" stroke-width="1.2"/>
-                <path d="M273 53 L287 69 L290 67 L277 52 Z" fill="#92400e" stroke="#291202" stroke-width="1.2"/>
-              </g>
-              <ellipse cx="257" cy="48" rx="18" ry="9.5" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.4"/>
-              <circle cx="239" cy="46" r="2.8" fill="#ffffff"/>
-              <path d="M270 42 L274 52" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
-              <circle cx="273" cy="53.5" r="2.5" fill="#fde047" stroke="#78350f" stroke-width="0.9"/>
-              <g class="deer-head-nod fx-animated">
-                <path d="M270 42 L287 31 L291 39 L274 49 Z" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/>
-                <circle cx="283" cy="35.5" r="1.5" fill="#0f172a"/>
-                <circle cx="282.5" cy="35" r="0.6" fill="#ffffff"/>
-                <circle cx="290.5" cy="35" r="2.8" fill="#ef4444"/>
-                <circle cx="289.8" cy="34.2" r="1" fill="#fecaca"/>
-                <path d="M278 34 L274 21 M276 27 L270 25 M277 24 L281 19 M280 32 L282 21 M281 26 L286 24" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/>
-              </g>
-            </g>
+            <ellipse cx="76" cy="64" rx="58" ry="26" fill="url(#sleighMagicGlow)"/><polygon class="sleigh-sparkle fx-animated" points="16,42 18,47 23,49 18,51 16,56 14,51 9,49 14,47" fill="#fde047"/><polygon class="sleigh-sparkle fx-animated" points="32,24 33.5,27.5 37,29 33.5,30.5 32,34 30.5,30.5 27,29 30.5,27.5" fill="#ffffff"/><polygon class="sleigh-sparkle fx-animated" points="14,74 15.5,77.5 19,79 15.5,80.5 14,84 12.5,80.5 9,79 12.5,77.5" fill="#fef08a"/><g class="sleigh-reins fx-animated"><path d="M114 48 Q162 42 204 42" fill="none" stroke="#fde68a" stroke-width="1.3" opacity="0.85"/><path d="M204 42 Q238 38 272 38" fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.8"/></g><g class="sleigh-rocker fx-animated"><path d="M24 78 L112 78 Q126 78 130 65" fill="none" stroke="url(#sleighGoldGrad)" stroke-width="4" stroke-linecap="round"/><line x1="42" y1="68" x2="42" y2="78" stroke="#ca8a04" stroke-width="3"/><line x1="94" y1="68" x2="94" y2="78" stroke="#ca8a04" stroke-width="3"/><path d="M30 62 Q24 44 38 36 Q52 34 54 52 Q56 62 46 65 Z" fill="#a16207" stroke="#451a03" stroke-width="1.5"/><path d="M34 38 Q42 42 50 38" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/><rect x="44" y="47" width="12" height="11" rx="1.5" fill="#16a34a" stroke="#052e16" stroke-width="1.1"/><line x1="50" y1="47" x2="50" y2="58" stroke="#ef4444" stroke-width="1.8"/><line x1="44" y1="52.5" x2="56" y2="52.5" stroke="#ef4444" stroke-width="1.8"/><path d="M28 54 L108 54 Q118 54 122 42 L126 44 Q120 68 102 68 L36 68 Q26 68 28 54 Z" fill="url(#sleighRedGrad)" stroke="#450a0a" stroke-width="1.6"/><path d="M34 61 Q72 65 110 58" fill="none" stroke="url(#sleighGoldGrad)" stroke-width="2.2" stroke-linecap="round"/><g class="santa-torso-group fx-animated"><path d="M62 34 Q75 30 86 36 L84 55 L60 55 Z" fill="url(#santaSuitGrad)" stroke="#450a0a" stroke-width="1.5"/><path d="M62 34 Q74 37 85 35" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><rect x="61" y="45" width="23" height="5" rx="1" fill="#1e293b" stroke="#020617" stroke-width="1"/><rect x="73" y="44.5" width="6" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/><g class="santa-arm-wave fx-animated"><path d="M81 38 L96 34 L98 40 L83 44 Z" fill="url(#santaSuitGrad)" stroke="#450a0a" stroke-width="1.3"/><circle cx="98" cy="37" r="3.5" fill="#1e293b" stroke="#020617" stroke-width="1"/></g><g class="santa-head-group fx-animated"><circle cx="72" cy="24" r="8.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2"/><circle cx="77" cy="25.5" r="2" fill="#fda4af" opacity="0.75"/><circle cx="75.5" cy="22.5" r="1.2" fill="#0f172a"/><circle cx="78.5" cy="24.5" r="1.6" fill="#fb923c"/><path d="M65 25 Q63 35 72 37 Q81 36 80 26 Q74 29 65 25 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/><path d="M63 20 Q72 6 88 15 Q82 17 79 20 Q71 17 63 20 Z" fill="#dc2626" stroke="#450a0a" stroke-width="1.3"/><rect x="62" y="18" width="19" height="4.5" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/><circle cx="89" cy="15.5" r="3.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/></g></g></g><g class="deer-gallop-a fx-animated"><g class="deer-leg-back fx-animated"><path d="M168 58 L160 76 L164 77 L172 58 Z" fill="#78350f" stroke="#291202" stroke-width="1.1"/></g><g class="deer-leg-front fx-animated"><path d="M192 58 L201 76 L205 75 L196 58 Z" fill="#92400e" stroke="#291202" stroke-width="1.1"/></g><ellipse cx="181" cy="52" rx="17" ry="9" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/><path d="M193 46 L197 56" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/><circle cx="196" cy="57" r="2.2" fill="#fde047" stroke="#78350f" stroke-width="0.8"/><g class="deer-head-nod fx-animated"><path d="M194 46 L209 36 L213 43 L198 52 Z" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.2"/><circle cx="206" cy="40" r="1.3" fill="#0f172a"/><circle cx="212.5" cy="39.5" r="2.1" fill="#ef4444"/><path d="M201 38 L197 27 M199 32 L193 30 M203 36 L204 26" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/></g></g><g class="deer-gallop-b fx-animated"><g class="deer-leg-back fx-animated"><path d="M242 54 L233 74 L237 75 L246 54 Z" fill="#78350f" stroke="#291202" stroke-width="1.2"/><path d="M248 54 L244 75 L248 75 L252 54 Z" fill="#92400e" stroke="#291202" stroke-width="1.2"/></g><g class="deer-leg-front fx-animated"><path d="M268 54 L279 73 L283 72 L272 54 Z" fill="#b45309" stroke="#291202" stroke-width="1.2"/><path d="M273 53 L287 69 L290 67 L277 52 Z" fill="#92400e" stroke="#291202" stroke-width="1.2"/></g><ellipse cx="257" cy="48" rx="18" ry="9.5" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.4"/><circle cx="239" cy="46" r="2.8" fill="#ffffff"/><path d="M270 42 L274 52" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/><circle cx="273" cy="53.5" r="2.5" fill="#fde047" stroke="#78350f" stroke-width="0.9"/><g class="deer-head-nod fx-animated"><path d="M270 42 L287 31 L291 39 L274 49 Z" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/><circle cx="283" cy="35.5" r="1.5" fill="#0f172a"/><circle cx="282.5" cy="35" r="0.6" fill="#ffffff"/><circle cx="290.5" cy="35" r="2.8" fill="#ef4444"/><circle cx="289.8" cy="34.2" r="1" fill="#fecaca"/><path d="M278 34 L274 21 M276 27 L270 25 M277 24 L281 19 M280 32 L282 21 M281 26 L286 24" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/></g></g>
           </svg>
         </div>
 
         <div class="snow-ground"></div>
-        <div class="snow-ground"></div>
       </div>
 
-            <!-- MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA) -->
       <div class="horde-march-track" aria-hidden="true">
-
-        <!-- 1. ORC GUERREIRO (GRUNT) -->
         <div class="horde-unit u-orc fx-animated">
           <svg class="unit-sprite" width="92" height="96" viewBox="0 0 92 96" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="orcSkinGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#4ade80"/>
-                <stop offset="55%" stop-color="#16a34a"/>
-                <stop offset="100%" stop-color="#14532d"/>
-              </linearGradient>
-              <linearGradient id="crimsonArmorGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ef4444"/>
-                <stop offset="55%" stop-color="#b91c1c"/>
-                <stop offset="100%" stop-color="#450a0a"/>
-              </linearGradient>
-              <linearGradient id="steelBladeGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f8fafc"/>
-                <stop offset="45%" stop-color="#94a3b8"/>
-                <stop offset="100%" stop-color="#334155"/>
-              </linearGradient>
-              <linearGradient id="hornBoneGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fffbeb"/>
-                <stop offset="65%" stop-color="#fde68a"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="leatherBootGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#a16207"/>
-                <stop offset="100%" stop-color="#451a03"/>
-              </linearGradient>
+              <linearGradient id="orcSkinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
+              <linearGradient id="crimsonArmorGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="55%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
+              <linearGradient id="steelBladeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+              <linearGradient id="hornBoneGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbeb"/><stop offset="65%" stop-color="#fde68a"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+              <linearGradient id="leatherBootGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a16207"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
             </defs>
-
-            <g class="limb-leg-back fx-animated">
-              <path d="M36 62 L32 82 L43 82 L46 62 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <path d="M31 78 L45 78 L46 88 L28 88 Q28 82 31 78 Z" fill="url(#leatherBootGrad)" stroke="#291202" stroke-width="1.5"/>
-              <rect x="33" y="70" width="11" height="4" rx="1" fill="#991b1b" stroke="#450a0a" stroke-width="1"/>
-            </g>
-
-            <g class="limb-arm-back fx-animated">
-              <path d="M38 38 L24 52 L31 58 L44 45 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <circle cx="26" cy="55" r="5" fill="#15803d" stroke="#052e16" stroke-width="1.4"/>
-              <rect x="22" y="24" width="4.5" height="42" rx="1.5" fill="#78350f" stroke="#291202" stroke-width="1.3" transform="rotate(-12 24 45)"/>
-              <path d="M18 22 Q4 14 6 35 Q13 38 21 31 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.6"/>
-              <path d="M8 19 Q4 26 8 33" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.85"/>
-              <polygon points="19,25 25,24 24,30 19,29" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
-            </g>
-
-            <g class="body-torso fx-animated">
-              <path d="M33 54 L59 54 L61 68 L32 68 Z" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.5"/>
-              <rect x="33" y="53" width="26" height="5" rx="1" fill="#451a03" stroke="#1c1917" stroke-width="1"/>
-              <rect x="43" y="52.5" width="7" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
-
-              <path d="M32 34 Q46 28 60 35 L58 55 L34 55 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.6"/>
-              <path d="M40 41 Q46 45 52 41" fill="none" stroke="#14532d" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="46" y1="36" x2="46" y2="51" stroke="#14532d" stroke-width="1.2" opacity="0.7"/>
-
-              <path d="M28 34 Q44 24 61 35 L57 46 Q42 40 28 43 Z" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.6"/>
-              <path d="M31 35 Q45 27 58 36" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.65"/>
-              <polygon points="34,33 31,24 38,31" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
-              <polygon points="45,31 44,21 49,30" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
-              <polygon points="55,34 58,25 59,35" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
-
-              <g class="head-group fx-animated">
-                <path d="M37 22 Q48 16 58 23 L57 34 Q47 37 37 33 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-                <polygon points="37,25 27,23 36,30" fill="#16a34a" stroke="#052e16" stroke-width="1.3"/>
-                <circle cx="52" cy="27" r="2.2" fill="#fef08a"/>
-                <circle cx="52.6" cy="27" r="1" fill="#dc2626"/>
-                <polygon points="53,33 55,29 57,33" fill="#fffbeb" stroke="#78350f" stroke-width="0.9"/>
-
-                <path d="M36 23 Q47 11 59 23 L58 26 Q47 21 36 25 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.5"/>
-                <rect x="45" y="15" width="4" height="9" fill="#b91c1c" stroke="#450a0a" stroke-width="0.9"/>
-
-                <path d="M39 19 Q26 11 25 2 Q31 11 42 16 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
-                <path d="M55 19 Q68 11 70 2 Q63 11 52 16 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
-              </g>
-            </g>
-
-            <g class="limb-leg-front fx-animated">
-              <path d="M47 62 L51 82 L61 82 L58 62 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <path d="M50 78 L63 78 L66 88 L47 88 Q48 82 50 78 Z" fill="url(#leatherBootGrad)" stroke="#291202" stroke-width="1.5"/>
-              <rect x="49" y="70" width="11" height="4" rx="1" fill="#b91c1c" stroke="#450a0a" stroke-width="1"/>
-            </g>
-
-            <g class="limb-arm-front fx-animated">
-              <path d="M54 39 L66 53 L59 58 L48 45 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <rect x="57" y="48" width="10" height="6" rx="2" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.2" transform="rotate(36 62 51)"/>
-              <circle cx="64" cy="56" r="4.8" fill="#16a34a" stroke="#052e16" stroke-width="1.4"/>
-            </g>
+            <g class="limb-leg-back fx-animated"><path d="M36 62 L32 82 L43 82 L46 62 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/><path d="M31 78 L45 78 L46 88 L28 88 Q28 82 31 78 Z" fill="url(#leatherBootGrad)" stroke="#291202" stroke-width="1.5"/><rect x="33" y="70" width="11" height="4" rx="1" fill="#991b1b" stroke="#450a0a" stroke-width="1"/></g>
+            <g class="limb-arm-back fx-animated"><path d="M38 38 L24 52 L31 58 L44 45 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/><circle cx="26" cy="55" r="5" fill="#15803d" stroke="#052e16" stroke-width="1.4"/><rect x="22" y="24" width="4.5" height="42" rx="1.5" fill="#78350f" stroke="#291202" stroke-width="1.3" transform="rotate(-12 24 45)"/><path d="M18 22 Q4 14 6 35 Q13 38 21 31 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.6"/><path d="M8 19 Q4 26 8 33" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.85"/><polygon points="19,25 25,24 24,30 19,29" fill="#fbbf24" stroke="#78350f" stroke-width="1"/></g>
+            <g class="body-torso fx-animated"><path d="M33 54 L59 54 L61 68 L32 68 Z" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.5"/><rect x="33" y="53" width="26" height="5" rx="1" fill="#451a03" stroke="#1c1917" stroke-width="1"/><rect x="43" y="52.5" width="7" height="6" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/><path d="M32 34 Q46 28 60 35 L58 55 L34 55 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.6"/><path d="M40 41 Q46 45 52 41" fill="none" stroke="#14532d" stroke-width="1.5" stroke-linecap="round"/><line x1="46" y1="36" x2="46" y2="51" stroke="#14532d" stroke-width="1.2" opacity="0.7"/><path d="M28 34 Q44 24 61 35 L57 46 Q42 40 28 43 Z" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.6"/><path d="M31 35 Q45 27 58 36" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.65"/><polygon points="34,33 31,24 38,31" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><polygon points="45,31 44,21 49,30" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><polygon points="55,34 58,25 59,35" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><g class="head-group fx-animated"><path d="M37 22 Q48 16 58 23 L57 34 Q47 37 37 33 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/><polygon points="37,25 27,23 36,30" fill="#16a34a" stroke="#052e16" stroke-width="1.3"/><circle cx="52" cy="27" r="2.2" fill="#fef08a"/><circle cx="52.6" cy="27" r="1" fill="#dc2626"/><polygon points="53,33 55,29 57,33" fill="#fffbeb" stroke="#78350f" stroke-width="0.9"/><path d="M36 23 Q47 11 59 23 L58 26 Q47 21 36 25 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.5"/><rect x="45" y="15" width="4" height="9" fill="#b91c1c" stroke="#450a0a" stroke-width="0.9"/><path d="M39 19 Q26 11 25 2 Q31 11 42 16 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/><path d="M55 19 Q68 11 70 2 Q63 11 52 16 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/></g></g>
+            <g class="limb-leg-front fx-animated"><path d="M47 62 L51 82 L61 82 L58 62 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/><path d="M50 78 L63 78 L66 88 L47 88 Q48 82 50 78 Z" fill="url(#leatherBootGrad)" stroke="#291202" stroke-width="1.5"/><rect x="49" y="70" width="11" height="4" rx="1" fill="#b91c1c" stroke="#450a0a" stroke-width="1"/></g>
+            <g class="limb-arm-front fx-animated"><path d="M54 39 L66 53 L59 58 L48 45 Z" fill="url(#orcSkinGrad)" stroke="#052e16" stroke-width="1.5"/><rect x="57" y="48" width="10" height="6" rx="2" fill="url(#crimsonArmorGrad)" stroke="#450a0a" stroke-width="1.2" transform="rotate(36 62 51)"/><circle cx="64" cy="56" r="4.8" fill="#16a34a" stroke="#052e16" stroke-width="1.4"/></g>
           </svg>
           <div class="unit-shadow"></div>
         </div>
 
-        <!-- 2. TROLL AXETHROWER -->
         <div class="horde-unit u-troll fx-animated">
           <svg class="unit-sprite" width="90" height="96" viewBox="0 0 90 96" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="trollSkinGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#86efac"/>
-                <stop offset="50%" stop-color="#16a34a"/>
-                <stop offset="100%" stop-color="#052e16"/>
-              </linearGradient>
-              <linearGradient id="trollHairGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f87171"/>
-                <stop offset="55%" stop-color="#dc2626"/>
-                <stop offset="100%" stop-color="#7f1d1d"/>
-              </linearGradient>
+              <linearGradient id="trollSkinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86efac"/><stop offset="50%" stop-color="#16a34a"/><stop offset="100%" stop-color="#052e16"/></linearGradient>
+              <linearGradient id="trollHairGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient>
             </defs>
-
-            <g class="limb-leg-back fx-animated">
-              <path d="M37 61 L31 83 L40 84 L45 61 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <rect x="30" y="75" width="10" height="5" rx="1" fill="#b91c1c" stroke="#450a0a" stroke-width="1"/>
-              <ellipse cx="34" cy="86" rx="7" ry="3.5" fill="#14532d" stroke="#052e16" stroke-width="1.3"/>
-            </g>
-
-            <g class="limb-arm-back fx-animated">
-              <path d="M38 40 L23 53 L28 58 L43 46 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <circle cx="24" cy="56" r="4.5" fill="#15803d" stroke="#052e16" stroke-width="1.3"/>
-            </g>
-
-            <g class="body-torso fx-animated">
-              <path d="M34 54 L57 54 L56 66 L35 66 Z" fill="#78350f" stroke="#291202" stroke-width="1.5"/>
-              <path d="M33 53 L58 53 L58 57 L33 57 Z" fill="#b45309" stroke="#451a03" stroke-width="1"/>
-              <path d="M34 33 Q47 27 58 36 L56 54 L35 54 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.6"/>
-              <path d="M38 35 Q46 43 54 36" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="3 2"/>
-
-              <g class="head-group fx-animated">
-                <path d="M44 17 Q24 14 12 31 Q23 26 33 25 Q25 20 44 21 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/>
-                <path d="M42 16 Q49 7 57 16 Q51 22 43 20 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/>
-
-                <path d="M38 22 Q48 18 57 24 L56 35 Q46 38 38 34 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-                <polygon points="38,25 25,21 37,31" fill="#16a34a" stroke="#052e16" stroke-width="1.3"/>
-
-                <path d="M48 23 L63 28 L57 35 L47 32 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/>
-                <circle cx="54" cy="28" r="1.8" fill="#fef08a"/>
-                <polygon points="56,34 59,31 61,35" fill="#fffbeb"/>
-              </g>
-            </g>
-
-            <g class="limb-leg-front fx-animated">
-              <path d="M48 61 L54 83 L63 83 L57 61 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <rect x="53" y="75" width="10" height="5" rx="1" fill="#dc2626" stroke="#450a0a" stroke-width="1"/>
-              <ellipse cx="59" cy="86" rx="7.5" ry="3.5" fill="#15803d" stroke="#052e16" stroke-width="1.3"/>
-            </g>
-
-            <g class="limb-arm-front fx-animated">
-              <path d="M51 39 L67 47 L63 53 L48 45 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/>
-              <rect x="58" y="43" width="7" height="7" rx="1.5" fill="#b91c1c" stroke="#450a0a" stroke-width="1.1"/>
-              <rect x="65" y="27" width="3.5" height="27" rx="1" fill="#78350f" stroke="#291202" stroke-width="1.1" transform="rotate(16 67 40)"/>
-              <path d="M67 25 L81 29 L77 39 L66 34 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.4"/>
-            </g>
+            <g class="limb-leg-back fx-animated"><path d="M37 61 L31 83 L40 84 L45 61 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/><rect x="30" y="75" width="10" height="5" rx="1" fill="#b91c1c" stroke="#450a0a" stroke-width="1"/><ellipse cx="34" cy="86" rx="7" ry="3.5" fill="#14532d" stroke="#052e16" stroke-width="1.3"/></g>
+            <g class="limb-arm-back fx-animated"><path d="M38 40 L23 53 L28 58 L43 46 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/><circle cx="24" cy="56" r="4.5" fill="#15803d" stroke="#052e16" stroke-width="1.3"/></g>
+            <g class="body-torso fx-animated"><path d="M34 54 L57 54 L56 66 L35 66 Z" fill="#78350f" stroke="#291202" stroke-width="1.5"/><path d="M33 53 L58 53 L58 57 L33 57 Z" fill="#b45309" stroke="#451a03" stroke-width="1"/><path d="M34 33 Q47 27 58 36 L56 54 L35 54 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.6"/><path d="M38 35 Q46 43 54 36" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="3 2"/><g class="head-group fx-animated"><path d="M44 17 Q24 14 12 31 Q23 26 33 25 Q25 20 44 21 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/><path d="M42 16 Q49 7 57 16 Q51 22 43 20 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/><path d="M38 22 Q48 18 57 24 L56 35 Q46 38 38 34 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/><polygon points="38,25 25,21 37,31" fill="#16a34a" stroke="#052e16" stroke-width="1.3"/><path d="M48 23 L63 28 L57 35 L47 32 Z" fill="url(#trollHairGrad)" stroke="#450a0a" stroke-width="1.3"/><circle cx="54" cy="28" r="1.8" fill="#fef08a"/><polygon points="56,34 59,31 61,35" fill="#fffbeb"/></g></g>
+            <g class="limb-leg-front fx-animated"><path d="M48 61 L54 83 L63 83 L57 61 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/><rect x="53" y="75" width="10" height="5" rx="1" fill="#dc2626" stroke="#450a0a" stroke-width="1"/><ellipse cx="59" cy="86" rx="7.5" ry="3.5" fill="#15803d" stroke="#052e16" stroke-width="1.3"/></g>
+            <g class="limb-arm-front fx-animated"><path d="M51 39 L67 47 L63 53 L48 45 Z" fill="url(#trollSkinGrad)" stroke="#052e16" stroke-width="1.5"/><rect x="58" y="43" width="7" height="7" rx="1.5" fill="#b91c1c" stroke="#450a0a" stroke-width="1.1"/><rect x="65" y="27" width="3.5" height="27" rx="1" fill="#78350f" stroke="#291202" stroke-width="1.1" transform="rotate(16 67 40)"/><path d="M67 25 L81 29 L77 39 L66 34 Z" fill="url(#steelBladeGrad)" stroke="#1e293b" stroke-width="1.4"/></g>
           </svg>
           <div class="unit-shadow"></div>
         </div>
 
-        <!-- 3. OGRO DE DUAS CABEÇAS -->
         <div class="horde-unit u-ogre fx-animated">
           <svg class="unit-sprite" width="108" height="104" viewBox="0 0 108 104" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="ogreSkinGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e7c996"/>
-                <stop offset="55%" stop-color="#c2a06b"/>
-                <stop offset="100%" stop-color="#78552b"/>
-              </linearGradient>
-              <linearGradient id="ogreSashGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ef4444"/>
-                <stop offset="65%" stop-color="#b91c1c"/>
-                <stop offset="100%" stop-color="#450a0a"/>
-              </linearGradient>
+              <linearGradient id="ogreSkinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e7c996"/><stop offset="55%" stop-color="#c2a06b"/><stop offset="100%" stop-color="#78552b"/></linearGradient>
+              <linearGradient id="ogreSashGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="65%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
             </defs>
-
-            <g class="limb-leg-back fx-animated">
-              <path d="M38 66 L33 90 L47 90 L51 66 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
-              <ellipse cx="39" cy="92" rx="10" ry="4.5" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
-            </g>
-
-            <g class="limb-arm-back fx-animated">
-              <path d="M40 42 L22 58 L30 66 L48 50 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
-              <rect x="20" y="57" width="11" height="11" rx="3" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.4"/>
-            </g>
-
-            <g class="body-torso fx-animated">
-              <ellipse cx="54" cy="54" rx="28" ry="23" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.8"/>
-              <path d="M33 36 L74 68 L66 76 L27 44 Z" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.5"/>
-              <circle cx="51" cy="54" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
-
-              <g class="head-group fx-animated">
-                <circle cx="41" cy="27" r="12" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.6"/>
-                <path d="M35 17 L29 8 L40 15 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
-                <circle cx="38" cy="26" r="2.2" fill="#fef08a"/>
-                <circle cx="38" cy="26" r="1" fill="#1e293b"/>
-                <path d="M35 32 Q40 35 45 32" fill="none" stroke="#451a03" stroke-width="1.5"/>
-              </g>
-
-              <g class="head-group fx-animated">
-                <circle cx="62" cy="29" r="11.5" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.6"/>
-                <path d="M67 19 L75 10 L71 21 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/>
-                <circle cx="66" cy="28" r="2.2" fill="#fef08a"/>
-                <circle cx="66.5" cy="28" r="1" fill="#dc2626"/>
-                <polygon points="64,34 66,30 68,34" fill="#fffbeb" stroke="#78350f" stroke-width="0.9"/>
-              </g>
-            </g>
-
-            <g class="limb-leg-front fx-animated">
-              <path d="M58 66 L64 90 L78 90 L72 66 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
-              <ellipse cx="72" cy="92" rx="10.5" ry="4.5" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
-            </g>
-
-            <g class="limb-arm-front fx-animated">
-              <path d="M68 44 L86 60 L78 68 L61 52 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/>
-              <rect x="77" y="58" width="13" height="12" rx="3" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.4"/>
-              <circle cx="88" cy="61" r="2" fill="#e2e8f0"/>
-              <circle cx="88" cy="67" r="2" fill="#e2e8f0"/>
-            </g>
+            <g class="limb-leg-back fx-animated"><path d="M38 66 L33 90 L47 90 L51 66 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/><ellipse cx="39" cy="92" rx="10" ry="4.5" fill="#92400e" stroke="#451a03" stroke-width="1.5"/></g>
+            <g class="limb-arm-back fx-animated"><path d="M40 42 L22 58 L30 66 L48 50 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/><rect x="20" y="57" width="11" height="11" rx="3" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.4"/></g>
+            <g class="body-torso fx-animated"><ellipse cx="54" cy="54" rx="28" ry="23" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.8"/><path d="M33 36 L74 68 L66 76 L27 44 Z" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.5"/><circle cx="51" cy="54" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="1"/><g class="head-group fx-animated"><circle cx="41" cy="27" r="12" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.6"/><path d="M35 17 L29 8 L40 15 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/><circle cx="38" cy="26" r="2.2" fill="#fef08a"/><circle cx="38" cy="26" r="1" fill="#1e293b"/><path d="M35 32 Q40 35 45 32" fill="none" stroke="#451a03" stroke-width="1.5"/></g><g class="head-group fx-animated"><circle cx="62" cy="29" r="11.5" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.6"/><path d="M67 19 L75 10 L71 21 Z" fill="url(#hornBoneGrad)" stroke="#78350f" stroke-width="1.2"/><circle cx="66" cy="28" r="2.2" fill="#fef08a"/><circle cx="66.5" cy="28" r="1" fill="#dc2626"/><polygon points="64,34 66,30 68,34" fill="#fffbeb" stroke="#78350f" stroke-width="0.9"/></g></g>
+            <g class="limb-leg-front fx-animated"><path d="M58 66 L64 90 L78 90 L72 66 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/><ellipse cx="72" cy="92" rx="10.5" ry="4.5" fill="#78350f" stroke="#451a03" stroke-width="1.5"/></g>
+            <g class="limb-arm-front fx-animated"><path d="M68 44 L86 60 L78 68 L61 52 Z" fill="url(#ogreSkinGrad)" stroke="#451a03" stroke-width="1.7"/><rect x="77" y="58" width="13" height="12" rx="3" fill="url(#ogreSashGrad)" stroke="#450a0a" stroke-width="1.4"/><circle cx="88" cy="61" r="2" fill="#e2e8f0"/><circle cx="88" cy="67" r="2" fill="#e2e8f0"/></g>
           </svg>
           <div class="unit-shadow"></div>
         </div>
 
-        <!-- 4. CAVALEIRO DA MORTE (DEATH KNIGHT) -->
         <div class="horde-unit u-dk fx-animated">
           <svg class="unit-sprite" width="112" height="104" viewBox="0 0 112 104" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="dkCapeGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ef4444"/>
-                <stop offset="50%" stop-color="#991b1b"/>
-                <stop offset="100%" stop-color="#3b0707"/>
-              </linearGradient>
-              <linearGradient id="dkHorseGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#334155"/>
-                <stop offset="55%" stop-color="#0f172a"/>
-                <stop offset="100%" stop-color="#020617"/>
-              </linearGradient>
-              <radialGradient id="felOrbGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#bbf7d0"/>
-                <stop offset="45%" stop-color="#22c55e"/>
-                <stop offset="100%" stop-color="#14532d" stop-opacity="0"/>
-              </radialGradient>
+              <linearGradient id="dkCapeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="50%" stop-color="#991b1b"/><stop offset="100%" stop-color="#3b0707"/></linearGradient>
+              <linearGradient id="dkHorseGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="55%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient>
+              <radialGradient id="felOrbGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="45%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d" stop-opacity="0"/></radialGradient>
             </defs>
-
             <path class="dk-cape fx-animated" d="M48 30 Q20 34 6 58 Q22 60 32 54 Q18 66 12 74 L48 64 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.5"/>
-
-            <g class="limb-leg-back fx-animated">
-              <path d="M32 68 L25 91 L30 92 L37 68 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>
-              <path d="M41 68 L36 91 L41 92 L46 68 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4"/>
-            </g>
-
-            <g class="limb-leg-front fx-animated">
-              <path d="M66 68 L74 91 L79 91 L71 68 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
-              <path d="M75 68 L84 90 L89 89 L80 68 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>
-            </g>
-
-            <g class="body-torso fx-animated">
-              <ellipse cx="56" cy="62" rx="27" ry="13" fill="url(#dkHorseGrad)" stroke="#020617" stroke-width="1.7"/>
-              <path d="M44 55 Q46 62 44 69 M50 54 Q52 62 50 70 M56 54 Q58 62 56 70 M62 55 Q64 62 62 69" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-
-              <path d="M77 54 L99 48 L103 58 L81 64 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
-              <path d="M84 53 L80 42 L89 51 Z" fill="#fef3c7" stroke="#78350f" stroke-width="1.1"/>
-              <circle cx="93" cy="54" r="2.4" fill="#ef4444"/>
-
-              <path d="M46 32 L68 32 L66 54 L48 54 Z" fill="#1e293b" stroke="#020617" stroke-width="1.6"/>
-              <path d="M46 32 L68 32 L67 39 L47 39 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.2"/>
-              <polygon points="48,32 45,22 52,31" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
-              <polygon points="65,32 69,22 62,31" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
-
-              <g class="head-group fx-animated">
-                <circle cx="58" cy="24" r="9.5" fill="#0f172a" stroke="#020617" stroke-width="1.5"/>
-                <path d="M49 23 Q58 10 68 23 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.2"/>
-                <circle cx="62" cy="24" r="2" fill="#4ade80"/>
-              </g>
-            </g>
-
-            <g class="limb-arm-front fx-animated">
-              <path d="M64 38 L78 28 L82 34 L67 44 Z" fill="#1e293b" stroke="#020617" stroke-width="1.5"/>
-              <line x1="80" y1="14" x2="86" y2="58" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/>
-              <circle cx="80" cy="12" r="12" fill="url(#felOrbGlow)"/>
-              <circle cx="80" cy="12" r="5.5" fill="#4ade80" stroke="#14532d" stroke-width="1.3"/>
-              <circle cx="78.5" cy="10.5" r="2" fill="#ffffff"/>
-            </g>
+            <g class="limb-leg-back fx-animated"><path d="M32 68 L25 91 L30 92 L37 68 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/><path d="M41 68 L36 91 L41 92 L46 68 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4"/></g>
+            <g class="limb-leg-front fx-animated"><path d="M66 68 L74 91 L79 91 L71 68 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/><path d="M75 68 L84 90 L89 89 L80 68 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/></g>
+            <g class="body-torso fx-animated"><ellipse cx="56" cy="62" rx="27" ry="13" fill="url(#dkHorseGrad)" stroke="#020617" stroke-width="1.7"/><path d="M44 55 Q46 62 44 69 M50 54 Q52 62 50 70 M56 54 Q58 62 56 70 M62 55 Q64 62 62 69" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/><path d="M77 54 L99 48 L103 58 L81 64 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/><path d="M84 53 L80 42 L89 51 Z" fill="#fef3c7" stroke="#78350f" stroke-width="1.1"/><circle cx="93" cy="54" r="2.4" fill="#ef4444"/><path d="M46 32 L68 32 L66 54 L48 54 Z" fill="#1e293b" stroke="#020617" stroke-width="1.6"/><path d="M46 32 L68 32 L67 39 L47 39 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.2"/><polygon points="48,32 45,22 52,31" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/><polygon points="65,32 69,22 62,31" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/><g class="head-group fx-animated"><circle cx="58" cy="24" r="9.5" fill="#0f172a" stroke="#020617" stroke-width="1.5"/><path d="M49 23 Q58 10 68 23 Z" fill="url(#dkCapeGrad)" stroke="#450a0a" stroke-width="1.2"/><circle cx="62" cy="24" r="2" fill="#4ade80"/></g></g>
+            <g class="limb-arm-front fx-animated"><path d="M64 38 L78 28 L82 34 L67 44 Z" fill="#1e293b" stroke="#020617" stroke-width="1.5"/><line x1="80" y1="14" x2="86" y2="58" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/><circle cx="80" cy="12" r="12" fill="url(#felOrbGlow)"/><circle cx="80" cy="12" r="5.5" fill="#4ade80" stroke="#14532d" stroke-width="1.3"/><circle cx="78.5" cy="10.5" r="2" fill="#ffffff"/></g>
           </svg>
           <div class="unit-shadow"></div>
         </div>
-
       </div>
-
 
       <div class="snowfall-container" id="snowfallContainer" aria-hidden="true"></div>
 
@@ -2323,11 +1270,11 @@
       <div class="emulator-frame-shell">
         <div id="dosEmulatorHost"></div>
         <div id="wallpaperSplashOverlay" class="wallpaper-splash-overlay is-hidden" aria-hidden="true">
-  	<img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
- 	 <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
- 	 <img id="splashWallpaperC" class="wallpaper-splash-slide" alt="" />
-	  <img id="splashWallpaperD" class="wallpaper-splash-slide" alt="" />
-	</div>
+          <img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperC" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperD" class="wallpaper-splash-slide" alt="" />
+        </div>
         <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
           <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 2 minutos....</p>
         </div>
@@ -2337,128 +1284,125 @@
 
   <script>
     const WARCRAFT_GAMES = {
-  wc1: {
-    title: 'Warcraft 1: Orcs & Humans',
-    romPath: 'MEMO/PC/warcraft.jsdos',
-    dosExecutable: 'WAR.EXE',
-    type: 'dos',
-    wallpapers: [
-      'imagens/Wallpaper3.jpeg',
-      'imagens/wallpaper4.jpeg',
-      'imagens/Wallpaper13.png',
-      'imagens/Wallpaper11.png'
-    ]
-  },
-  wc2tod: {
-    title: 'Warcraft II: Tides of Darkness',
-    romPath: 'MEMO/PC/war2.jsdos',
-    dosExecutable: 'war2.exe',
-    type: 'dos',
-    wallpapers: [
-      'imagens/Wallpaper1.jpeg',
-      'imagens/wallpaper6.jpeg',
-      'imagens/wallpaper9.png',
-      'imagens/wallpaper12.png'
-    ]
-  },
-  wc2bdp: {
-    title: 'Warcraft II: Beyond the Dark Portal',
-    romPath: 'MEMO/PC/War2Beyong.jsdos',
-    dosExecutable: 'W2.EXE',
-    type: 'dos',
-    wallpapers: [
-      'imagens/Wallpaper2.jpeg',
-      'imagens/wallpaper5.jpeg',
-      'imagens/wallpaper10.png',
-      'imagens/Wallpaper8.jpeg'
-    ]
-  }
-};
+      wc1: {
+        title: 'Warcraft 1: Orcs & Humans',
+        romPath: 'MEMO/PC/warcraft.jsdos',
+        dosExecutable: 'WAR.EXE',
+        type: 'dos',
+        wallpapers: ['imagens/Wallpaper3.jpeg', 'imagens/wallpaper4.jpeg', 'imagens/Wallpaper13.png', 'imagens/Wallpaper11.png']
+      },
+      wc2tod: {
+        title: 'Warcraft II: Tides of Darkness',
+        romPath: 'MEMO/PC/war2.jsdos',
+        dosExecutable: 'war2.exe',
+        type: 'dos',
+        wallpapers: ['imagens/Wallpaper1.jpeg', 'imagens/wallpaper6.jpeg', 'imagens/wallpaper9.png', 'imagens/wallpaper12.png']
+      },
+      wc2bdp: {
+        title: 'Warcraft II: Beyond the Dark Portal',
+        romPath: 'MEMO/PC/War2Beyong.jsdos',
+        dosExecutable: 'W2.EXE',
+        type: 'dos',
+        wallpapers: ['imagens/Wallpaper2.jpeg', 'imagens/wallpaper5.jpeg', 'imagens/wallpaper10.png', 'imagens/Wallpaper8.jpeg']
+      }
+    };
+
     let introStarted = false;
     let splashTimers = [];
     let currentGameSessionId = 0;
     let splashCycleInterval = null;
     let activeSplashSessionId = 0;
+    let selectedCatalogIndex = 0;
+    let backspaceExitTriggered = false;
+    let mobileAlertDismissed = false;
 
-    function hideWallpaperSplashOnGameStart() { clearWallpaperSplash(); }
-
-function clearWallpaperSplash() {
-  splashTimers.forEach((id) => clearTimeout(id));
-  splashTimers = [];
-  if (splashCycleInterval !== null) {
-    clearInterval(splashCycleInterval);
-    splashCycleInterval = null;
-  }
-  activeSplashSessionId = 0;
-
-  const overlay = document.getElementById('wallpaperSplashOverlay');
-  const slideIds = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD'];
-  const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
-
-  if (overlay) overlay.classList.add('is-hidden');
-  slideIds.forEach((id) => {
-    const img = document.getElementById(id);
-    if (img) {
-      img.classList.remove('is-visible');
-      img.removeAttribute('src');
+    function isIntroModalVisible() {
+      const o = document.getElementById('introModalOverlay');
+      return Boolean(o && !o.classList.contains('hidden-modal'));
     }
-  });
-  if (loadingBanner) loadingBanner.classList.add('is-hidden');
-}
 
-function startWallpaperSplash(wallpapers, sessionId) {
-  clearWallpaperSplash();
-  const expectedSessionId = Number(sessionId) || currentGameSessionId;
-  activeSplashSessionId = expectedSessionId;
+    function isEmulatorScreenActive() {
+      const e = document.getElementById('emulatorStageWrapper');
+      return Boolean(e && !e.classList.contains('hidden-stage'));
+    }
 
-  const list = Array.isArray(wallpapers) ? wallpapers.filter(Boolean).slice(0, 4) : [];
-  const overlay = document.getElementById('wallpaperSplashOverlay');
-  const slides = [
-    document.getElementById('splashWallpaperA'),
-    document.getElementById('splashWallpaperB'),
-    document.getElementById('splashWallpaperC'),
-    document.getElementById('splashWallpaperD')
-  ];
-  const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+    function hideWallpaperSplashOnGameStart() {
+      clearWallpaperSplash();
+    }
 
-  if (loadingBanner) loadingBanner.classList.remove('is-hidden');
-  if (!list.length || !overlay || slides.some((s) => !s)) return;
-
-  list.forEach((src, idx) => {
-    const pre = new Image();
-    pre.src = src;
-    slides[idx].src = src;
-    slides[idx].classList.remove('is-visible');
-  });
-
-  // Esconde elementos extras caso algum jogo tenha menos de 4 imagens
-  for (let i = list.length; i < slides.length; i++) {
-    slides[i].removeAttribute('src');
-  }
-
-  overlay.classList.remove('is-hidden');
-
-  let activeIndex = 0;
-  const applySlideState = (indexToShow) => {
-    if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
-    slides.forEach((img, idx) => {
-      img.classList.toggle('is-visible', idx === indexToShow);
-    });
-  };
-
-  splashTimers.push(setTimeout(() => applySlideState(0), 50));
-
-  if (list.length > 1) {
-    splashCycleInterval = setInterval(() => {
-      if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) {
-        clearWallpaperSplash();
-        return;
+    function clearWallpaperSplash() {
+      splashTimers.forEach((id) => clearTimeout(id));
+      splashTimers = [];
+      if (splashCycleInterval !== null) {
+        clearInterval(splashCycleInterval);
+        splashCycleInterval = null;
       }
-      activeIndex = (activeIndex + 1) % list.length;
-      applySlideState(activeIndex);
-    }, 8000);
-  }
-}
+      activeSplashSessionId = 0;
+
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const slideIds = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD'];
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+
+      if (overlay) overlay.classList.add('is-hidden');
+      slideIds.forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.classList.remove('is-visible');
+          img.removeAttribute('src');
+        }
+      });
+      if (loadingBanner) loadingBanner.classList.add('is-hidden');
+    }
+
+    function startWallpaperSplash(wallpapers, sessionId) {
+      clearWallpaperSplash();
+      const expectedSessionId = Number(sessionId) || currentGameSessionId;
+      activeSplashSessionId = expectedSessionId;
+
+      const list = Array.isArray(wallpapers) ? wallpapers.filter(Boolean).slice(0, 4) : [];
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const slides = [
+        document.getElementById('splashWallpaperA'),
+        document.getElementById('splashWallpaperB'),
+        document.getElementById('splashWallpaperC'),
+        document.getElementById('splashWallpaperD')
+      ];
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+
+      if (loadingBanner) loadingBanner.classList.remove('is-hidden');
+      if (!list.length || !overlay || slides.some((s) => !s)) return;
+
+      list.forEach((src, idx) => {
+        slides[idx].src = src;
+        slides[idx].classList.remove('is-visible');
+      });
+      for (let i = list.length; i < slides.length; i++) {
+        slides[i].removeAttribute('src');
+      }
+
+      overlay.classList.remove('is-hidden');
+
+      let activeIndex = 0;
+      const applySlideState = (indexToShow) => {
+        if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
+        slides.forEach((img, idx) => {
+          img.classList.toggle('is-visible', idx === indexToShow);
+        });
+      };
+
+      splashTimers.push(setTimeout(() => applySlideState(0), 50));
+
+      if (list.length > 1) {
+        splashCycleInterval = setInterval(() => {
+          if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) {
+            clearWallpaperSplash();
+            return;
+          }
+          activeIndex = (activeIndex + 1) % list.length;
+          applySlideState(activeIndex);
+        }, 8000);
+      }
+    }
 
     function requestAndroidFullscreen() {
       const root = document.documentElement;
@@ -2480,15 +1424,14 @@ function startWallpaperSplash(wallpapers, sessionId) {
         }
       }
       document.body.classList.remove('app-immersive-fullscreen');
-      fitArcadeStageToViewport();
-      fitEmulatorViewport1280();
+      fitActiveStage();
     }
 
     function syncFullscreenBodyClass() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
       const inGame = isEmulatorScreenActive();
       document.body.classList.toggle('app-immersive-fullscreen', isFs && inGame);
-      setTimeout(() => { fitArcadeStageToViewport(); fitEmulatorViewport1280(); }, 80);
+      setTimeout(() => fitActiveStage(), 80);
     }
 
     ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((ev) => {
@@ -2500,10 +1443,13 @@ function startWallpaperSplash(wallpapers, sessionId) {
       if (overlay) { overlay.classList.add('hidden-modal'); overlay.style.display = 'none'; }
       requestAndroidFullscreen();
       const audio = document.getElementById('introMusic');
-      if (audio) { introStarted = true; audio.play().catch((err) => console.warn('Não foi possível reproduzir intro.mp3:', err)); }
+      if (audio) {
+        introStarted = true;
+        if (!audio.src || audio.preload === 'none') { audio.preload = 'auto'; }
+        audio.play().catch((err) => console.warn('Não foi possível reproduzir intro.mp3:', err));
+      }
     }
 
-    let mobileAlertDismissed = false;
     function dismissMobileOrientationAlert() {
       mobileAlertDismissed = true;
       const banner = document.getElementById('mobileLandscapeAlertBanner');
@@ -2554,9 +1500,14 @@ function startWallpaperSplash(wallpapers, sessionId) {
       emuStage.style.transform = `scale(${Math.min(vw / 1280, vh / 720)})`;
     }
 
+    function fitActiveStage() {
+      if (isEmulatorScreenActive()) fitEmulatorViewport1280();
+      else fitArcadeStageToViewport();
+    }
+
     function createSnowflakes() {
       const container = document.getElementById('snowfallContainer');
-      if (!container) return;
+      if (!container || document.body.classList.contains('game-running')) return;
       container.innerHTML = '';
       for (let i = 0; i < 64; i++) {
         const flake = document.createElement('span');
@@ -2582,22 +1533,11 @@ function startWallpaperSplash(wallpapers, sessionId) {
 
     function resumeIndexEffectsAfterGame() {
       document.body.classList.remove('game-running');
-      if (window.__pendingWarcraftGameKey && typeof openWarcraftGame === 'function') {
-        var _k = window.__pendingWarcraftGameKey;
-        window.__pendingWarcraftGameKey = null;
-        setTimeout(function () { openWarcraftGame(_k); }, 0);
-      }
       createSnowflakes();
       fitArcadeStageToViewport();
       const audio = document.getElementById('introMusic');
       if (audio && introStarted) audio.play().catch(() => {});
     }
-
-    window.startIntroAndCloseModal = startIntroAndCloseModal;
-    window.openWarcraftGame = openWarcraftGame;
-    window.returnToMainScreen = returnToMainScreen;
-    window.dismissMobileOrientationAlert = dismissMobileOrientationAlert;
-    window.exitAndroidFullscreen = exitAndroidFullscreen;
 
     window.addEventListener('message', (event) => {
       const data = event && event.data;
@@ -2609,7 +1549,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
         document.body.classList.toggle('wargus-layout-fullscreen', active);
         if (active) requestAndroidFullscreen();
         else exitAndroidFullscreen();
-        setTimeout(() => { fitArcadeStageToViewport(); fitEmulatorViewport1280(); }, 60);
+        setTimeout(() => fitActiveStage(), 60);
       }
     });
 
@@ -2659,8 +1599,8 @@ function startWallpaperSplash(wallpapers, sessionId) {
               --wargus-matrix-btn-w: 88px;
               --wargus-matrix-btn-h: 68px;
               position: relative;
-              flex: 0 0 0px;
-              width: 232px;
+              flex: 0 0 212px;
+              width: 212px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-right: 2px solid rgba(251, 191, 36, 0.45);
@@ -2676,37 +1616,37 @@ function startWallpaperSplash(wallpapers, sessionId) {
             }
             #wargusTouchLayer.is-active { opacity: 1; border-right-color: rgba(252, 165, 165, 0.72); }
             #wargusTouchLayer.is-disabled { display: none !important; }
-            #wargusPadsCluster { position: relative; width: 212px; flex: 1 1 auto; min-height: 210px; max-height: 330px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+            #wargusPadsCluster { position: relative; width: 192px; flex: 1 1 auto; min-height: 200px; max-height: 320px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
             .wargus-pad-top-row { display: grid; grid-template-columns: 1fr; height: 100%; }
             .wargus-pad-matrix { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 5px; height: 100%; }
             .wargus-pad-btn { border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.35); color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 11px; letter-spacing: 0.2px; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.62; transition: opacity 0.12s ease, transform 0.08s ease; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
             .wargus-pad-btn:active, .wargus-pad-btn.is-pressed { opacity: 0.92; transform: scale(0.95); }
             .wargus-btn-green { background: rgba(74, 222, 128, 0.48); border-color: rgba(187, 247, 208, 0.75); color: #052e16; text-shadow: none; }
             .wargus-btn-orange { background: rgba(249, 115, 22, 0.52); border-color: rgba(254, 215, 170, 0.78); color: #fff7ed; }
-            #wargusAnalogBase { position: relative; width: 186px; height: 186px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
-            #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin-left: -34px; margin-top: -34px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
+            #wargusAnalogBase { position: relative; width: 176px; height: 176px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
+            #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin-left: -32px; margin-top: -32px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
             #wargusTouchLayer.is-active #wargusAnalogKnob { transition: none; }
 
             #wargusRightTouchLayer {
               position: relative;
-              width: 150px;
+              flex: 0 0 112px;
+              width: 112px;
               height: 100%;
               background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-left: 2px solid rgba(251, 191, 36, 0.45);
               display: flex;
               align-items: center;
-              justify-content: flex-start;
+              justify-content: center;
               padding: 14px 10px 52px;
               touch-action: none;
               opacity: 0.94;
-              transition: opacity 0.15s ease, border-color 0.15s ease;
             }
             #wargusRightTouchLayer.is-disabled { display: none !important; }
             .wargus-right-matrix {
               display: grid;
               grid-template-columns: repeat(1, var(--wargus-matrix-btn-w, 88px));
-              grid-template-rows: repeat(1, var(--wargus-matrix-btn-h, 68px));
-              gap: 5px;
+              grid-template-rows: repeat(4, var(--wargus-matrix-btn-h, 68px));
+              gap: 6px;
               align-content: start;
               justify-content: center;
             }
@@ -2725,63 +1665,45 @@ function startWallpaperSplash(wallpapers, sessionId) {
               padding: 0;
               transition: opacity 0.12s ease, transform 0.08s ease;
             }
-            .wargus-btn-pink {
-              border: 1.5px solid rgba(251, 207, 232, 0.78);
-              background: rgba(236, 72, 153, 0.50);
-              color: #fdf2f8;
-              font-family: 'Montserrat', sans-serif;
-              font-size: 20px;
-              font-weight: 900;
-              opacity: 0.65;
-            }
-            .wargus-btn-pink:active, .wargus-btn-pink.is-pressed { opacity: 0.94; transform: scale(0.95); }
-            .wargus-attack-btn {
-              border: 2px solid rgba(254, 240, 138, 0.85);
-              background: rgba(250, 204, 21, 0.52);
-              color: #1e293b;
-              font-size: 22px;
-              opacity: 0.68;
-            }
-            .wargus-attack-btn:active, .wargus-attack-btn.is-pressed { opacity: 0.95; transform: scale(0.95); }
-            .wargus-altc-btn {
-              border: 2px solid rgba(233, 213, 255, 0.9);
-              background: rgba(168, 85, 247, 0.62);
-              color: #faf5ff;
-              font-family: 'Montserrat', sans-serif;
-              font-weight: 900;
-              font-size: 13px;
-              letter-spacing: 0.3px;
-              opacity: 0.76;
-              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-            }
-            .wargus-altc-btn:active, .wargus-altc-btn.is-pressed { opacity: 0.98; transform: scale(0.94); }
+            .wargus-btn-pink { border: 1.5px solid rgba(251, 207, 232, 0.78); background: rgba(236, 72, 153, 0.50); color: #fdf2f8; font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900; opacity: 0.65; }
+            .wargus-attack-btn { border: 2px solid rgba(254, 240, 138, 0.85); background: rgba(250, 204, 21, 0.52); color: #1e293b; font-size: 22px; opacity: 0.68; }
+            .wargus-altc-btn { border: 2px solid rgba(233, 213, 255, 0.9); background: rgba(168, 85, 247, 0.62); color: #faf5ff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.3px; opacity: 0.76; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); }
 
             #jsdosScreen {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-  background: #000;
-  overflow: hidden;
-  touch-action: none !important;
-}
+              position: relative;
+              flex: 1 1 auto;
+              min-width: 0;
+              height: 100%;
+              background: #000;
+              overflow: hidden;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              touch-action: none !important;
+            }
 
-#jsdosScreen canvas {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain; /* use 'fill' só se quiser esticar e aceitar distorção */
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  touch-action: none !important;
-}
+            #jsdosScreen canvas {
+              max-width: 100%;
+              max-height: 100%;
+              width: auto !important;
+              height: auto !important;
+              object-fit: contain;
+              image-rendering: pixelated;
+              image-rendering: crisp-edges;
+              touch-action: none !important;
+            }
 
+            .jsdos, .wh-full, #jsdosScreen > div {
+              width: 100% !important;
+              height: 100% !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+            }
 
-            .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
-            canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
             .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 8px; }
             #wargusTouchToggle { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.85); background: rgba(15, 23, 42, 0.72); color: #fde047; font-family: sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; opacity: 0.82; }
-            #wargusFullscreenBtn { width: 34px; height: 30px; border-radius: 8px; border: 1.5px solid rgba(186, 230, 253, 0.88); background: rgba(14, 165, 233, 0.56); color: #f0f9ff; font-family: sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; transition: opacity 0.12s ease, transform 0.08s ease; }
-            #wargusFullscreenBtn:active { opacity: 0.96; transform: scale(0.95); }
+            #wargusFullscreenBtn { width: 34px; height: 30px; border-radius: 8px; border: 1.5px solid rgba(186, 230, 253, 0.88); background: rgba(14, 165, 233, 0.56); color: #f0f9ff; font-family: sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; }
           </style>
         </head>
         <body>
@@ -2807,7 +1729,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
                 <button type="button" class="wargus-btn-pink" data-zoom-key="plus" aria-label="Zoom Mais">+</button>
                 <button type="button" class="wargus-btn-pink" data-zoom-key="minus" aria-label="Zoom Menos">-</button>
                 <button type="button" id="wargusAltCBtn" class="wargus-altc-btn" aria-label="Atalho Alt+C">Alt+C</button>
-		<button type="button" id="wargusAttackBtn" class="wargus-attack-btn" aria-label="Atacar (Tecla A)">⚔️</button>
+                <button type="button" id="wargusAttackBtn" class="wargus-attack-btn" aria-label="Atacar (Tecla A)">⚔️</button>
               </div>
             </div>
           </div>
@@ -2821,22 +1743,27 @@ function startWallpaperSplash(wallpapers, sessionId) {
               const sessionId = ${JSON.stringify(activeSessionId)};
               const targetEl = document.getElementById('jsdosScreen');
               let gameStartedSent = false;
+              let canvasObserver = null;
+              let menuObserver = null;
+
               function notifyGameStarted() {
                 if (gameStartedSent) return;
                 gameStartedSent = true;
+                if (canvasObserver) { canvasObserver.disconnect(); canvasObserver = null; }
                 try { window.parent.postMessage({ type: 'WarcraftGameStarted', sessionId: sessionId }, '*'); } catch (e) {}
               }
-              const canvasObserver = new MutationObserver(function () {
+
+              canvasObserver = new MutationObserver(function () {
                 const canvases = document.querySelectorAll('canvas');
                 for (let i = 0; i < canvases.length; i++) {
                   if (canvases[i].width > 160 && canvases[i].height > 100) {
                     setTimeout(notifyGameStarted, 400);
-                    canvasObserver.disconnect();
                     break;
                   }
                 }
               });
-              canvasObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+              canvasObserver.observe(targetEl || document.documentElement, { childList: true, subtree: true });
+
               function initPlayer() {
                 if (typeof window.Dos === 'function') {
                   try {
@@ -2853,6 +1780,12 @@ function startWallpaperSplash(wallpapers, sessionId) {
               }
               if (document.readyState === 'complete') initPlayer();
               else window.addEventListener('load', initPlayer, { once: true });
+
+              window.__stopWargusObservers = function () {
+                if (canvasObserver) { canvasObserver.disconnect(); canvasObserver = null; }
+                if (menuObserver) { menuObserver.disconnect(); menuObserver = null; }
+              };
+              window.__setMenuObserver = function (obs) { menuObserver = obs; };
             })();
           <\/script>
           <script>
@@ -2882,10 +1815,6 @@ function startWallpaperSplash(wallpapers, sessionId) {
               }
               syncMatrixButtonSizes();
               window.addEventListener('resize', syncMatrixButtonSizes);
-              if (typeof ResizeObserver !== 'undefined') {
-                const matrixEl = document.querySelector('#wargusTouchLayer .wargus-pad-matrix');
-                if (matrixEl) new ResizeObserver(syncMatrixButtonSizes).observe(matrixEl);
-              }
 
               let enabled = true, layoutFullscreen = false;
               const MAX_KNOB_OFFSET = 56, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_MS = 800, DOUBLE_TAP_MAX_DIST = 42;
@@ -2901,40 +1830,33 @@ function startWallpaperSplash(wallpapers, sessionId) {
 
               const CONTROL_KEYS = {
                 ShiftLeft:   { key: 'Shift',   code: 'ShiftLeft',   keyCode: 16 },
-                ControlLeft: { key: 'Control', code: 'ControlLeft', keyCode: 17 },
                 AltLeft:     { key: 'Alt',     code: 'AltLeft',     keyCode: 18 },
                 F2:          { key: 'F2',      code: 'F2',          keyCode: 113 },
                 F3:          { key: 'F3',      code: 'F3',          keyCode: 114 },
                 F4:          { key: 'F4',      code: 'F4',          keyCode: 115 },
-                Digit1: { key: '1', code: 'Digit1', keyCode: 49 },
-                Digit2: { key: '2', code: 'Digit2', keyCode: 50 },
-                Digit3: { key: '3', code: 'Digit3', keyCode: 51 },
-                KeyA: { key: 'a', code: 'KeyA', keyCode: 65 },
-                KeyC: { key: 'c', code: 'KeyC', keyCode: 67 },
-                Equal: { key: '+', code: 'Equal', keyCode: 187 },
-                Minus: { key: '-', code: 'Minus', keyCode: 189 }
+                KeyA:        { key: 'a',       code: 'KeyA',        keyCode: 65 },
+                KeyC:        { key: 'c',       code: 'KeyC',        keyCode: 67 },
+                Equal:       { key: '+',       code: 'Equal',       keyCode: 187 },
+                Minus:       { key: '-',       code: 'Minus',       keyCode: 189 }
               };
+
+              function getCanvasTarget() {
+                const c = Array.from(document.querySelectorAll('canvas'));
+                return c.find(x => x.width > 160 && x.height > 100) || c[0] || document.body;
+              }
+
               function dispatchRawKey(spec, isDown, extra = {}) {
                 if (!spec) return;
                 const t = getCanvasTarget();
-                if (isDown && t && typeof t.focus === 'function') {
-                  try { t.focus({ preventScroll: true }); } catch (e) {}
-                }
                 const evInit = {
-                  key: spec.key,
-                  code: spec.code,
-                  keyCode: spec.keyCode,
-                  which: spec.keyCode,
-                  shiftKey: Boolean(extra.shiftKey),
-                  altKey: Boolean(extra.altKey),
-                  bubbles: true,
-                  cancelable: true
+                  key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode,
+                  shiftKey: Boolean(extra.shiftKey), altKey: Boolean(extra.altKey),
+                  bubbles: true, cancelable: true
                 };
                 const type = isDown ? 'keydown' : 'keyup';
-                window.dispatchEvent(new KeyboardEvent(type, evInit));
-                document.dispatchEvent(new KeyboardEvent(type, evInit));
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
+
               function triggerShiftFKey(fkeyName) {
                 const fSpec = CONTROL_KEYS[fkeyName];
                 if (!fSpec) return;
@@ -2945,6 +1867,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
                   dispatchRawKey(CONTROL_KEYS.ShiftLeft, false, { shiftKey: false });
                 }, 110);
               }
+
               function triggerAltC() {
                 dispatchRawKey(CONTROL_KEYS.AltLeft, true, { altKey: true });
                 setTimeout(() => dispatchRawKey(CONTROL_KEYS.KeyC, true, { altKey: true }), 20);
@@ -2953,12 +1876,14 @@ function startWallpaperSplash(wallpapers, sessionId) {
                   dispatchRawKey(CONTROL_KEYS.AltLeft, false, { altKey: false });
                 }, 110);
               }
+
               function triggerSingleKey(codeName) {
                 const spec = CONTROL_KEYS[codeName];
                 if (!spec) return;
                 dispatchRawKey(spec, true);
                 setTimeout(() => dispatchRawKey(spec, false), 75);
               }
+
               function isInsideCustomPad(target) {
                 if (!target) return false;
                 if (fsBtn && (target === fsBtn || fsBtn.contains(target))) return true;
@@ -2967,38 +1892,33 @@ function startWallpaperSplash(wallpapers, sessionId) {
                 if (cluster && (target === cluster || cluster.contains(target))) return true;
                 return Boolean(rightLayer && (target === rightLayer || rightLayer.contains(target)));
               }
-              function isInsideFullscreenBtn(target) { return isInsideCustomPad(target); }
-              function getCanvasTarget() { const c = Array.from(document.querySelectorAll('canvas')); return c.find(x => x.width > 160 && x.height > 100) || c[0] || document.body; }
+
               function setKnobOffset(dx, dy) {
                 const dist = Math.hypot(dx, dy);
                 if (dist > MAX_KNOB_OFFSET && dist > 0) { dx *= MAX_KNOB_OFFSET / dist; dy *= MAX_KNOB_OFFSET / dist; }
                 knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
               }
+
               function resetKnob() { layer.classList.remove('is-active'); knob.style.transform = 'translate3d(0, 0, 0)'; }
+
               function sendKey(name, isDown) {
                 const spec = KEY_MAP[name];
                 if (!spec || (isDown && activeKeys.has(name)) || (!isDown && !activeKeys.has(name))) return;
                 if (isDown) activeKeys.add(name); else activeKeys.delete(name);
                 const evInit = { key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode, bubbles: true, cancelable: true };
-                const type = isDown ? 'keydown' : 'keyup';
-                window.dispatchEvent(new KeyboardEvent(type, evInit));
-                document.dispatchEvent(new KeyboardEvent(type, evInit));
                 const t = getCanvasTarget();
-                if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
+                if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(isDown ? 'keydown' : 'keyup', evInit));
               }
+
               function clearPanKeys() { ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false)); }
+
               function sendKeyM() {
                 const evInit = { key: KEY_M.key, code: KEY_M.code, keyCode: KEY_M.keyCode, which: KEY_M.keyCode, bubbles: true, cancelable: true };
                 const t = getCanvasTarget();
-                window.dispatchEvent(new KeyboardEvent('keydown', evInit));
-                document.dispatchEvent(new KeyboardEvent('keydown', evInit));
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent('keydown', evInit));
-                setTimeout(() => {
-                  window.dispatchEvent(new KeyboardEvent('keyup', evInit));
-                  document.dispatchEvent(new KeyboardEvent('keyup', evInit));
-                  if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent('keyup', evInit));
-                }, 55);
+                setTimeout(() => { if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent('keyup', evInit)); }, 55);
               }
+
               function sendMouseButton(clientX, clientY, button, isRight) {
                 const t = getCanvasTarget();
                 if (!t || !t.dispatchEvent) return;
@@ -3013,6 +1933,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
                   t.dispatchEvent(new MouseEvent(isRight ? 'contextmenu' : 'click', { ...common, buttons: 0 }));
                 }, 35);
               }
+
               function setLayerEnabled(state) {
                 enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
                 layer.classList.toggle('is-disabled', !enabled);
@@ -3027,20 +1948,6 @@ function startWallpaperSplash(wallpapers, sessionId) {
                 if (lastToggleTapTime > 0 && (now - lastToggleTapTime) <= DOUBLE_TAP_MAX_MS) { lastToggleTapTime = 0; sendKeyM(); return; }
                 lastToggleTapTime = now; setLayerEnabled(!enabled);
               });
-              toggleBtn.addEventListener('dblclick', (e) => { e.preventDefault(); e.stopPropagation(); lastToggleTapTime = 0; sendKeyM(); });
-
-              const gameScreenEl = document.getElementById('jsdosScreen');
-              if (gameScreenEl) {
-                gameScreenEl.addEventListener('touchend', (e) => {
-                  if (!enabled || e.touches.length > 0) return;
-                  const t = e.changedTouches && e.changedTouches[0];
-                  if (!t) return;
-                  const now = performance.now();
-                  if (lastGameTapTime > 0 && (now - lastGameTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(t.clientX - lastGameTapX, t.clientY - lastGameTapY) <= DOUBLE_TAP_MAX_DIST) { lastGameTapTime = 0; sendKeyM(); }
-                  else { lastGameTapTime = now; lastGameTapX = t.clientX; lastGameTapY = t.clientY; }
-                }, { passive: true });
-                gameScreenEl.addEventListener('dblclick', (e) => { if (enabled) { lastGameTapTime = 0; sendKeyM(); } });
-              }
 
               if (fsBtn) {
                 const toggleWargusFullscreen = (e) => {
@@ -3050,58 +1957,53 @@ function startWallpaperSplash(wallpapers, sessionId) {
                   fsBtn.textContent = layoutFullscreen ? '🗗' : '⛶';
                   try { window.parent.postMessage({ type: 'WargusLayoutFullscreen', enabled: layoutFullscreen }, '*'); } catch (err) {}
                 };
-                fsBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-                fsBtn.addEventListener('touchend', toggleWargusFullscreen, { passive: false });
                 fsBtn.addEventListener('click', toggleWargusFullscreen);
               }
+
               document.querySelectorAll('[data-shift-fkey]').forEach((btn) => {
                 const fkeyName = btn.getAttribute('data-shift-fkey');
-                const press = (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  btn.classList.add('is-pressed');
-                  triggerShiftFKey(fkeyName);
-                  setTimeout(() => btn.classList.remove('is-pressed'), 120);
-                };
+                const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerShiftFKey(fkeyName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
 
               document.querySelectorAll('[data-fkey]').forEach((btn) => {
                 const codeName = btn.getAttribute('data-fkey');
-                const press = (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  btn.classList.add('is-pressed');
-                  triggerSingleKey(codeName);
-                  setTimeout(() => btn.classList.remove('is-pressed'), 120);
-                };
+                const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey(codeName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
+
               document.querySelectorAll('[data-zoom-key]').forEach((btn) => {
                 const codeName = btn.getAttribute('data-zoom-key') === 'plus' ? 'Equal' : 'Minus';
                 const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey(codeName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
+
               document.querySelectorAll('#wargusAttackBtn, .wargus-attack-btn').forEach((btn) => {
                 const pressAttack = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey('KeyA'); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', pressAttack, { passive: false });
                 btn.addEventListener('click', pressAttack);
               });
+
               document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
                 const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', pressAltC, { passive: false });
                 btn.addEventListener('click', pressAltC);
               });
 
-              new MutationObserver(() => {
-                if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
-              }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+              const menuObs = new MutationObserver(() => {
+                if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) {
+                  setLayerEnabled(false);
+                  menuObs.disconnect();
+                }
+              });
+              menuObs.observe(document.body, { childList: true, subtree: true });
+              if (window.__setMenuObserver) window.__setMenuObserver(menuObs);
 
               layer.addEventListener('touchstart', (e) => {
-                if (!enabled || isInsideFullscreenBtn(e.target)) return;
+                if (!enabled || isInsideCustomPad(e.target)) return;
                 e.preventDefault();
                 if (e.touches.length >= 2) { clearPanKeys(); resetKnob(); primaryTouch = null; twoFingerDown = true; twoFingerStartTime = performance.now(); twoFingerMoved = false; rightClickFired = false; lastLayerTapTime = 0; return; }
                 const rect = analogBase.getBoundingClientRect();
@@ -3113,7 +2015,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
               }, { passive: false });
 
               layer.addEventListener('touchmove', (e) => {
-                if (!enabled || isInsideFullscreenBtn(e.target)) return;
+                if (!enabled || isInsideCustomPad(e.target)) return;
                 e.preventDefault();
                 if (twoFingerDown && e.touches.length >= 2) { twoFingerMoved = true; return; }
                 if (!primaryTouch) return;
@@ -3126,7 +2028,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
               }, { passive: false });
 
               function onTouchEndOrCancel(e) {
-                if (!enabled || isInsideFullscreenBtn(e.target)) return;
+                if (!enabled || isInsideCustomPad(e.target)) return;
                 e.preventDefault();
                 if (twoFingerDown) {
                   if (e.touches.length === 0) {
@@ -3153,7 +2055,6 @@ function startWallpaperSplash(wallpapers, sessionId) {
               }
               layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
               layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
-              layer.addEventListener('dblclick', (e) => { if (enabled && !isInsideFullscreenBtn(e.target)) { e.preventDefault(); e.stopPropagation(); sendKeyM(); } });
             })();
           <\/script>
         </body>
@@ -3176,7 +2077,15 @@ function startWallpaperSplash(wallpapers, sessionId) {
       const emuWrapper = document.getElementById('emulatorStageWrapper');
       const hostEl = document.getElementById('dosEmulatorHost');
       const iframe = document.getElementById('jsdos-warcraft-frame');
-      if (iframe) { try { iframe.srcdoc = ''; iframe.src = 'about:blank'; } catch (e) {} }
+      if (iframe) {
+        try {
+          if (iframe.contentWindow && typeof iframe.contentWindow.__stopWargusObservers === 'function') {
+            iframe.contentWindow.__stopWargusObservers();
+          }
+          iframe.srcdoc = '';
+          iframe.src = 'about:blank';
+        } catch (e) {}
+      }
       hostEl.innerHTML = '';
       document.body.classList.remove('app-immersive-fullscreen');
       document.body.classList.remove('wargus-layout-fullscreen');
@@ -3185,17 +2094,12 @@ function startWallpaperSplash(wallpapers, sessionId) {
       resumeIndexEffectsAfterGame();
     }
 
-    window.addEventListener('resize', () => { fitArcadeStageToViewport(); fitEmulatorViewport1280(); });
-    window.addEventListener('orientationchange', () => { setTimeout(() => { fitArcadeStageToViewport(); fitEmulatorViewport1280(); }, 120); });
+    window.addEventListener('resize', () => fitActiveStage());
+    window.addEventListener('orientationchange', () => setTimeout(() => fitActiveStage(), 120));
 
     createSnowflakes();
     fitArcadeStageToViewport();
-    fitEmulatorViewport1280();
 
-    let selectedCatalogIndex = 0;
-    let backspaceExitTriggered = false;
-    function isIntroModalVisible() { const o = document.getElementById('introModalOverlay'); return Boolean(o && !o.classList.contains('hidden-modal')); }
-    function isEmulatorScreenActive() { const e = document.getElementById('emulatorStageWrapper'); return Boolean(e && !e.classList.contains('hidden-stage')); }
     function getCatalogCards() { return Array.from(document.querySelectorAll('#arcadeViewport1280 .bottom-catalog-row .catalog-card')); }
     function updateCatalogSelection(newIndex, shouldFocus = false) {
       const cards = getCatalogCards();
