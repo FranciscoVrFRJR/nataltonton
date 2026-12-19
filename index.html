@@ -190,16 +190,31 @@
       flex-direction: column;
     }
 
+    body.game-running #mainStageWrapper,
     body.game-running .christmas-sky-scene,
     body.game-running .snowfall-container,
     body.game-running .orc-barracks-structure,
     body.game-running .troll-lumber-structure,
-    body.game-running .horde-march-track {
+    body.game-running .horde-march-track,
+    body.game-running .santa-sleigh-flight {
       display: none !important;
     }
 
     body.game-running .fx-animated {
       animation-play-state: paused !important;
+    }
+
+    body.game-running #arcadeViewport1280,
+    body.game-running #arcadeViewport1280 * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Mantem intacto o slide/efeito do wallpaper splash durante o carregamento */
+    body.game-running #wallpaperSplashOverlay,
+    body.game-running #wallpaperSplashOverlay .wallpaper-splash-slide {
+      animation: revert !important;
+      transition: opacity 3s ease-in-out !important;
     }
 
     .intro-modal-overlay {
@@ -2010,7 +2025,6 @@
         </div>
 
         <div class="snow-ground"></div>
-        <div class="snow-ground"></div>
       </div>
 
             <!-- MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA) -->
@@ -2350,6 +2364,190 @@
   </div>
 
   <script>
+
+    // =========================================================
+    // GERENCIADOR DE PERFORMANCE PARA JOGATINA (CPU / RAM / GPU)
+    // Preserva 100% o slide/efeito do wallpaperSplashOverlay
+    // =========================================================
+    const GamePerfGuard = (() => {
+      let active = false;
+      let savedIntervals = [];
+      let savedTimeouts = [];
+      let savedRafs = [];
+      let origSetInterval = null;
+      let origSetTimeout = null;
+      let origRaf = null;
+      let observers = [];
+      let wallpaperImgSnapshots = [];
+      let canvasIdleTimer = null;
+
+      function isWallpaperElement(el) {
+        if (!el || !el.closest) return false;
+        return Boolean(el.closest('#wallpaperSplashOverlay, #tontonBottomLoadingBanner'));
+      }
+
+      function snapshotAndFreezeMedia() {
+        wallpaperImgSnapshots = [];
+        document.querySelectorAll('img').forEach((img) => {
+          if (isWallpaperElement(img)) return;
+          const prevSrc = img.getAttribute('src') || '';
+          const prevDecoding = img.decoding || '';
+          if (prevSrc) {
+            wallpaperImgSnapshots.push({ img, src: prevSrc, decoding: prevDecoding });
+            img.decoding = 'sync';
+            img.dataset.perfSavedSrc = prevSrc;
+            img.removeAttribute('src');
+          }
+        });
+
+        document.querySelectorAll('video, audio').forEach((media) => {
+          if (media.id === 'introMusic') {
+            try { media.pause(); } catch (e) {}
+            return;
+          }
+          try {
+            media.pause();
+            if (media.tagName === 'VIDEO') {
+              media.dataset.perfSavedSrc = media.currentSrc || media.getAttribute('src') || '';
+              media.removeAttribute('src');
+              media.load();
+            }
+          } catch (e) {}
+        });
+      }
+
+      function restoreMedia() {
+        wallpaperImgSnapshots.forEach(({ img, src, decoding }) => {
+          if (!img || !img.isConnected) return;
+          if (decoding) img.decoding = decoding;
+          else img.removeAttribute('decoding');
+          if (src && !img.getAttribute('src')) {
+            img.setAttribute('src', src);
+          }
+          delete img.dataset.perfSavedSrc;
+        });
+        wallpaperImgSnapshots = [];
+      }
+
+      function freezeMainStageDom() {
+        const mainStage = document.getElementById('mainStageWrapper');
+        if (mainStage) {
+          mainStage.dataset.perfPrevContentVisibility = mainStage.style.contentVisibility || '';
+          mainStage.style.contentVisibility = 'hidden';
+          mainStage.setAttribute('inert', '');
+        }
+        const snow = document.getElementById('snowfallContainer');
+        if (snow) snow.innerHTML = '';
+
+        // Desliga SVGs pesados decorativos da cena de natal fora do jogo
+        document.querySelectorAll('.christmas-sky-scene svg, .horde-march-track svg').forEach((svg) => {
+          svg.dataset.perfPrevDisplay = svg.style.display || '';
+          svg.style.display = 'none';
+        });
+      }
+
+      function restoreMainStageDom() {
+        const mainStage = document.getElementById('mainStageWrapper');
+        if (mainStage) {
+          mainStage.style.contentVisibility = mainStage.dataset.perfPrevContentVisibility || '';
+          mainStage.removeAttribute('inert');
+          delete mainStage.dataset.perfPrevContentVisibility;
+        }
+        document.querySelectorAll('.christmas-sky-scene svg, .horde-march-track svg').forEach((svg) => {
+          svg.style.display = svg.dataset.perfPrevDisplay || '';
+          delete svg.dataset.perfPrevDisplay;
+        });
+      }
+
+      function pauseNonGameTimers() {
+        if (origSetInterval) return;
+        origSetInterval = window.setInterval.bind(window);
+        origSetTimeout = window.setTimeout.bind(window);
+        origRaf = window.requestAnimationFrame.bind(window);
+
+        // Bloqueia timers/RAFs de fundo que nao pertencem ao splash do wallpaper
+        window.setInterval = function (fn, delay, ...args) {
+          if (!active) return origSetInterval(fn, delay, ...args);
+          const srcStr = typeof fn === 'function' ? fn.toString() : '';
+          const isSplashTick = srcStr.includes('activeSplashSessionId') || srcStr.includes('wallpaperSplash');
+          if (isSplashTick) return origSetInterval(fn, delay, ...args);
+          const id = origSetInterval(() => {}, 60000);
+          savedIntervals.push({ fn, delay, args, id });
+          return id;
+        };
+
+        window.requestAnimationFrame = function (cb) {
+          if (!active) return origRaf(cb);
+          savedRafs.push(cb);
+          return 0;
+        };
+      }
+
+      function restoreTimers() {
+        if (origSetInterval) {
+          window.setInterval = origSetInterval;
+          origSetInterval = null;
+        }
+        if (origSetTimeout) {
+          window.setTimeout = origSetTimeout;
+          origSetTimeout = null;
+        }
+        if (origRaf) {
+          window.requestAnimationFrame = origRaf;
+          origRaf = null;
+        }
+        savedIntervals.forEach((item) => {
+          try { clearInterval(item.id); } catch (e) {}
+        });
+        savedIntervals = [];
+        savedTimeouts.forEach((id) => {
+          try { clearTimeout(id); } catch (e) {}
+        });
+        savedTimeouts = [];
+        savedRafs = [];
+      }
+
+      function engage() {
+        if (active) return;
+        active = true;
+        document.documentElement.dataset.gamePerfMode = '1';
+        freezeMainStageDom();
+        snapshotAndFreezeMedia();
+        pauseNonGameTimers();
+
+        // Reduz repaints de resize/layout enquanto o jogo roda
+        const arcadeVp = document.getElementById('arcadeViewport1280');
+        if (arcadeVp) {
+          arcadeVp.dataset.perfPrevWillChange = arcadeVp.style.willChange || '';
+          arcadeVp.style.willChange = 'auto';
+        }
+      }
+
+      function disengage() {
+        if (!active) return;
+        active = false;
+        delete document.documentElement.dataset.gamePerfMode;
+        if (canvasIdleTimer) {
+          clearTimeout(canvasIdleTimer);
+          canvasIdleTimer = null;
+        }
+        observers.forEach((obs) => { try { obs.disconnect(); } catch (e) {} });
+        observers = [];
+
+        restoreTimers();
+        restoreMainStageDom();
+        restoreMedia();
+
+        const arcadeVp = document.getElementById('arcadeViewport1280');
+        if (arcadeVp) {
+          arcadeVp.style.willChange = arcadeVp.dataset.perfPrevWillChange || 'transform';
+          delete arcadeVp.dataset.perfPrevWillChange;
+        }
+      }
+
+      return { engage, disengage, isActive: () => active };
+    })();
+
     const WARCRAFT_GAMES = {
   wc1: {
     title: 'Warcraft 1: Orcs & Humans',
@@ -2587,9 +2785,11 @@
       if (snowContainer) snowContainer.innerHTML = '';
       const audio = document.getElementById('introMusic');
       if (audio) audio.pause();
+      GamePerfGuard.engage();
     }
 
     function resumeIndexEffectsAfterGame() {
+      GamePerfGuard.disengage();
       document.body.classList.remove('game-running');
       if (window.__pendingWarcraftGameKey && typeof openWarcraftGame === 'function') {
         var _k = window.__pendingWarcraftGameKey;
@@ -3162,11 +3362,19 @@
       backspaceExitTriggered = true;
       currentGameSessionId += 1;
       clearWallpaperSplash();
+      GamePerfGuard.disengage();
       const mainWrapper = document.getElementById('mainStageWrapper');
       const emuWrapper = document.getElementById('emulatorStageWrapper');
       const hostEl = document.getElementById('dosEmulatorHost');
       const iframe = document.getElementById('jsdos-warcraft-frame');
-      if (iframe) { try { iframe.srcdoc = ''; iframe.src = 'about:blank'; } catch (e) {} }
+      if (iframe) {
+        try {
+          iframe.onload = null;
+          iframe.srcdoc = '';
+          iframe.src = 'about:blank';
+          iframe.remove();
+        } catch (e) {}
+      }
       hostEl.innerHTML = '';
       document.body.classList.remove('app-immersive-fullscreen');
       document.body.classList.remove('wargus-layout-fullscreen');
