@@ -2099,18 +2099,75 @@
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
               function clearPanKeys() { ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false)); }
+              function toCanvasCoords(canvas, clientX, clientY) {
+                const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+                if (!rect || !rect.width || !rect.height) {
+                  return { clientX, clientY, offsetX: clientX, offsetY: clientY };
+                }
+                const scaleX = canvas.width ? canvas.width / rect.width : 1;
+                const scaleY = canvas.height ? canvas.height / rect.height : 1;
+                const clampedX = Math.min(rect.right - 2, Math.max(rect.left + 2, clientX));
+                const clampedY = Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY));
+                return {
+                  clientX: clampedX,
+                  clientY: clampedY,
+                  offsetX: (clampedX - rect.left) * scaleX,
+                  offsetY: (clampedY - rect.top) * scaleY
+                };
+              }
+              function dispatchRightClickAction(clientX, clientY, phase) {
+                const canvas = getCanvasTarget();
+                if (!canvas || !canvas.dispatchEvent) return;
+                const coords = toCanvasCoords(canvas, clientX, clientY);
+                const buttons = phase === 'down' || phase === 'move' ? 2 : 0;
+
+                const mouseInit = {
+                  clientX: coords.clientX,
+                  clientY: coords.clientY,
+                  button: 2,
+                  buttons,
+                  which: 3,
+                  bubbles: true,
+                  cancelable: true,
+                  composed: true,
+                  view: window
+                };
+
+                if (typeof PointerEvent === 'function') {
+                  const ptrType = phase === 'down' ? 'pointerdown' : phase === 'move' ? 'pointermove' : 'pointerup';
+                  try {
+                    canvas.dispatchEvent(new PointerEvent(ptrType, {
+                      ...mouseInit,
+                      pointerId: 1,
+                      pointerType: 'mouse',
+                      isPrimary: true
+                    }));
+                  } catch (e) {}
+                }
+
+                const mouseType = phase === 'down' ? 'mousedown' : phase === 'move' ? 'mousemove' : 'mouseup';
+                canvas.dispatchEvent(new MouseEvent(mouseType, mouseInit));
+
+                if (phase === 'up') {
+                  canvas.dispatchEvent(new MouseEvent('contextmenu', { ...mouseInit, buttons: 0 }));
+                }
+              }
               function sendMouseButton(clientX, clientY, button, isRight) {
                 const t = getCanvasTarget();
                 if (!t || !t.dispatchEvent) return;
-                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
-                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
-                const common = { clientX: clampedX, clientY: clampedY, button, buttons: isRight ? 2 : 1, bubbles: true, cancelable: true, view: window };
+                if (isRight) {
+                  dispatchRightClickAction(clientX, clientY, 'move');
+                  dispatchRightClickAction(clientX, clientY, 'down');
+                  setTimeout(() => dispatchRightClickAction(clientX, clientY, 'up'), 35);
+                  return;
+                }
+                const coords = toCanvasCoords(t, clientX, clientY);
+                const common = { clientX: coords.clientX, clientY: coords.clientY, button, buttons: 1, bubbles: true, cancelable: true, view: window };
                 t.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
                 t.dispatchEvent(new MouseEvent('mousedown', common));
                 setTimeout(() => {
                   t.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
-                  t.dispatchEvent(new MouseEvent(isRight ? 'contextmenu' : 'click', { ...common, buttons: 0 }));
+                  t.dispatchEvent(new MouseEvent('click', { ...common, buttons: 0 }));
                 }, 35);
               }
               function syncJsDosSidebarVisibility(isTouchMode) {
@@ -2193,30 +2250,16 @@
                 updateRightClickModeVisual();
               }
 
-              function sendLilacRightMouseDown(clientX, clientY) {
-                const t = getCanvasTarget();
-                if (!t || !t.dispatchEvent) return;
-                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
-                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
-                const evInit = { clientX: clampedX, clientY: clampedY, button: 2, buttons: 2, bubbles: true, cancelable: true, view: window };
-                t.dispatchEvent(new MouseEvent('mousemove', evInit));
-                t.dispatchEvent(new MouseEvent('mousedown', evInit));
-              }
-
-              function sendLilacRightMouseUp(clientX, clientY) {
-                const t = getCanvasTarget();
-                if (!t || !t.dispatchEvent) return;
-                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
-                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
-                const evInit = { clientX: clampedX, clientY: clampedY, button: 2, buttons: 0, bubbles: true, cancelable: true, view: window };
-                t.dispatchEvent(new MouseEvent('mousemove', evInit));
-                t.dispatchEvent(new MouseEvent('mouseup', evInit));
-                t.dispatchEvent(new MouseEvent('contextmenu', evInit));
-              }
-
               if (gameScreenEl) {
+                ['pointerdown', 'mousedown'].forEach((evName) => {
+                  gameScreenEl.addEventListener(evName, (e) => {
+                    if (enabled && rightClickMode && e.isTrusted) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      e.stopImmediatePropagation();
+                    }
+                  }, { capture: true, passive: false });
+                });
                 gameScreenEl.addEventListener('contextmenu', (e) => {
                   e.preventDefault();
                 });
@@ -2230,7 +2273,7 @@
                   lilacTouchId = t.identifier;
                   lilacLastX = t.clientX;
                   lilacLastY = t.clientY;
-                  sendLilacRightMouseDown(t.clientX, t.clientY);
+                  dispatchRightClickAction(t.clientX, t.clientY, 'down');
                 }, { passive: false });
                 gameScreenEl.addEventListener('touchmove', (e) => {
                   if (!enabled || !rightClickMode || !lilacTouchActive) return;
@@ -2240,18 +2283,7 @@
                   e.stopPropagation();
                   lilacLastX = t.clientX;
                   lilacLastY = t.clientY;
-                  const target = getCanvasTarget();
-                  if (target && target.dispatchEvent) {
-                    target.dispatchEvent(new MouseEvent('mousemove', {
-                      clientX: t.clientX,
-                      clientY: t.clientY,
-                      button: 2,
-                      buttons: 2,
-                      bubbles: true,
-                      cancelable: true,
-                      view: window
-                    }));
-                  }
+                  dispatchRightClickAction(t.clientX, t.clientY, 'move');
                 }, { passive: false });
                 function finishLilacRightTouch(e) {
                   if (!lilacTouchActive) return;
@@ -2264,7 +2296,7 @@
                   }
                   lilacTouchActive = false;
                   lilacTouchId = null;
-                  sendLilacRightMouseUp(x, y);
+                  dispatchRightClickAction(x, y, 'up');
                 }
                 gameScreenEl.addEventListener('touchend', finishLilacRightTouch, { passive: false });
                 gameScreenEl.addEventListener('touchcancel', finishLilacRightTouch, { passive: false });
