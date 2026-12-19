@@ -1929,7 +1929,16 @@
               display: flex !important;
             }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
-            canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
+            canvas {
+              image-rendering: pixelated;
+              image-rendering: crisp-edges;
+              touch-action: none !important;
+              width: 100% !important;
+              height: 100% !important;
+              max-width: 100% !important;
+              max-height: 100% !important;
+              object-fit: contain !important;
+            }
 @media (hover: hover) and (pointer: fine) {
               body.wargus-keyboard-mode #jsdosScreen,
               body.wargus-keyboard-mode #jsdosScreen canvas,
@@ -1984,12 +1993,43 @@
               window.__INITIAL_TOUCH_ENABLED__ = ${JSON.stringify(initialTouchEnabled)};
               const targetEl = document.getElementById('jsdosScreen');
               let gameStartedSent = false;
+
+              function forceFitAspectInJsDos() {
+                try {
+                  document.querySelectorAll('select').forEach((sel) => {
+                    const opts = Array.from(sel.options || []);
+                    const fitOpt = opts.find((o) => /^fit$/i.test((o.value || o.textContent || '').trim()));
+                    if (fitOpt && sel.value !== fitOpt.value) {
+                      sel.value = fitOpt.value;
+                      sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                  });
+                } catch (e) {}
+
+                try {
+                  const canvases = Array.from(document.querySelectorAll('canvas'));
+                  canvases.forEach((canvas) => {
+                    if (canvas.width > 160 && canvas.height > 100) {
+                      canvas.style.setProperty('width', '100%', 'important');
+                      canvas.style.setProperty('height', '100%', 'important');
+                      canvas.style.setProperty('max-width', '100%', 'important');
+                      canvas.style.setProperty('max-height', '100%', 'important');
+                      canvas.style.setProperty('object-fit', 'contain', 'important');
+                    }
+                  });
+                } catch (e) {}
+              }
+
+              window.__forceFitAspectInJsDos = forceFitAspectInJsDos;
+
               function notifyGameStarted() {
                 if (gameStartedSent) return;
                 gameStartedSent = true;
+                forceFitAspectInJsDos();
                 try { window.parent.postMessage({ type: 'WarcraftGameStarted', sessionId: sessionId }, '*'); } catch (e) {}
               }
               const canvasObserver = new MutationObserver(function () {
+                forceFitAspectInJsDos();
                 const canvases = document.querySelectorAll('canvas');
                 for (let i = 0; i < canvases.length; i++) {
                   if (canvases[i].width > 160 && canvases[i].height > 100) {
@@ -2010,10 +2050,24 @@
                       url: bundleUrl,
                       autoStart: true,
                       onEvent: function (event) {
-                        if (event === 'ci-ready') { try { window.focus(); } catch (e) {} setTimeout(notifyGameStarted, 600); }
+                        forceFitAspectInJsDos();
+                        if (event === 'ci-ready') {
+                          try { window.focus(); } catch (e) {}
+                          setTimeout(forceFitAspectInJsDos, 250);
+                          setTimeout(forceFitAspectInJsDos, 1200);
+                          setTimeout(notifyGameStarted, 600);
+                        }
                       }
                     });
-                    if (res && typeof res.then === 'function') res.then(() => setTimeout(notifyGameStarted, 600)).catch((err) => console.error('js-dos erro:', err));
+                    setTimeout(forceFitAspectInJsDos, 1200);
+                    setTimeout(forceFitAspectInJsDos, 3000);
+                    if (res && typeof res.then === 'function') {
+                      res.then(() => {
+                        forceFitAspectInJsDos();
+                        setTimeout(forceFitAspectInJsDos, 800);
+                        setTimeout(notifyGameStarted, 600);
+                      }).catch((err) => console.error('js-dos erro:', err));
+                    }
                   } catch (err) { console.error('js-dos falha:', err); }
                 }
               }
@@ -2051,6 +2105,9 @@
                     rightLayer.style.setProperty('--wargus-matrix-btn-w', w);
                     rightLayer.style.setProperty('--wargus-matrix-btn-h', h);
                   }
+                }
+                if (typeof window.__forceFitAspectInJsDos === 'function') {
+                  window.__forceFitAspectInJsDos();
                 }
               }
               syncMatrixButtonSizes();
