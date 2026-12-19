@@ -182,8 +182,8 @@
     }
 
     #emulatorViewport1280 {
-      --wargus-dock-left: 236px;
-      --wargus-dock-right: 236px;
+      --wargus-dock-left: 0px;
+      --wargus-dock-right: 0px;
       background: #03081c;
       padding: 14px 20px 16px;
       display: flex;
@@ -1381,7 +1381,7 @@
         window.setInterval = function (fn, delay, ...args) {
           if (!active) return origSetInterval(fn, delay, ...args);
           const srcStr = typeof fn === 'function' ? fn.toString() : '';
-          const isSplashTick = srcStr.includes('activeSplashSessionId') || srcStr.includes('wallpaperSplash');
+          const isSplashTick = srcStr.includes('activeSplashSessionId') || srcStr.includes('wallpaperSplash') || srcStr.includes('applySlideState');
           if (isSplashTick) return origSetInterval(fn, delay, ...args);
           const id = origSetInterval(() => {}, 60000);
           savedIntervals.push({ fn, delay, args, id });
@@ -1546,15 +1546,6 @@
       if (!list.length || !overlay || !slides.length) return;
 
       const activeSlides = slides.slice(0, list.length);
-      list.forEach((src, i) => {
-        const preload = new Image();
-        preload.src = src;
-        activeSlides[i].src = src;
-        activeSlides[i].classList.remove('is-visible');
-      });
-
-      overlay.classList.remove('is-hidden');
-
       let activeIndex = 0;
       const applySlideState = (idx) => {
         if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
@@ -1563,7 +1554,22 @@
         });
       };
 
-      splashTimers.push(setTimeout(() => applySlideState(0), 50));
+      list.forEach((imgSrc, i) => {
+        const slideImg = activeSlides[i];
+        slideImg.classList.remove('is-visible');
+        slideImg.onload = () => {
+          if (i === 0 && activeSplashSessionId === expectedSessionId) {
+            applySlideState(0);
+          }
+        };
+        slideImg.src = imgSrc;
+        if (slideImg.complete && i === 0) {
+          applySlideState(0);
+        }
+      });
+
+      overlay.classList.remove('is-hidden');
+      splashTimers.push(setTimeout(() => applySlideState(0), 80));
 
       if (activeSlides.length > 1) {
         splashCycleInterval = setInterval(() => {
@@ -1573,7 +1579,7 @@
           }
           activeIndex = (activeIndex + 1) % activeSlides.length;
           applySlideState(activeIndex);
-        }, 8000);
+        }, 5000);
       }
     }
 
@@ -1722,7 +1728,13 @@
       const data = event && event.data;
       if (!data || typeof data !== 'object') return;
       if (data.type === 'WarcraftGameStarted' && data.sessionId === currentGameSessionId) hideWallpaperSplashOnGameStart();
-      if (data.type === 'WargusTouchState') document.body.classList.toggle('wargus-touch-off', !data.enabled);
+      if (data.type === 'WargusTouchState') {
+        const wantOff = !data.enabled;
+        if (document.body.classList.contains('wargus-touch-off') !== wantOff) {
+          document.body.classList.toggle('wargus-touch-off', wantOff);
+          fitEmulatorViewport1280();
+        }
+      }
       if (data.type === 'WargusSetTouchEnabled') {
         const frame = document.getElementById('jsdos-warcraft-frame');
         if (frame && frame.contentWindow) {
@@ -1965,8 +1977,11 @@
                 }
               });
               canvasObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+              let playerInitialized = false;
               function initPlayer() {
+                if (playerInitialized) return;
                 if (typeof window.Dos === 'function') {
+                  playerInitialized = true;
                   try {
                     const res = window.Dos(targetEl, {
                       url: bundleUrl,
@@ -1981,6 +1996,9 @@
               }
               if (document.readyState === 'complete') initPlayer();
               else window.addEventListener('load', initPlayer, { once: true });
+              setTimeout(function () {
+                if (!playerInitialized && typeof window.Dos === 'function') initPlayer();
+              }, 2000);
             })();
           <\/script>
           <script>
@@ -2243,8 +2261,19 @@ function bindCanvasCursorHide(canvas) {
               canvasCursorObserver.observe(document.documentElement, { childList: true, subtree: true });
               document.querySelectorAll('canvas').forEach(bindCanvasCursorHide);
 
+              let sidebarSyncScheduled = false;
               const sidebarObserver = new MutationObserver(() => {
-                setLayerEnabled(enabled);
+                if (sidebarSyncScheduled) return;
+                sidebarSyncScheduled = true;
+                requestAnimationFrame(() => {
+                  sidebarSyncScheduled = false;
+                  layer.classList.toggle('is-disabled', !enabled);
+              if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
+              toggleBtn.textContent = enabled ? 'Toque: ON (Mobile)' : 'Toque: OFF (Teclado)';
+              syncJsDosSidebarVisibility(enabled);
+              lastReportedTouchState = enabled;
+              try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
+                });
               });
               sidebarObserver.observe(document.documentElement, { childList: true, subtree: true });
 
@@ -2259,21 +2288,32 @@ function bindCanvasCursorHide(canvas) {
               let lilacLastX = 0;
               let lilacLastY = 0;
 
+              let lastReportedTouchState = null;
               function setLayerEnabled(state) {
-                enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
-                if (touchLayerTapTimer) { clearTimeout(touchLayerTapTimer); touchLayerTapTimer = null; }
-                lastTouchLayerTapTime = 0;
-                if (!enabled) {
-                  rightClickMode = false;
-                  lilacTouchActive = false;
-                  lilacTouchId = null;
-                  updateRightClickModeVisual();
+                const nextState = Boolean(state);
+                const stateChanged = nextState !== enabled;
+                enabled = nextState;
+                if (stateChanged) {
+                  clearPanKeys();
+                  resetKnob();
+                  lastLayerTapTime = 0;
+                  if (touchLayerTapTimer) { clearTimeout(touchLayerTapTimer); touchLayerTapTimer = null; }
+                  lastTouchLayerTapTime = 0;
+                  if (!enabled) {
+                    rightClickMode = false;
+                    lilacTouchActive = false;
+                    lilacTouchId = null;
+                    updateRightClickModeVisual();
+                  }
                 }
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
                 toggleBtn.textContent = enabled ? 'Toque: ON (Mobile)' : 'Toque: OFF (Teclado)';
                 syncJsDosSidebarVisibility(enabled);
-                try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
+                if (lastReportedTouchState !== enabled) {
+                  lastReportedTouchState = enabled;
+                  try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
+                }
               }
               syncJsDosSidebarVisibility(enabled);
 
@@ -2675,6 +2715,6 @@ function bindCanvasCursorHide(canvas) {
       });
     }
   </script>
-<script src="jsdos-right-click-tap.js"></script>
+
 </body>
 </html>
