@@ -2602,14 +2602,23 @@
                 knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
               }
               function resetKnob() { layer.classList.remove('is-active'); knob.style.transform = 'translate3d(0, 0, 0)'; }
-              function setRightClickLocked(locked) {
-                rightClickLocked = Boolean(locked);
+              function setRightClickLocked(locked, clientX, clientY) {
+                const nextLocked = Boolean(locked);
+                if (nextLocked === rightClickLocked) return;
+                rightClickLocked = nextLocked;
                 analogBase.classList.toggle('is-right-locked', rightClickLocked);
                 analogBase.setAttribute('aria-pressed', rightClickLocked ? 'true' : 'false');
                 if (rightClickLocked) {
                   clearPanKeys();
                   resetKnob();
                   primaryTouch = null;
+                  const rect = analogBase.getBoundingClientRect();
+                  dispatchRightMouseDown(
+                    typeof clientX === 'number' ? clientX : rect.left + rect.width / 2,
+                    typeof clientY === 'number' ? clientY : rect.top + rect.height / 2
+                  );
+                } else {
+                  dispatchRightMouseUp(clientX, clientY);
                 }
               }
               function sendKey(name, isDown) {
@@ -2624,7 +2633,7 @@
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
               function clearPanKeys() { ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false)); }
-              function sendKeyM() { return;
+              function sendKeyM(clientX, clientY) { setRightClickLocked(!rightClickLocked, clientX, clientY); return;
                 const evInit = { key: KEY_M.key, code: KEY_M.code, keyCode: KEY_M.keyCode, which: KEY_M.keyCode, bubbles: true, cancelable: true };
                 const t = getCanvasTarget();
                 window.dispatchEvent(new KeyboardEvent('keydown', evInit));
@@ -2636,6 +2645,38 @@
                   if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent('keyup', evInit));
                 }, 55);
               }
+              let rightMouseHeldDown = false;
+              let lastRightMousePos = { x: 0, y: 0 };
+
+              function dispatchRightMouseDown(clientX, clientY) {
+                const t = getCanvasTarget();
+                if (!t || !t.dispatchEvent) return;
+                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
+                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
+                lastRightMousePos = { x: clampedX, y: clampedY };
+                rightMouseHeldDown = true;
+                const evInit = { clientX: clampedX, clientY: clampedY, button: 2, buttons: 2, bubbles: true, cancelable: true, view: window };
+                t.dispatchEvent(new MouseEvent('mousemove', evInit));
+                t.dispatchEvent(new MouseEvent('mousedown', evInit));
+                window.dispatchEvent(new MouseEvent('mousedown', evInit));
+              }
+
+              function dispatchRightMouseUp(clientX, clientY) {
+                const t = getCanvasTarget();
+                const x = typeof clientX === 'number' ? clientX : lastRightMousePos.x;
+                const y = typeof clientY === 'number' ? clientY : lastRightMousePos.y;
+                rightMouseHeldDown = false;
+                if (!t || !t.dispatchEvent) return;
+                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, x)) : x;
+                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, y)) : y;
+                const evInit = { clientX: clampedX, clientY: clampedY, button: 2, buttons: 0, bubbles: true, cancelable: true, view: window };
+                t.dispatchEvent(new MouseEvent('mouseup', evInit));
+                window.dispatchEvent(new MouseEvent('mouseup', evInit));
+                t.dispatchEvent(new MouseEvent('contextmenu', evInit));
+              }
+
               function sendMouseButton(clientX, clientY, button, isRight) {
                 const t = getCanvasTarget();
                 if (!t || !t.dispatchEvent) return;
@@ -2693,6 +2734,16 @@
 
               const gameScreenEl = document.getElementById('jsdosScreen');
               if (gameScreenEl) {
+                const releaseOnScreenTouch = (e) => {
+                  if (!enabled || !rightClickLocked) return;
+                  const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+                  setRightClickLocked(false, t ? t.clientX : undefined, t ? t.clientY : undefined);
+                };
+                gameScreenEl.addEventListener('touchstart', releaseOnScreenTouch, { passive: true });
+                gameScreenEl.addEventListener('pointerdown', (e) => {
+                  if (!enabled || !rightClickLocked) return;
+                  setRightClickLocked(false, e.clientX, e.clientY);
+                }, true);
                 gameScreenEl.addEventListener('touchend', (e) => {
                   if (!enabled || e.touches.length > 0) return;
                   const t = e.changedTouches && e.changedTouches[0];
@@ -2790,9 +2841,14 @@
                 if (!enabled || isInsideFullscreenBtn(e.target)) return;
                 e.preventDefault();
                 if (twoFingerDown && e.touches.length >= 2) { twoFingerMoved = true; return; }
-                if (!primaryTouch) return;
-                const t = Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id);
-                if (!t) return;
+                const rect = analogBase.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
+                let t = primaryTouch ? Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id) : null;
+                if (!t) {
+                  t = e.touches[0];
+                  if (!t) return;
+                  primaryTouch = { id: t.identifier, startX: t.clientX, startY: t.clientY, centerX, centerY, startTime: performance.now(), moved: true };
+                }
                 if (Math.hypot(t.clientX - primaryTouch.startX, t.clientY - primaryTouch.startY) > TAP_MAX_DIST) primaryTouch.moved = true;
                 const dx = t.clientX - primaryTouch.centerX, dy = t.clientY - primaryTouch.centerY;
                 setKnobOffset(dx, dy);
@@ -2824,9 +2880,12 @@
                   const now = performance.now();
                   if (onAnalog) {
                     lastLayerTapTime = 0;
+                  } else if (rightClickLocked) {
+                    lastLayerTapTime = 0;
+                    setRightClickLocked(false, x, y);
                   } else if (lastLayerTapTime > 0 && (now - lastLayerTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(x - lastLayerTapX, y - lastLayerTapY) <= DOUBLE_TAP_MAX_DIST) {
                     lastLayerTapTime = 0;
-                    sendKeyM();
+                    setRightClickLocked(true, x, y);
                   } else {
                     lastLayerTapTime = now;
                     lastLayerTapX = x;
