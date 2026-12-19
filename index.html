@@ -2298,6 +2298,17 @@ function bindCanvasCursorHide(canvas) {
               let lilacLastY = 0;
 
               let lastReportedTouchState = null;
+              let shiftLatched = false;
+              function setShiftLatched(nextState) {
+                shiftLatched = Boolean(nextState);
+                if (typeof window.__wargusSyncShiftUI === 'function') {
+                  window.__wargusSyncShiftUI(shiftLatched);
+                }
+                if (typeof dispatchRawKey === 'function' && typeof CONTROL_KEYS !== 'undefined') {
+                  dispatchRawKey(CONTROL_KEYS.ShiftLeft, shiftLatched, { shiftKey: shiftLatched });
+                }
+              }
+
               function setLayerEnabled(state) {
                 const nextState = Boolean(state);
                 const stateChanged = nextState !== enabled;
@@ -2313,7 +2324,7 @@ function bindCanvasCursorHide(canvas) {
                     lilacTouchActive = false;
                     lilacTouchId = null;
                     updateRightClickModeVisual();
-                    if (typeof setShiftLatched === 'function' && shiftLatched) {
+                    if (shiftLatched) {
                       setShiftLatched(false);
                     }
                   }
@@ -2518,31 +2529,27 @@ function bindCanvasCursorHide(canvas) {
                 btn.addEventListener('click', pressAttack);
               });
               const altCBtn = document.getElementById('wargusAltCBtn');
-              const isWc1 = gameKey === 'wc1';
-              let shiftLatched = false;
+              const isWc1 = String(gameKey || '').toLowerCase() === 'wc1';
 
-              function setShiftLatched(nextState) {
-                shiftLatched = Boolean(nextState);
+              window.__wargusSyncShiftUI = function (latched) {
                 if (!altCBtn) return;
-                altCBtn.textContent = shiftLatched ? 'S:ON' : 'S:OFF';
-                altCBtn.classList.toggle('is-latched', shiftLatched);
-                altCBtn.classList.toggle('is-pressed', shiftLatched);
-                altCBtn.setAttribute('aria-pressed', shiftLatched ? 'true' : 'false');
-                dispatchRawKey(CONTROL_KEYS.ShiftLeft, shiftLatched, { shiftKey: shiftLatched });
-              }
-
-              function syncAltCBtnForGame() {
-                if (!altCBtn) return;
-                shiftLatched = false;
-                altCBtn.classList.remove('is-latched', 'is-pressed');
-                altCBtn.setAttribute('aria-pressed', 'false');
                 if (isWc1) {
-                  altCBtn.textContent = 'S:OFF';
+                  altCBtn.textContent = latched ? 'S:ON' : 'S:OFF';
+                  altCBtn.classList.toggle('is-latched', latched);
+                  altCBtn.classList.toggle('is-pressed', latched);
+                  altCBtn.setAttribute('aria-pressed', latched ? 'true' : 'false');
                   altCBtn.setAttribute('aria-label', 'Alternar Shift (S:ON / S:OFF)');
                 } else {
                   altCBtn.textContent = 'Alt+C';
+                  altCBtn.classList.remove('is-latched', 'is-pressed');
+                  altCBtn.setAttribute('aria-pressed', 'false');
                   altCBtn.setAttribute('aria-label', 'Atalho Alt+C');
                 }
+              };
+
+              function syncAltCBtnForGame() {
+                shiftLatched = false;
+                window.__wargusSyncShiftUI(false);
               }
               syncAltCBtnForGame();
 
