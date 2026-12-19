@@ -1754,7 +1754,9 @@
       backspaceExitTriggered = false;
       currentGameSessionId += 1;
       const activeSessionId = currentGameSessionId;
-      const gameObj = WARCRAFT_GAMES[gameKey] || WARCRAFT_GAMES.wc2tod;
+      const resolvedGameKey = (gameKey && WARCRAFT_GAMES[gameKey]) ? gameKey : 'wc2tod';
+      const isWc1 = resolvedGameKey === 'wc1';
+      const gameObj = WARCRAFT_GAMES[resolvedGameKey];
       const mainWrapper = document.getElementById('mainStageWrapper');
       const emuWrapper = document.getElementById('emulatorStageWrapper');
       const titleEl = document.getElementById('activeGameTitle');
@@ -1850,7 +1852,8 @@
             }
             .wargus-btn-pink,
             .wargus-attack-btn,
-            .wargus-altc-btn {
+            .wargus-altc-btn,
+            .wargus-shift-btn {
               flex: none;
               width: var(--wargus-matrix-btn-w, 88px);
               height: var(--wargus-matrix-btn-h, 68px);
@@ -1861,7 +1864,7 @@
               align-items: center;
               justify-content: center;
               padding: 0;
-              transition: opacity 0.12s ease, transform 0.08s ease;
+              transition: opacity 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease, background 0.14s ease;
             }
             .wargus-btn-pink {
               border: 1.5px solid rgba(251, 207, 232, 0.78);
@@ -1893,6 +1896,23 @@
               text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
             }
             .wargus-altc-btn:active, .wargus-altc-btn.is-pressed { opacity: 0.98; transform: scale(0.94); }
+            .wargus-shift-btn {
+              border: 2px solid rgba(254, 215, 170, 0.92);
+              background: #f97316;
+              color: #fff7ed;
+              font-family: 'Montserrat', sans-serif;
+              font-weight: 900;
+              font-size: 12px;
+              letter-spacing: 0.3px;
+              opacity: 0.48;
+              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+            }
+            .wargus-shift-btn.is-latched {
+              opacity: 1 !important;
+              background: #ea580c;
+              border-color: #fef08a;
+              box-shadow: 0 0 14px rgba(251, 146, 60, 0.85), inset 0 0 8px rgba(255, 255, 255, 0.35);
+            }
 
             #jsdosScreen { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; background: #000; overflow: hidden; touch-action: none !important; }
             body.wargus-touch-mode .sidebar,
@@ -1954,7 +1974,9 @@
               <div class="wargus-right-matrix">
                 <button type="button" class="wargus-btn-pink" data-zoom-key="plus" aria-label="Zoom Mais">+</button>
                 <button type="button" class="wargus-btn-pink" data-zoom-key="minus" aria-label="Zoom Menos">-</button>
-                <button type="button" id="wargusAltCBtn" class="wargus-altc-btn" aria-label="Atalho Alt+C">Alt+C</button>
+                ${isWc1
+                  ? '<button type="button" id="wargusShiftBtn" class="wargus-shift-btn" aria-pressed="false" aria-label="Shift Esquerdo (Shift: OFF)">Shift: OFF</button>'
+                  : '<button type="button" id="wargusAltCBtn" class="wargus-altc-btn" aria-label="Atalho Alt+C">Alt+C</button>'}
                 <button type="button" id="wargusAttackBtn" class="wargus-attack-btn" aria-label="Atacar (Tecla A)">⚔️</button>
               </div>
             </div>
@@ -1967,46 +1989,18 @@
             (function () {
               const bundleUrl = ${JSON.stringify(absoluteBundleUrl)};
               const sessionId = ${JSON.stringify(activeSessionId)};
+              const isWc1 = ${JSON.stringify(isWc1)};
               window.__INITIAL_TOUCH_ENABLED__ = ${JSON.stringify(initialTouchEnabled)};
               const targetEl = document.getElementById('jsdosScreen');
               let gameStartedSent = false;
 
-              function forceFitAspectInJsDos() {
-                try {
-                  document.querySelectorAll('select').forEach((sel) => {
-                    const opts = Array.from(sel.options || []);
-                    const fitOpt = opts.find((o) => /^fit$/i.test((o.value || o.textContent || '').trim()));
-                    if (fitOpt && sel.value !== fitOpt.value) {
-                      sel.value = fitOpt.value;
-                      sel.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                  });
-                } catch (e) {}
-
-                try {
-                  const canvases = Array.from(document.querySelectorAll('canvas'));
-                  canvases.forEach((canvas) => {
-                    if (canvas.width > 160 && canvas.height > 100) {
-                      canvas.style.setProperty('width', '100%', 'important');
-                      canvas.style.setProperty('height', '100%', 'important');
-                      canvas.style.setProperty('max-width', '100%', 'important');
-                      canvas.style.setProperty('max-height', '100%', 'important');
-                      canvas.style.setProperty('object-fit', 'contain', 'important');
-                    }
-                  });
-                } catch (e) {}
-              }
-
-              window.__forceFitAspectInJsDos = forceFitAspectInJsDos;
 
               function notifyGameStarted() {
                 if (gameStartedSent) return;
                 gameStartedSent = true;
-                forceFitAspectInJsDos();
                 try { window.parent.postMessage({ type: 'WarcraftGameStarted', sessionId: sessionId }, '*'); } catch (e) {}
               }
               const canvasObserver = new MutationObserver(function () {
-                forceFitAspectInJsDos();
                 const canvases = document.querySelectorAll('canvas');
                 for (let i = 0; i < canvases.length; i++) {
                   if (canvases[i].width > 160 && canvases[i].height > 100) {
@@ -2027,21 +2021,15 @@
                       url: bundleUrl,
                       autoStart: true,
                       onEvent: function (event) {
-                        forceFitAspectInJsDos();
-                        if (event === 'ci-ready') {
+                                if (event === 'ci-ready') {
                           try { window.focus(); } catch (e) {}
-                          setTimeout(forceFitAspectInJsDos, 250);
-                          setTimeout(forceFitAspectInJsDos, 1200);
                           setTimeout(notifyGameStarted, 600);
                         }
                       }
                     });
-                    setTimeout(forceFitAspectInJsDos, 1200);
-                    setTimeout(forceFitAspectInJsDos, 3000);
                     if (res && typeof res.then === 'function') {
                       res.then(() => {
-                        forceFitAspectInJsDos();
-                        setTimeout(forceFitAspectInJsDos, 800);
+                                setTimeout(forceFitAspectInJsDos, 800);
                         setTimeout(notifyGameStarted, 600);
                       }).catch((err) => console.error('js-dos erro:', err));
                     }
@@ -2057,13 +2045,17 @@
           <\/script>
           <script>
             (function () {
+              const isWc1 = ${JSON.stringify(isWc1)};
               const layer = document.getElementById('wargusTouchLayer');
               const rightLayer = document.getElementById('wargusRightTouchLayer');
               const analogBase = document.getElementById('wargusAnalogBase');
               const knob = document.getElementById('wargusAnalogKnob');
               const toggleBtn = document.getElementById('wargusTouchToggle');
               const fsBtn = document.getElementById('wargusFullscreenBtn');
+              const shiftBtn = document.getElementById('wargusShiftBtn');
               if (!layer || !analogBase || !knob || !toggleBtn) return;
+
+              let shiftLatched = false;
 
               function syncMatrixButtonSizes() {
                 const sampleBtn = document.querySelector('#wargusTouchLayer .wargus-pad-matrix .wargus-pad-btn');
@@ -2078,9 +2070,6 @@
                     rightLayer.style.setProperty('--wargus-matrix-btn-w', w);
                     rightLayer.style.setProperty('--wargus-matrix-btn-h', h);
                   }
-                }
-                if (typeof window.__forceFitAspectInJsDos === 'function') {
-                  window.__forceFitAspectInJsDos();
                 }
               }
               syncMatrixButtonSizes();
@@ -2115,9 +2104,9 @@
               let lastLayerTapTime = 0;
 
               const CONTROL_KEYS = {
-                ShiftLeft:   { key: 'Shift',   code: 'ShiftLeft',   keyCode: 16 },
-                ControlLeft: { key: 'Control', code: 'ControlLeft', keyCode: 17 },
-                AltLeft:     { key: 'Alt',     code: 'AltLeft',     keyCode: 18 },
+                ShiftLeft:   { key: 'Shift',   code: 'ShiftLeft',   keyCode: 16, location: 1 },
+                ControlLeft: { key: 'Control', code: 'ControlLeft', keyCode: 17, location: 1 },
+                AltLeft:     { key: 'Alt',     code: 'AltLeft',     keyCode: 18, location: 1 },
                 F2:          { key: 'F2',      code: 'F2',          keyCode: 113 },
                 F3:          { key: 'F3',      code: 'F3',          keyCode: 114 },
                 F4:          { key: 'F4',      code: 'F4',          keyCode: 115 },
@@ -2135,12 +2124,14 @@
                 if (isDown && t && typeof t.focus === 'function') {
                   try { t.focus({ preventScroll: true }); } catch (e) {}
                 }
+                const shiftState = extra.shiftKey !== undefined ? Boolean(extra.shiftKey) : shiftLatched;
                 const evInit = {
                   key: spec.key,
                   code: spec.code,
                   keyCode: spec.keyCode,
                   which: spec.keyCode,
-                  shiftKey: Boolean(extra.shiftKey),
+                  location: spec.location || 0,
+                  shiftKey: shiftState,
                   altKey: Boolean(extra.altKey),
                   bubbles: true,
                   cancelable: true
@@ -2150,17 +2141,31 @@
                 document.dispatchEvent(new KeyboardEvent(type, evInit));
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
+              function setShiftLeftLatched(nextLatched) {
+                if (!isWc1) return;
+                const targetState = Boolean(nextLatched);
+                if (shiftLatched === targetState) return;
+                shiftLatched = targetState;
+                dispatchRawKey(CONTROL_KEYS.ShiftLeft, shiftLatched, { shiftKey: shiftLatched });
+                if (shiftBtn) {
+                  shiftBtn.classList.toggle('is-latched', shiftLatched);
+                  shiftBtn.setAttribute('aria-pressed', shiftLatched ? 'true' : 'false');
+                  shiftBtn.setAttribute('aria-label', shiftLatched ? 'Shift Esquerdo (Shift: ON)' : 'Shift Esquerdo (Shift: OFF)');
+                  shiftBtn.textContent = shiftLatched ? 'Shift: ON' : 'Shift: OFF';
+                }
+              }
               function triggerShiftFKey(fkeyName) {
                 const fSpec = CONTROL_KEYS[fkeyName];
                 if (!fSpec) return;
                 dispatchRawKey(CONTROL_KEYS.ShiftLeft, true, { shiftKey: true });
                 setTimeout(() => dispatchRawKey(fSpec, true, { shiftKey: true }), 20);
                 setTimeout(() => {
-                  dispatchRawKey(fSpec, false, { shiftKey: false });
-                  dispatchRawKey(CONTROL_KEYS.ShiftLeft, false, { shiftKey: false });
+                  dispatchRawKey(fSpec, false, { shiftKey: shiftLatched });
+                  if (!shiftLatched) dispatchRawKey(CONTROL_KEYS.ShiftLeft, false, { shiftKey: false });
                 }, 110);
               }
               function triggerAltC() {
+                if (isWc1) return;
                 dispatchRawKey(CONTROL_KEYS.AltLeft, true, { altKey: true });
                 setTimeout(() => dispatchRawKey(CONTROL_KEYS.KeyC, true, { altKey: true }), 20);
                 setTimeout(() => {
@@ -2194,7 +2199,7 @@
                 const spec = KEY_MAP[name];
                 if (!spec || (isDown && activeKeys.has(name)) || (!isDown && !activeKeys.has(name))) return;
                 if (isDown) activeKeys.add(name); else activeKeys.delete(name);
-                const evInit = { key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode, bubbles: true, cancelable: true };
+                const evInit = { key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode, shiftKey: shiftLatched, bubbles: true, cancelable: true };
                 const type = isDown ? 'keydown' : 'keyup';
                 window.dispatchEvent(new KeyboardEvent(type, evInit));
                 document.dispatchEvent(new KeyboardEvent(type, evInit));
@@ -2230,6 +2235,7 @@
                   button: 2,
                   buttons,
                   which: 3,
+                  shiftKey: shiftLatched,
                   bubbles: true,
                   cancelable: true,
                   composed: true,
@@ -2265,7 +2271,7 @@
                   return;
                 }
                 const coords = toCanvasCoords(t, clientX, clientY);
-                const common = { clientX: coords.clientX, clientY: coords.clientY, button, buttons: 1, bubbles: true, cancelable: true, view: window };
+                const common = { clientX: coords.clientX, clientY: coords.clientY, button, buttons: 1, shiftKey: shiftLatched, bubbles: true, cancelable: true, view: window };
                 t.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
                 t.dispatchEvent(new MouseEvent('mousedown', common));
                 setTimeout(() => {
@@ -2340,10 +2346,6 @@ function bindCanvasCursorHide(canvas) {
               let lastTouchLayerTapX = 0;
               let lastTouchLayerTapY = 0;
               let touchLayerTapTimer = null;
-              let lilacTouchActive = false;
-              let lilacTouchId = null;
-              let lilacLastX = 0;
-              let lilacLastY = 0;
 
               let lastReportedTouchState = null;
               function setLayerEnabled(state) {
@@ -2358,8 +2360,7 @@ function bindCanvasCursorHide(canvas) {
                   lastTouchLayerTapTime = 0;
                   if (!enabled) {
                     rightClickMode = false;
-                    lilacTouchActive = false;
-                    lilacTouchId = null;
+                    setShiftLeftLatched(false);
                     updateRightClickModeVisual();
                   }
                 }
@@ -2388,8 +2389,6 @@ function bindCanvasCursorHide(canvas) {
 
               function updateRightClickModeVisual() {
                 if (rightClickMode) {
-                  layer.style.background = 'radial-gradient(circle at 50% 72%, rgba(168, 85, 247, 0.36) 0%, rgba(59, 7, 100, 0.92) 82%)';
-                  layer.style.borderRightColor = 'rgba(216, 180, 254, 0.95)';
                   analogBase.style.background = 'radial-gradient(circle at center, rgba(192, 132, 252, 0.28) 0%, rgba(126, 34, 206, 0.45) 66%, rgba(59, 7, 100, 0.58) 100%)';
                   analogBase.style.borderColor = 'rgba(233, 213, 255, 0.78)';
                   knob.style.background = 'radial-gradient(circle at 35% 32%, rgba(233, 213, 255, 0.85) 0%, rgba(168, 85, 247, 0.75) 62%, rgba(107, 33, 168, 0.85) 100%)';
@@ -2422,6 +2421,7 @@ function bindCanvasCursorHide(canvas) {
                     button: 2,
                     buttons: 2,
                     which: 3,
+                    shiftKey: shiftLatched,
                     bubbles: true,
                     cancelable: true,
                     composed: true,
@@ -2562,11 +2562,28 @@ function bindCanvasCursorHide(canvas) {
                 btn.addEventListener('touchstart', pressAttack, { passive: false });
                 btn.addEventListener('click', pressAttack);
               });
-              document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
-                const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
-                btn.addEventListener('touchstart', pressAltC, { passive: false });
-                btn.addEventListener('click', pressAltC);
-              });
+              if (shiftBtn) {
+                let lastShiftToggleTime = 0;
+                const handleShiftToggle = (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const now = performance.now();
+                  if (now - lastShiftToggleTime < 220) return;
+                  lastShiftToggleTime = now;
+                  setShiftLeftLatched(!shiftLatched);
+                };
+                shiftBtn.addEventListener('touchstart', handleShiftToggle, { passive: false });
+                shiftBtn.addEventListener('click', handleShiftToggle);
+              }
+              if (!isWc1) {
+                document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
+                  const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
+                  btn.addEventListener('touchstart', pressAltC, { passive: false });
+                  btn.addEventListener('click', pressAltC);
+                });
+              }
+
+              window.addEventListener('beforeunload', () => { setShiftLeftLatched(false); });
 
               new MutationObserver(() => {
                 if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
