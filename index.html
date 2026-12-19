@@ -2471,7 +2471,7 @@
                       url: bundleUrl,
                       autoStart: true,
                       onEvent: function (event) {
-                        if (event === 'ci-ready') { try { window.focus(); } catch (e) {} setTimeout(notifyGameStarted, 600); }
+                        if (event === 'ci-ready') { try { if (res && res.ci) window.ci = res.ci; } catch (e) {} try { window.focus(); } catch (e) {} setTimeout(notifyGameStarted, 600); }
                       }
                     });
                     if (res && typeof res.then === 'function') res.then(() => setTimeout(notifyGameStarted, 600)).catch((err) => console.error('js-dos erro:', err));
@@ -2647,34 +2647,93 @@
               }
               let rightMouseHeldDown = false;
               let lastRightMousePos = { x: 0, y: 0 };
+              let rightMouseHoldTimer = null;
+
+              function getDosCi() {
+                try {
+                  if (window.dosInstance && window.dosInstance.ci) return window.dosInstance.ci;
+                  if (window.ci) return window.ci;
+                } catch (e) {}
+                return null;
+              }
+
+              function sendDosMouseButton(isRight, isDown) {
+                const ci = getDosCi();
+                if (!ci) return false;
+                const btnCode = isRight ? 1 : 0;
+                try {
+                  if (typeof ci.sendMouseButton === 'function') {
+                    ci.sendMouseButton(btnCode, Boolean(isDown));
+                    return true;
+                  }
+                  if (typeof ci.mouseButton === 'function') {
+                    ci.mouseButton(btnCode, Boolean(isDown));
+                    return true;
+                  }
+                } catch (e) {}
+                return false;
+              }
+
+              function dispatchPointerAndMouse(target, type, init) {
+                if (!target || !target.dispatchEvent) return;
+                try { target.dispatchEvent(new MouseEvent(type, init)); } catch (e) {}
+                try {
+                  if (typeof PointerEvent === 'function') {
+                    target.dispatchEvent(new PointerEvent(type.replace('mouse', 'pointer'), {
+                      ...init,
+                      pointerId: 1,
+                      pointerType: 'mouse',
+                      isPrimary: true
+                    }));
+                  }
+                } catch (e) {}
+              }
 
               function dispatchRightMouseDown(clientX, clientY) {
                 const t = getCanvasTarget();
-                if (!t || !t.dispatchEvent) return;
-                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
-                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
-                lastRightMousePos = { x: clampedX, y: clampedY };
+                const rect = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+                const cx = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX || (rect.left + rect.width / 2))) : (clientX || 0);
+                const cy = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY || (rect.top + rect.height / 2))) : (clientY || 0);
+                lastRightMousePos = { x: cx, y: cy };
                 rightMouseHeldDown = true;
-                const evInit = { clientX: clampedX, clientY: clampedY, button: 2, buttons: 2, bubbles: true, cancelable: true, view: window };
-                t.dispatchEvent(new MouseEvent('mousemove', evInit));
-                t.dispatchEvent(new MouseEvent('mousedown', evInit));
-                window.dispatchEvent(new MouseEvent('mousedown', evInit));
+
+                sendDosMouseButton(true, true);
+
+                const evInit = { clientX: cx, clientY: cy, button: 2, buttons: 2, which: 3, bubbles: true, cancelable: true, view: window, composed: true };
+                dispatchPointerAndMouse(t, 'mousemove', evInit);
+                dispatchPointerAndMouse(t, 'mousedown', evInit);
+                dispatchPointerAndMouse(window, 'mousedown', evInit);
+
+                if (rightMouseHoldTimer) clearInterval(rightMouseHoldTimer);
+                rightMouseHoldTimer = setInterval(() => {
+                  if (!rightClickLocked || !rightMouseHeldDown) {
+                    clearInterval(rightMouseHoldTimer);
+                    rightMouseHoldTimer = null;
+                    return;
+                  }
+                  sendDosMouseButton(true, true);
+                }, 400);
               }
 
               function dispatchRightMouseUp(clientX, clientY) {
+                if (rightMouseHoldTimer) {
+                  clearInterval(rightMouseHoldTimer);
+                  rightMouseHoldTimer = null;
+                }
                 const t = getCanvasTarget();
-                const x = typeof clientX === 'number' ? clientX : lastRightMousePos.x;
-                const y = typeof clientY === 'number' ? clientY : lastRightMousePos.y;
+                const rect = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+                const rawX = typeof clientX === 'number' ? clientX : lastRightMousePos.x;
+                const rawY = typeof clientY === 'number' ? clientY : lastRightMousePos.y;
+                const cx = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, rawX)) : rawX;
+                const cy = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, rawY)) : rawY;
                 rightMouseHeldDown = false;
-                if (!t || !t.dispatchEvent) return;
-                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, x)) : x;
-                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, y)) : y;
-                const evInit = { clientX: clampedX, clientY: clampedY, button: 2, buttons: 0, bubbles: true, cancelable: true, view: window };
-                t.dispatchEvent(new MouseEvent('mouseup', evInit));
-                window.dispatchEvent(new MouseEvent('mouseup', evInit));
-                t.dispatchEvent(new MouseEvent('contextmenu', evInit));
+
+                sendDosMouseButton(true, false);
+
+                const evInit = { clientX: cx, clientY: cy, button: 2, buttons: 0, which: 3, bubbles: true, cancelable: true, view: window, composed: true };
+                dispatchPointerAndMouse(t, 'mouseup', evInit);
+                dispatchPointerAndMouse(window, 'mouseup', evInit);
+                dispatchPointerAndMouse(t, 'contextmenu', evInit);
               }
 
               function sendMouseButton(clientX, clientY, button, isRight) {
@@ -2683,12 +2742,15 @@
                 const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
                 const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
                 const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
-                const common = { clientX: clampedX, clientY: clampedY, button, buttons: isRight ? 2 : 1, bubbles: true, cancelable: true, view: window };
-                t.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
-                t.dispatchEvent(new MouseEvent('mousedown', common));
+                if (sendDosMouseButton(isRight, true)) {
+                  setTimeout(() => sendDosMouseButton(isRight, false), 45);
+                }
+                const common = { clientX: clampedX, clientY: clampedY, button, buttons: isRight ? 2 : 1, which: isRight ? 3 : 1, bubbles: true, cancelable: true, view: window, composed: true };
+                dispatchPointerAndMouse(t, 'mousemove', { ...common, buttons: 0 });
+                dispatchPointerAndMouse(t, 'mousedown', common);
                 setTimeout(() => {
-                  t.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
-                  t.dispatchEvent(new MouseEvent(isRight ? 'contextmenu' : 'click', { ...common, buttons: 0 }));
+                  dispatchPointerAndMouse(t, 'mouseup', { ...common, buttons: 0 });
+                  dispatchPointerAndMouse(t, isRight ? 'contextmenu' : 'click', { ...common, buttons: 0 });
                 }, 35);
               }
               function syncJsDosSidebarVisibility(isTouchMode) {
