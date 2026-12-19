@@ -1592,15 +1592,7 @@
 
   <audio id="introMusic" src="intro.mp3" preload="auto" loop></audio>
 
-  <button
-    type="button"
-    id="exitFullscreenFloatingBtn"
-    class="exit-fullscreen-floating-btn"
-    onclick="exitAndroidFullscreen()"
-    aria-label="Sair da tela cheia"
-  >
-    ✕ Sair Fullscreen
-  </button>
+ 
 
   <div class="stage-wrapper-1280" id="mainStageWrapper">
     <main id="arcadeViewport1280">
@@ -2615,8 +2607,8 @@
               --wargus-matrix-btn-w: 88px;
               --wargus-matrix-btn-h: 68px;
               position: relative;
-              flex: 0 0 232px;
-              width: 232px;
+              flex: 0 0 0px;
+              width: 150px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-right: 2px solid rgba(251, 191, 36, 0.45);
@@ -2645,7 +2637,7 @@
 
             #wargusRightTouchLayer {
               position: relative;
-              width: 232px;
+              width: 150px;
               height: 100%;
               background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-left: 2px solid rgba(251, 191, 36, 0.45);
@@ -2749,7 +2741,7 @@
             </div>
           </div>
           <div class="wargus-bottom-bar">
-            <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
+            <button type="button" id="wargusTouchToggle">Toque: ON</button>
             <button type="button" id="wargusFullscreenBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
           </div>
           <script>
@@ -2954,7 +2946,7 @@
                 enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
-                toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
+                toggleBtn.textContent = enabled ? 'Toque: ON' : 'Toque: OFF (Teclado)';
                 try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
               }
 
