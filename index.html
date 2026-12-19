@@ -1891,6 +1891,13 @@
             }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
             canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
+@media (hover: hover) and (pointer: fine) {
+              body.wargus-keyboard-mode #jsdosScreen,
+              body.wargus-keyboard-mode #jsdosScreen canvas,
+              body.wargus-keyboard-mode canvas {
+                cursor: none !important;
+              }
+            }
             .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 8px; }
             #wargusTouchToggle { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.85); background: rgba(15, 23, 42, 0.72); color: #fde047; font-family: sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; opacity: 0.82; }
             #wargusFullscreenBtn { width: 34px; height: 30px; border-radius: 8px; border: 1.5px solid rgba(186, 230, 253, 0.88); background: rgba(14, 165, 233, 0.56); color: #f0f9ff; font-family: sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; transition: opacity 0.12s ease, transform 0.08s ease; }
@@ -2187,6 +2194,33 @@
                   }
                 });
               }
+
+function bindCanvasCursorHide(canvas) {
+                if (!canvas || canvas.dataset.cursorGuardBound) return;
+                canvas.dataset.cursorGuardBound = '1';
+                const hideCursor = () => {
+                  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+                  canvas.style.setProperty('cursor', 'none', 'important');
+                };
+                const restoreCursor = () => {
+                  canvas.style.removeProperty('cursor');
+                };
+                canvas.addEventListener('pointerenter', hideCursor);
+                canvas.addEventListener('mouseenter', hideCursor);
+                canvas.addEventListener('pointerleave', restoreCursor);
+                canvas.addEventListener('mouseleave', restoreCursor);
+                const cursorStyleObserver = new MutationObserver(() => {
+                  if (canvas.matches(':hover') && canvas.style.cursor !== 'none') {
+                    hideCursor();
+                  }
+                });
+                cursorStyleObserver.observe(canvas, { attributes: true, attributeFilter: ['style'] });
+              }
+              const canvasCursorObserver = new MutationObserver(() => {
+                document.querySelectorAll('canvas').forEach(bindCanvasCursorHide);
+              });
+              canvasCursorObserver.observe(document.documentElement, { childList: true, subtree: true });
+              document.querySelectorAll('canvas').forEach(bindCanvasCursorHide);
 
               const sidebarObserver = new MutationObserver(() => {
                 syncJsDosSidebarVisibility(enabled);
