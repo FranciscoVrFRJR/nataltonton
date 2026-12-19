@@ -1387,6 +1387,18 @@
       transform: translateY(2px);
     }
 
+
+    /* Oculta sidebar branca do js-dos no modo Toque/Mobile; exibe no modo Teclado */
+    body:not(.wargus-touch-off) .sidebar,
+    body:not(.wargus-touch-off) .sidebar:has(.w-12.flex-shrink-0),
+    body:not(.wargus-touch-off) .w-12.flex-shrink-0 {
+      display: none !important;
+    }
+    body.wargus-touch-off .sidebar,
+    body.wargus-touch-off .w-12.flex-shrink-0 {
+      display: flex !important;
+    }
+
     body.wargus-touch-off #emulatorViewport1280 {
       --wargus-dock-left: 0px;
       --wargus-dock-right: 0px;
@@ -2869,7 +2881,7 @@
               --wargus-matrix-btn-h: 68px;
               position: relative;
               flex: 0 0 0px;
-              width: 220px;
+              width: 230px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-right: 2px solid rgba(251, 191, 36, 0.45);
@@ -2966,6 +2978,19 @@
             .wargus-altc-btn:active, .wargus-altc-btn.is-pressed { opacity: 0.98; transform: scale(0.94); }
 
             #jsdosScreen { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; background: #000; overflow: hidden; touch-action: none !important; }
+            body.wargus-touch-mode .sidebar,
+            body.wargus-touch-mode .sidebar:has(.w-12.flex-shrink-0),
+            body.wargus-touch-mode .w-12.flex-shrink-0,
+            body.wargus-touch-mode [class*="sidebar"] .w-12.flex-shrink-0 {
+              display: none !important;
+              width: 0 !important;
+              min-width: 0 !important;
+              flex: 0 0 0px !important;
+            }
+            body.wargus-keyboard-mode .sidebar,
+            body.wargus-keyboard-mode .w-12.flex-shrink-0 {
+              display: flex !important;
+            }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
             canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
             .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 8px; }
@@ -3002,7 +3027,7 @@
             </div>
           </div>
           <div class="wargus-bottom-bar">
-            <button type="button" id="wargusTouchToggle">Toque: ON</button>
+            <button type="button" id="wargusTouchToggle">Toque: ON(Mobile)</button>
             <button type="button" id="wargusFullscreenBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
           </div>
           <script>
@@ -3203,13 +3228,38 @@
                   t.dispatchEvent(new MouseEvent(isRight ? 'contextmenu' : 'click', { ...common, buttons: 0 }));
                 }, 35);
               }
+              function syncJsDosSidebarVisibility(isTouchMode) {
+                document.body.classList.toggle('wargus-touch-mode', Boolean(isTouchMode));
+                document.body.classList.toggle('wargus-keyboard-mode', !isTouchMode);
+                const targets = document.querySelectorAll('.sidebar, .w-12.flex-shrink-0');
+                targets.forEach((el) => {
+                  if (el.closest('#wargusLayoutRow') && !el.closest('#jsdosScreen')) return;
+                  if (isTouchMode) {
+                    if (el.dataset.prevDisplay === undefined) el.dataset.prevDisplay = el.style.display || '';
+                    el.style.setProperty('display', 'none', 'important');
+                  } else {
+                    el.style.removeProperty('display');
+                    if (el.dataset.prevDisplay !== undefined) {
+                      el.style.display = el.dataset.prevDisplay;
+                    }
+                  }
+                });
+              }
+
+              const sidebarObserver = new MutationObserver(() => {
+                syncJsDosSidebarVisibility(enabled);
+              });
+              sidebarObserver.observe(document.documentElement, { childList: true, subtree: true });
+
               function setLayerEnabled(state) {
                 enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
-                toggleBtn.textContent = enabled ? 'Toque: ON' : 'Toque: OFF (Teclado)';
+                toggleBtn.textContent = enabled ? 'Toque: ON (Mobile)' : 'Toque: OFF (Teclado)';
+                syncJsDosSidebarVisibility(enabled);
                 try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
               }
+              syncJsDosSidebarVisibility(enabled);
 
               toggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
