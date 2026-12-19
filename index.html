@@ -212,8 +212,8 @@
 
     body.game-running #wallpaperSplashOverlay,
     body.game-running #wallpaperSplashOverlay .wallpaper-splash-slide {
-      animation: none !important;
-      transition: opacity 1.2s ease-in-out !important;
+      animation: revert !important;
+      transition: opacity 3s ease-in-out !important;
     }
 
     .intro-modal-overlay {
@@ -484,10 +484,21 @@
       pointer-events: none;
     }
 
+    .ft-eye-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fortressEyePulse 1.8s ease-in-out infinite alternate;
+    }
+
     .ft-banner {
       transform-box: fill-box;
       transform-origin: left center;
       animation: flagWave 1.15s ease-in-out infinite alternate;
+    }
+
+    @keyframes fortressEyePulse {
+      0% { opacity: 0.7; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.15); }
     }
 
     .sleigh-rocker,
@@ -1010,7 +1021,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 1.6s ease-in-out;
+      transition: opacity 3s ease-in-out;
       will-change: opacity;
     }
 
@@ -1090,6 +1101,53 @@
     body.app-immersive-fullscreen .exit-fullscreen-floating-btn { display: inline-flex; }
     .exit-fullscreen-floating-btn:hover, .exit-fullscreen-floating-btn:active { opacity: 1; transform: scale(1.03); }
   </style>
+  <script>
+    window.__pendingWarcraftGameKey = null;
+    window.openWarcraftGame = window.openWarcraftGame || function (gameKey) {
+      window.__pendingWarcraftGameKey = gameKey || 'wc2tod';
+      var overlay = document.getElementById('introModalOverlay');
+      if (overlay) {
+        overlay.classList.add('hidden-modal');
+        overlay.style.display = 'none';
+      }
+      var mainWrapper = document.getElementById('mainStageWrapper');
+      var emuWrapper = document.getElementById('emulatorStageWrapper');
+      var titleEl = document.getElementById('activeGameTitle');
+      var titles = {
+        wc1: 'Warcraft 1: Orcs & Humans',
+        wc2tod: 'Warcraft II: Tides of Darkness',
+        wc2bdp: 'Warcraft II: Beyond the Dark Portal'
+      };
+      if (titleEl) titleEl.textContent = titles[window.__pendingWarcraftGameKey] || titles.wc2tod;
+      if (mainWrapper) mainWrapper.classList.add('hidden-stage');
+      if (emuWrapper) emuWrapper.classList.remove('hidden-stage');
+      var banner = document.getElementById('tontonBottomLoadingBanner');
+      if (banner) banner.classList.remove('is-hidden');
+      document.body.classList.add('game-running');
+      var audio = document.getElementById('introMusic');
+      if (audio && typeof audio.pause === 'function') {
+        try { audio.pause(); } catch (e) {}
+      }
+    };
+    window.returnToMainScreen = window.returnToMainScreen || function () {
+      var emuWrapper = document.getElementById('emulatorStageWrapper');
+      var mainWrapper = document.getElementById('mainStageWrapper');
+      if (emuWrapper) emuWrapper.classList.add('hidden-stage');
+      if (mainWrapper) mainWrapper.classList.remove('hidden-stage');
+      document.body.classList.remove('game-running');
+    };
+    window.startIntroAndCloseModal = window.startIntroAndCloseModal || function () {
+      var overlay = document.getElementById('introModalOverlay');
+      if (overlay) {
+        overlay.classList.add('hidden-modal');
+        overlay.style.display = 'none';
+      }
+      var audio = document.getElementById('introMusic');
+      if (audio && typeof audio.play === 'function') {
+        try { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+    };
+  </script>
 </head>
 <body>
   <div id="mobileLandscapeAlertBanner" role="alert" aria-live="polite">
@@ -1142,12 +1200,38 @@
         <div class="orc-barracks-structure fx-animated" title="Orc Barracks">
           <svg width="126" height="112" viewBox="0 0 126 112" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="bkGoldRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="35%" stop-color="#eab308"/><stop offset="78%" stop-color="#a16207"/><stop offset="100%" stop-color="#422006"/></linearGradient>
-              <linearGradient id="bkDarkMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></linearGradient>
-              <linearGradient id="bkTowerStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e7e5e4"/><stop offset="55%" stop-color="#a8a29e"/><stop offset="100%" stop-color="#44403c"/></linearGradient>
-              <linearGradient id="bkIvoryHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fde68a"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-              <linearGradient id="bkRedCloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="60%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
-              <radialGradient id="bkPortalGlow" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#f59e0b"/><stop offset="85%" stop-color="#b45309" stop-opacity="0.45"/><stop offset="100%" stop-color="#451a03" stop-opacity="0"/></radialGradient>
+              <linearGradient id="bkGoldRoof" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="35%" stop-color="#eab308"/>
+                <stop offset="78%" stop-color="#a16207"/>
+                <stop offset="100%" stop-color="#422006"/>
+              </linearGradient>
+              <linearGradient id="bkDarkMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#475569"/>
+                <stop offset="45%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#090d16"/>
+              </linearGradient>
+              <linearGradient id="bkTowerStone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e7e5e4"/>
+                <stop offset="55%" stop-color="#a8a29e"/>
+                <stop offset="100%" stop-color="#44403c"/>
+              </linearGradient>
+              <linearGradient id="bkIvoryHorn" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <linearGradient id="bkRedCloth" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="60%" stop-color="#b91c1c"/>
+                <stop offset="100%" stop-color="#450a0a"/>
+              </linearGradient>
+              <radialGradient id="bkPortalGlow" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="45%" stop-color="#f59e0b"/>
+                <stop offset="85%" stop-color="#b45309" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#451a03" stop-opacity="0"/>
+              </radialGradient>
             </defs>
             <g>
               <path d="M22 44 L40 38 L42 84 L20 84 Z" fill="url(#bkTowerStone)" stroke="#1c1917" stroke-width="1.5"/>
@@ -1206,11 +1290,32 @@
         <div class="orc-pig-farm-structure fx-animated" title="Orc Pig Farm">
           <svg width="144" height="114" viewBox="0 0 144 114" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pfRoofGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#eab308"/><stop offset="85%" stop-color="#a16207"/><stop offset="100%" stop-color="#422006"/></linearGradient>
-              <linearGradient id="pfStoneGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient>
-              <linearGradient id="pfDirtGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="60%" stop-color="#5c280a"/><stop offset="100%" stop-color="#291202"/></linearGradient>
-              <linearGradient id="pfRedBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#991b1b"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
-              <radialGradient id="pfWinGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient>
+              <linearGradient id="pfRoofGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="45%" stop-color="#eab308"/>
+                <stop offset="85%" stop-color="#a16207"/>
+                <stop offset="100%" stop-color="#422006"/>
+              </linearGradient>
+              <linearGradient id="pfStoneGray" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0"/>
+                <stop offset="55%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#334155"/>
+              </linearGradient>
+              <linearGradient id="pfDirtGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#92400e"/>
+                <stop offset="60%" stop-color="#5c280a"/>
+                <stop offset="100%" stop-color="#291202"/>
+              </linearGradient>
+              <linearGradient id="pfRedBand" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#991b1b"/>
+                <stop offset="50%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#450a0a"/>
+              </linearGradient>
+              <radialGradient id="pfWinGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="55%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#ca8a04"/>
+              </radialGradient>
             </defs>
             <path d="M22 72 Q42 54 76 54 Q112 54 126 74 Q124 96 92 104 Q52 108 24 92 Z" fill="url(#pfDirtGrad)" stroke="#291202" stroke-width="1.5"/>
             <g>
@@ -1252,11 +1357,33 @@
         <div class="troll-lumber-structure fx-animated" title="Troll Lumber Mill">
           <svg width="130" height="108" viewBox="0 0 130 108" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="lmBarkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="45%" stop-color="#5c280a"/><stop offset="85%" stop-color="#3b1604"/><stop offset="100%" stop-color="#1f0a01"/></linearGradient>
-              <linearGradient id="lmWoodGrainGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
-              <linearGradient id="lmSawSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="85%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
-              <linearGradient id="lmStoneArch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="60%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
-              <radialGradient id="lmFurnaceGlow" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309" stop-opacity="0"/></radialGradient>
+              <linearGradient id="lmBarkGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#92400e"/>
+                <stop offset="45%" stop-color="#5c280a"/>
+                <stop offset="85%" stop-color="#3b1604"/>
+                <stop offset="100%" stop-color="#1f0a01"/>
+              </linearGradient>
+              <linearGradient id="lmWoodGrainGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="48%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#78350f"/>
+              </linearGradient>
+              <linearGradient id="lmSawSteel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#cbd5e1"/>
+                <stop offset="85%" stop-color="#475569"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <linearGradient id="lmStoneArch" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64748b"/>
+                <stop offset="60%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <radialGradient id="lmFurnaceGlow" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+              </radialGradient>
             </defs>
             <path d="M18 76 Q38 66 64 74 Q92 84 114 70 Q116 84 96 92 Q58 98 22 88 Z" fill="#4d7c0f" opacity="0.72"/>
             <g>
@@ -1300,11 +1427,31 @@
         <div class="santa-sleigh-flight fx-animated">
           <svg class="sleigh-rig-svg" width="330" height="104" viewBox="0 0 330 104" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="sleighRedGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient>
-              <linearGradient id="sleighGoldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/></linearGradient>
-              <linearGradient id="santaSuitGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="60%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#6b0f0f"/></linearGradient>
-              <linearGradient id="deerFurGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="55%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
-              <radialGradient id="sleighMagicGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#fbbf24" stop-opacity="0.45"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+              <linearGradient id="sleighRedGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f87171"/>
+                <stop offset="45%" stop-color="#dc2626"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <linearGradient id="sleighGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="50%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#854d0e"/>
+              </linearGradient>
+              <linearGradient id="santaSuitGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="60%" stop-color="#b91c1c"/>
+                <stop offset="100%" stop-color="#6b0f0f"/>
+              </linearGradient>
+              <linearGradient id="deerFurGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#b45309"/>
+                <stop offset="55%" stop-color="#92400e"/>
+                <stop offset="100%" stop-color="#451a03"/>
+              </linearGradient>
+              <radialGradient id="sleighMagicGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
             </defs>
             <ellipse cx="76" cy="64" rx="58" ry="26" fill="url(#sleighMagicGlow)"/>
             <polygon class="sleigh-sparkle fx-animated" points="16,42 18,47 23,49 18,51 16,56 14,51 9,49 14,47" fill="#fde047"/>
@@ -1347,8 +1494,12 @@
               </g>
             </g>
             <g class="deer-gallop-a fx-animated">
-              <g class="deer-leg-back fx-animated"><path d="M168 58 L160 76 L164 77 L172 58 Z" fill="#78350f" stroke="#291202" stroke-width="1.1"/></g>
-              <g class="deer-leg-front fx-animated"><path d="M192 58 L201 76 L205 75 L196 58 Z" fill="#92400e" stroke="#291202" stroke-width="1.1"/></g>
+              <g class="deer-leg-back fx-animated">
+                <path d="M168 58 L160 76 L164 77 L172 58 Z" fill="#78350f" stroke="#291202" stroke-width="1.1"/>
+              </g>
+              <g class="deer-leg-front fx-animated">
+                <path d="M192 58 L201 76 L205 75 L196 58 Z" fill="#92400e" stroke="#291202" stroke-width="1.1"/>
+              </g>
               <ellipse cx="181" cy="52" rx="17" ry="9" fill="url(#deerFurGrad)" stroke="#291202" stroke-width="1.3"/>
               <path d="M193 46 L197 56" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
               <circle cx="196" cy="57" r="2.2" fill="#fde047" stroke="#78350f" stroke-width="0.8"/>
@@ -1641,10 +1792,14 @@
     const GamePerfGuard = (() => {
       let active = false;
       let savedIntervals = [];
+      let savedTimeouts = [];
       let savedRafs = [];
       let origSetInterval = null;
+      let origSetTimeout = null;
       let origRaf = null;
+      let observers = [];
       let wallpaperImgSnapshots = [];
+      let canvasIdleTimer = null;
 
       function isWallpaperElement(el) {
         if (!el || !el.closest) return false;
@@ -1726,6 +1881,7 @@
       function pauseNonGameTimers() {
         if (origSetInterval) return;
         origSetInterval = window.setInterval.bind(window);
+        origSetTimeout = window.setTimeout.bind(window);
         origRaf = window.requestAnimationFrame.bind(window);
 
         window.setInterval = function (fn, delay, ...args) {
@@ -1734,7 +1890,7 @@
           const isSplashTick = srcStr.includes('activeSplashSessionId') || srcStr.includes('wallpaperSplash');
           if (isSplashTick) return origSetInterval(fn, delay, ...args);
           const id = origSetInterval(() => {}, 60000);
-          savedIntervals.push({ id });
+          savedIntervals.push({ fn, delay, args, id });
           return id;
         };
 
@@ -1750,6 +1906,10 @@
           window.setInterval = origSetInterval;
           origSetInterval = null;
         }
+        if (origSetTimeout) {
+          window.setTimeout = origSetTimeout;
+          origSetTimeout = null;
+        }
         if (origRaf) {
           window.requestAnimationFrame = origRaf;
           origRaf = null;
@@ -1758,6 +1918,10 @@
           try { clearInterval(item.id); } catch (e) {}
         });
         savedIntervals = [];
+        savedTimeouts.forEach((id) => {
+          try { clearTimeout(id); } catch (e) {}
+        });
+        savedTimeouts = [];
         savedRafs = [];
       }
 
@@ -1780,6 +1944,12 @@
         if (!active) return;
         active = false;
         delete document.documentElement.dataset.gamePerfMode;
+        if (canvasIdleTimer) {
+          clearTimeout(canvasIdleTimer);
+          canvasIdleTimer = null;
+        }
+        observers.forEach((obs) => { try { obs.disconnect(); } catch (e) {} });
+        observers = [];
 
         restoreTimers();
         restoreMainStageDom();
@@ -1839,9 +2009,6 @@
     let currentGameSessionId = 0;
     let splashCycleInterval = null;
     let activeSplashSessionId = 0;
-    let selectedCatalogIndex = 0;
-    let backspaceExitTriggered = false;
-    let mobileAlertDismissed = false;
 
     function hideWallpaperSplashOnGameStart() { clearWallpaperSplash(); }
 
@@ -1917,7 +2084,6 @@
     }
 
     function requestAndroidFullscreen() {
-      if (window.location.protocol === 'file:') return;
       const root = document.documentElement;
       const req = root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen;
       if (typeof req === 'function') {
@@ -1941,16 +2107,6 @@
       fitEmulatorViewport1280();
     }
 
-    function isIntroModalVisible() {
-      const o = document.getElementById('introModalOverlay');
-      return Boolean(o && !o.classList.contains('hidden-modal'));
-    }
-
-    function isEmulatorScreenActive() {
-      const e = document.getElementById('emulatorStageWrapper');
-      return Boolean(e && !e.classList.contains('hidden-stage'));
-    }
-
     function syncFullscreenBodyClass() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
       const inGame = isEmulatorScreenActive();
@@ -1970,6 +2126,7 @@
       if (audio) { introStarted = true; audio.play().catch((err) => console.warn('Não foi possível reproduzir intro.mp3:', err)); }
     }
 
+    let mobileAlertDismissed = false;
     function dismissMobileOrientationAlert() {
       mobileAlertDismissed = true;
       const banner = document.getElementById('mobileLandscapeAlertBanner');
@@ -2050,6 +2207,11 @@
     function resumeIndexEffectsAfterGame() {
       GamePerfGuard.disengage();
       document.body.classList.remove('game-running');
+      if (window.__pendingWarcraftGameKey && typeof openWarcraftGame === 'function') {
+        var _k = window.__pendingWarcraftGameKey;
+        window.__pendingWarcraftGameKey = null;
+        setTimeout(function () { openWarcraftGame(_k); }, 0);
+      }
       createSnowflakes();
       fitArcadeStageToViewport();
       const audio = document.getElementById('introMusic');
@@ -2122,7 +2284,7 @@
               --wargus-matrix-btn-w: 88px;
               --wargus-matrix-btn-h: 68px;
               position: relative;
-              flex: 0 0 230px;
+              flex: 0 0 0px;
               width: 230px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
@@ -2147,6 +2309,7 @@
             .wargus-btn-green { background: rgba(74, 222, 128, 0.48); border-color: rgba(187, 247, 208, 0.75); color: #052e16; text-shadow: none; }
             .wargus-btn-orange { background: rgba(249, 115, 22, 0.52); border-color: rgba(254, 215, 170, 0.78); color: #fff7ed; }
 
+            /* Touch Vermelho = Botão ESQUERDO do mouse */
             #wargusAnalogBase {
               position: relative;
               width: 186px;
@@ -2190,6 +2353,7 @@
             #wargusAnalogKnob::after { content: 'LMB'; }
             #wargusTouchLayer.is-active #wargusAnalogKnob { transition: none; }
 
+            /* Touch Lilás = Botão DIREITO do mouse */
             #wargusLilacRightTouch {
               position: relative;
               width: 96px;
@@ -2221,7 +2385,6 @@
 
             #wargusRightTouchLayer {
               position: relative;
-              flex: 0 0 150px;
               width: 150px;
               height: 100%;
               background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
@@ -2240,7 +2403,7 @@
             .wargus-right-matrix {
               display: grid;
               grid-template-columns: repeat(1, var(--wargus-matrix-btn-w, 88px));
-              grid-template-rows: repeat(4, var(--wargus-matrix-btn-h, 52px));
+              grid-template-rows: repeat(1, var(--wargus-matrix-btn-h, 68px));
               gap: 5px;
               align-content: start;
               justify-content: center;
@@ -2250,7 +2413,7 @@
             .wargus-altc-btn {
               flex: none;
               width: var(--wargus-matrix-btn-w, 88px);
-              height: var(--wargus-matrix-btn-h, 52px);
+              height: var(--wargus-matrix-btn-h, 68px);
               border-radius: 7px;
               cursor: pointer;
               touch-action: manipulation;
@@ -2340,7 +2503,7 @@
             </div>
           </div>
           <div class="wargus-bottom-bar">
-            <button type="button" id="wargusTouchToggle">Toque: ON (Mobile)</button>
+            <button type="button" id="wargusTouchToggle">Toque: ON(Mobile)</button>
             <button type="button" id="wargusFullscreenBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
           </div>
           <script>
@@ -2409,7 +2572,7 @@
                 const rect = sampleBtn.getBoundingClientRect();
                 if (rect.width > 0 && rect.height > 0) {
                   const w = rect.width.toFixed(1) + 'px';
-                  const h = Math.min(rect.height, 64).toFixed(1) + 'px';
+                  const h = rect.height.toFixed(1) + 'px';
                   layer.style.setProperty('--wargus-matrix-btn-w', w);
                   layer.style.setProperty('--wargus-matrix-btn-h', h);
                   if (rightLayer) {
@@ -2706,6 +2869,7 @@
                 btn.addEventListener('click', pressAltC);
               });
 
+              // Touch Vermelho -> Botão ESQUERDO do mouse (segurar, arrastar knob visual, soltar)
               const rectRedCenter = () => {
                 const r = redLeftTouch.getBoundingClientRect();
                 return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
@@ -2717,7 +2881,7 @@
                 const { cx, cy } = rectRedCenter();
                 const dx = Math.max(-44, Math.min(44, (t.clientX || cx) - cx));
                 const dy = Math.max(-44, Math.min(44, (t.clientY || cy) - cy));
-                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+                knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
                 setMouseButtonState(false, true, t.clientX, t.clientY);
               };
               const onRedMove = (e) => {
@@ -2727,7 +2891,7 @@
                 const { cx, cy } = rectRedCenter();
                 const dx = Math.max(-44, Math.min(44, (t.clientX || cx) - cx));
                 const dy = Math.max(-44, Math.min(44, (t.clientY || cy) - cy));
-                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+                knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
                 const { target, x, y } = clampCanvasCoords(t.clientX, t.clientY);
                 lastMousePos = { x, y };
                 sendDosMouseButton(false, true);
@@ -2747,6 +2911,7 @@
               redLeftTouch.addEventListener('mousedown', onRedDown);
               window.addEventListener('mouseup', () => { if (leftMouseDown) setMouseButtonState(false, false); });
 
+              // Touch Lilás -> Botão DIREITO do mouse (segurar e soltar)
               const onLilacDown = (e) => {
                 if (!enabled) return;
                 e.preventDefault(); e.stopPropagation();
@@ -2775,6 +2940,7 @@
               lilacRightTouch.addEventListener('mousedown', onLilacDown);
               window.addEventListener('mouseup', () => { if (rightMouseDown) setMouseButtonState(true, false); });
 
+              // Acompanha posição do cursor no canvas para cliques/segurar do Touch Vermelho e Lilás
               const gameScreenEl = document.getElementById('jsdosScreen');
               if (gameScreenEl) {
                 gameScreenEl.addEventListener('pointermove', (e) => {
@@ -2834,6 +3000,10 @@
     fitArcadeStageToViewport();
     fitEmulatorViewport1280();
 
+    let selectedCatalogIndex = 0;
+    let backspaceExitTriggered = false;
+    function isIntroModalVisible() { const o = document.getElementById('introModalOverlay'); return Boolean(o && !o.classList.contains('hidden-modal')); }
+    function isEmulatorScreenActive() { const e = document.getElementById('emulatorStageWrapper'); return Boolean(e && !e.classList.contains('hidden-stage')); }
     function getCatalogCards() { return Array.from(document.querySelectorAll('#arcadeViewport1280 .bottom-catalog-row .catalog-card')); }
     function updateCatalogSelection(newIndex, shouldFocus = false) {
       const cards = getCatalogCards();
