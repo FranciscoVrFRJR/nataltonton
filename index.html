@@ -484,154 +484,6 @@
       pointer-events: none;
     }
 
-    .ft-eye-glow {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: fortressEyePulse 1.8s ease-in-out infinite alternate;
-    }
-
-    .ft-banner {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: flagWave 1.15s ease-in-out infinite alternate;
-    }
-
-    @keyframes fortressEyePulse {
-      0% { opacity: 0.7; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .sleigh-rocker,
-    .santa-torso-group,
-    .santa-head-group,
-    .santa-arm-wave,
-    .deer-gallop-a,
-    .deer-gallop-b,
-    .deer-head-nod,
-    .deer-leg-front,
-    .deer-leg-back,
-    .sleigh-sparkle {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .sleigh-rocker {
-      transform-origin: bottom center;
-      animation: sleighFloatBob 1.35s ease-in-out infinite alternate;
-    }
-
-    .santa-torso-group {
-      transform-origin: bottom center;
-      animation: santaBodySway 1.1s ease-in-out infinite alternate;
-    }
-
-    .santa-head-group {
-      transform-origin: bottom center;
-      animation: santaHeadLook 0.9s ease-in-out infinite alternate;
-    }
-
-    .santa-arm-wave {
-      transform-origin: left center;
-      animation: santaArmWaveAnim 0.65s ease-in-out infinite alternate;
-    }
-
-    .deer-gallop-a {
-      transform-origin: bottom center;
-      animation: deerGallopBody 0.56s ease-in-out infinite alternate;
-    }
-
-    .deer-gallop-b {
-      transform-origin: bottom center;
-      animation: deerGallopBody 0.56s ease-in-out infinite alternate;
-      animation-delay: -0.22s;
-    }
-
-    .deer-head-nod {
-      transform-origin: left bottom;
-      animation: deerHeadNodAnim 0.56s ease-in-out infinite alternate;
-    }
-
-    .deer-leg-front {
-      transform-origin: top center;
-      animation: deerLegFrontAnim 0.46s ease-in-out infinite alternate;
-    }
-
-    .deer-leg-back {
-      transform-origin: top center;
-      animation: deerLegBackAnim 0.46s ease-in-out infinite alternate;
-    }
-
-    .sleigh-sparkle {
-      animation: sparkleTwinkle 1.1s ease-in-out infinite alternate;
-    }
-
-    @keyframes sleighFloatBob {
-      0% { transform: translateY(2px) rotate(-2.5deg); }
-      100% { transform: translateY(-4px) rotate(3deg); }
-    }
-
-    @keyframes santaBodySway {
-      0% { transform: rotate(-3deg); }
-      100% { transform: rotate(4deg); }
-    }
-
-    @keyframes santaHeadLook {
-      0% { transform: rotate(-7deg) translateY(0.5px); }
-      100% { transform: rotate(9deg) translateY(-1px); }
-    }
-
-    @keyframes santaArmWaveAnim {
-      0% { transform: rotate(-18deg); }
-      100% { transform: rotate(22deg); }
-    }
-
-    @keyframes deerGallopBody {
-      0% { transform: translateY(2px) rotate(-3deg); }
-      100% { transform: translateY(-5px) rotate(4deg); }
-    }
-
-    @keyframes deerHeadNodAnim {
-      0% { transform: rotate(-8deg); }
-      100% { transform: rotate(9deg); }
-    }
-
-    @keyframes deerLegFrontAnim {
-      0% { transform: rotate(-28deg); }
-      100% { transform: rotate(28deg); }
-    }
-
-    @keyframes deerLegBackAnim {
-      0% { transform: rotate(28deg); }
-      100% { transform: rotate(-28deg); }
-    }
-
-    @keyframes sparkleTwinkle {
-      0% { transform: scale(0.75); opacity: 0.5; }
-      100% { transform: scale(1.25); opacity: 1; }
-    }
-
-    .bk-flag {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: flagWave 1.1s ease-in-out infinite alternate;
-    }
-
-    @keyframes flagWave {
-      0% { transform: skewY(-4deg) scaleX(0.96); }
-      100% { transform: skewY(5deg) scaleX(1.04); }
-    }
-
-    .lumber-saw {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: sawSpin 1.4s linear infinite;
-    }
-
-    @keyframes sawSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
     .horde-march-track {
       position: absolute;
       left: 0;
@@ -665,51 +517,6 @@
       100% { transform: translateX(-1580px); }
     }
 
-    .unit-sprite {
-      transform: scaleX(-1);
-      transform-origin: bottom center;
-      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.55));
-    }
-
-    .limb-leg-front,
-    .limb-leg-back,
-    .limb-arm-front,
-    .limb-arm-back,
-    .body-torso,
-    .head-group,
-    .dk-cape {
-      transform-box: fill-box;
-      transform-origin: top center;
-    }
-
-    .limb-leg-front { animation: legStrideFront 0.56s ease-in-out infinite alternate; }
-    .limb-leg-back { animation: legStrideBack 0.56s ease-in-out infinite alternate; }
-    .limb-arm-front { animation: armSwingFront 0.56s ease-in-out infinite alternate; }
-    .limb-arm-back { animation: armSwingBack 0.56s ease-in-out infinite alternate; }
-    .body-torso { transform-origin: bottom center; animation: torsoBreatheBob 0.56s ease-in-out infinite alternate; }
-    .head-group { transform-origin: bottom center; animation: headLookBob 0.72s ease-in-out infinite alternate; }
-    .dk-cape { transform-origin: top right; animation: capeFlutter 0.48s ease-in-out infinite alternate; }
-
-    .horde-unit.u-ogre .limb-leg-front,
-    .horde-unit.u-ogre .limb-leg-back,
-    .horde-unit.u-ogre .limb-arm-front,
-    .horde-unit.u-ogre .limb-arm-back,
-    .horde-unit.u-ogre .body-torso { animation-duration: 0.72s; }
-
-    .horde-unit.u-dk .limb-leg-front,
-    .horde-unit.u-dk .limb-leg-back,
-    .horde-unit.u-dk .limb-arm-front,
-    .horde-unit.u-dk .limb-arm-back,
-    .horde-unit.u-dk .body-torso { animation-duration: 0.44s; }
-
-    @keyframes legStrideFront { 0% { transform: rotate(-24deg) translateY(-1px); } 100% { transform: rotate(24deg) translateY(1px); } }
-    @keyframes legStrideBack { 0% { transform: rotate(24deg) translateY(1px); } 100% { transform: rotate(-24deg) translateY(-1px); } }
-    @keyframes armSwingFront { 0% { transform: rotate(22deg); } 100% { transform: rotate(-20deg); } }
-    @keyframes armSwingBack { 0% { transform: rotate(-22deg); } 100% { transform: rotate(24deg); } }
-    @keyframes torsoBreatheBob { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-3.5px) rotate(2.5deg); } }
-    @keyframes headLookBob { 0% { transform: rotate(-5deg) translateY(0px); } 100% { transform: rotate(6deg) translateY(-1.5px); } }
-    @keyframes capeFlutter { 0% { transform: rotate(-4deg) skewY(1deg); } 100% { transform: rotate(7deg) skewY(-2deg); } }
-
     .unit-shadow {
       width: 52px;
       height: 9px;
@@ -718,9 +525,6 @@
       margin-top: -6px;
       animation: shadowPulse 0.56s ease-in-out infinite alternate;
     }
-
-    .horde-unit.u-ogre .unit-shadow { width: 68px; animation-duration: 0.72s; }
-    .horde-unit.u-dk .unit-shadow { width: 72px; animation-duration: 0.44s; }
 
     @keyframes shadowPulse { 0% { transform: scaleX(1.05); opacity: 0.32; } 100% { transform: scaleX(0.92); opacity: 0.22; } }
 
@@ -974,14 +778,6 @@
       --wargus-dock-right: 0px;
     }
 
-    body.app-immersive-fullscreen .wargus-external-dock.wargus-external-dock--left {
-      left: 0; top: 0; bottom: 0; width: 236px; border-radius: 0;
-    }
-
-    body.app-immersive-fullscreen .wargus-external-dock.wargus-external-dock--right {
-      right: 0; top: 0; bottom: 0; width: 236px; border-radius: 0;
-    }
-
     .emulator-frame-shell {
       position: relative;
       flex: 1;
@@ -1071,32 +867,6 @@
 
     body.app-immersive-fullscreen .emulator-frame-shell,
     body.wargus-layout-fullscreen .emulator-frame-shell { border: none !important; border-radius: 0 !important; }
-
-    .exit-fullscreen-floating-btn {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      z-index: 3000;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(251, 191, 36, 0.85);
-      background: rgba(15, 23, 42, 0.72);
-      color: #fde047;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      opacity: 0.35;
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-
-    body.app-immersive-fullscreen .exit-fullscreen-floating-btn { display: inline-flex; }
-    .exit-fullscreen-floating-btn:hover,
-    .exit-fullscreen-floating-btn:active { opacity: 1; transform: scale(1.03); }
   </style>
   <script>
     window.__pendingWarcraftGameKey = null;
@@ -1903,28 +1673,8 @@
             }
 
             #jsdosScreen { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; background: #000; overflow: hidden; touch-action: none !important; }
-            body.wargus-touch-mode .sidebar,
-            body.wargus-touch-mode .sidebar:has(.w-12.flex-shrink-0),
-            body.wargus-touch-mode .w-12.flex-shrink-0,
-            body.wargus-touch-mode [class*="sidebar"] .w-12.flex-shrink-0 {
-              display: none !important;
-              width: 0 !important;
-              min-width: 0 !important;
-              flex: 0 0 0px !important;
-            }
-            body.wargus-keyboard-mode .sidebar,
-            body.wargus-keyboard-mode .w-12.flex-shrink-0 {
-              display: flex !important;
-            }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
             canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
-@media (hover: hover) and (pointer: fine) {
-              body.wargus-keyboard-mode #jsdosScreen,
-              body.wargus-keyboard-mode #jsdosScreen canvas,
-              body.wargus-keyboard-mode canvas {
-                cursor: none !important;
-              }
-            }
             .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 8px; }
             #wargusTouchToggle { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.85); background: rgba(15, 23, 42, 0.72); color: #fde047; font-family: sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; opacity: 0.82; }
             #wargusFullscreenBtn { width: 34px; height: 30px; border-radius: 8px; border: 1.5px solid rgba(186, 230, 253, 0.88); background: rgba(14, 165, 233, 0.56); color: #f0f9ff; font-family: sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; transition: opacity 0.12s ease, transform 0.08s ease; }
@@ -2037,18 +1787,10 @@
               }
               syncMatrixButtonSizes();
               window.addEventListener('resize', syncMatrixButtonSizes);
-              if (typeof ResizeObserver !== 'undefined') {
-                const matrixEl = document.querySelector('#wargusTouchLayer .wargus-pad-matrix');
-                if (matrixEl) new ResizeObserver(syncMatrixButtonSizes).observe(matrixEl);
-              }
 
               function detectIframeTouchDefault() {
-                if (typeof window.__INITIAL_TOUCH_ENABLED__ === 'boolean') {
-                  return window.__INITIAL_TOUCH_ENABLED__;
-                }
-                const isStandalone =
-                  window.matchMedia('(display-mode: standalone)').matches ||
-                  window.navigator.standalone === true;
+                if (typeof window.__INITIAL_TOUCH_ENABLED__ === 'boolean') return window.__INITIAL_TOUCH_ENABLED__;
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
                 const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
                 const isFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
                 const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
@@ -2073,13 +1815,10 @@
                 F2:          { key: 'F2',      code: 'F2',          keyCode: 113 },
                 F3:          { key: 'F3',      code: 'F3',          keyCode: 114 },
                 F4:          { key: 'F4',      code: 'F4',          keyCode: 115 },
-                Digit1: { key: '1', code: 'Digit1', keyCode: 49 },
-                Digit2: { key: '2', code: 'Digit2', keyCode: 50 },
-                Digit3: { key: '3', code: 'Digit3', keyCode: 51 },
-                KeyA: { key: 'a', code: 'KeyA', keyCode: 65 },
-                KeyC: { key: 'c', code: 'KeyC', keyCode: 67 },
-                Equal: { key: '+', code: 'Equal', keyCode: 187 },
-                Minus: { key: '-', code: 'Minus', keyCode: 189 }
+                KeyA:        { key: 'a',       code: 'KeyA',        keyCode: 65 },
+                KeyC:        { key: 'c',       code: 'KeyC',        keyCode: 67 },
+                Equal:       { key: '+',       code: 'Equal',       keyCode: 187 },
+                Minus:       { key: '-',       code: 'Minus',       keyCode: 189 }
               };
               function dispatchRawKey(spec, isDown, extra = {}) {
                 if (!spec) return;
@@ -2092,6 +1831,7 @@
                   code: spec.code,
                   keyCode: spec.keyCode,
                   which: spec.keyCode,
+                  location: spec.code === 'ShiftLeft' ? 1 : 0,
                   shiftKey: Boolean(extra.shiftKey),
                   altKey: Boolean(extra.altKey),
                   bubbles: true,
@@ -2156,56 +1896,22 @@
               function clearPanKeys() { ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false)); }
               function toCanvasCoords(canvas, clientX, clientY) {
                 const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
-                if (!rect || !rect.width || !rect.height) {
-                  return { clientX, clientY, offsetX: clientX, offsetY: clientY };
-                }
+                if (!rect || !rect.width || !rect.height) return { clientX, clientY, offsetX: clientX, offsetY: clientY };
                 const scaleX = canvas.width ? canvas.width / rect.width : 1;
                 const scaleY = canvas.height ? canvas.height / rect.height : 1;
                 const clampedX = Math.min(rect.right - 2, Math.max(rect.left + 2, clientX));
                 const clampedY = Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY));
-                return {
-                  clientX: clampedX,
-                  clientY: clampedY,
-                  offsetX: (clampedX - rect.left) * scaleX,
-                  offsetY: (clampedY - rect.top) * scaleY
-                };
+                return { clientX: clampedX, clientY: clampedY, offsetX: (clampedX - rect.left) * scaleX, offsetY: (clampedY - rect.top) * scaleY };
               }
               function dispatchRightClickAction(clientX, clientY, phase) {
                 const canvas = getCanvasTarget();
                 if (!canvas || !canvas.dispatchEvent) return;
                 const coords = toCanvasCoords(canvas, clientX, clientY);
                 const buttons = phase === 'down' || phase === 'move' ? 2 : 0;
-
-                const mouseInit = {
-                  clientX: coords.clientX,
-                  clientY: coords.clientY,
-                  button: 2,
-                  buttons,
-                  which: 3,
-                  bubbles: true,
-                  cancelable: true,
-                  composed: true,
-                  view: window
-                };
-
-                if (typeof PointerEvent === 'function') {
-                  const ptrType = phase === 'down' ? 'pointerdown' : phase === 'move' ? 'pointermove' : 'pointerup';
-                  try {
-                    canvas.dispatchEvent(new PointerEvent(ptrType, {
-                      ...mouseInit,
-                      pointerId: 1,
-                      pointerType: 'mouse',
-                      isPrimary: true
-                    }));
-                  } catch (e) {}
-                }
-
+                const mouseInit = { clientX: coords.clientX, clientY: coords.clientY, button: 2, buttons, which: 3, bubbles: true, cancelable: true, composed: true, view: window };
                 const mouseType = phase === 'down' ? 'mousedown' : phase === 'move' ? 'mousemove' : 'mouseup';
                 canvas.dispatchEvent(new MouseEvent(mouseType, mouseInit));
-
-                if (phase === 'up') {
-                  canvas.dispatchEvent(new MouseEvent('contextmenu', { ...mouseInit, buttons: 0 }));
-                }
+                if (phase === 'up') canvas.dispatchEvent(new MouseEvent('contextmenu', { ...mouseInit, buttons: 0 }));
               }
               function sendMouseButton(clientX, clientY, button, isRight) {
                 const t = getCanvasTarget();
@@ -2218,84 +1924,9 @@
                 }
                 const coords = toCanvasCoords(t, clientX, clientY);
                 const common = { clientX: coords.clientX, clientY: coords.clientY, button, buttons: 1, bubbles: true, cancelable: true, view: window };
-                t.dispatchEvent(new MouseEvent('mousemove', { ...common, buttons: 0 }));
                 t.dispatchEvent(new MouseEvent('mousedown', common));
-                setTimeout(() => {
-                  t.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 }));
-                  t.dispatchEvent(new MouseEvent('click', { ...common, buttons: 0 }));
-                }, 35);
+                setTimeout(() => t.dispatchEvent(new MouseEvent('mouseup', { ...common, buttons: 0 })), 35);
               }
-              function syncJsDosSidebarVisibility(isTouchMode) {
-                document.body.classList.toggle('wargus-touch-mode', Boolean(isTouchMode));
-                document.body.classList.toggle('wargus-keyboard-mode', !isTouchMode);
-                const targets = document.querySelectorAll('.sidebar, .w-12.flex-shrink-0');
-                targets.forEach((el) => {
-                  if (el.closest('#wargusLayoutRow') && !el.closest('#jsdosScreen')) return;
-                  if (isTouchMode) {
-                    if (el.dataset.prevDisplay === undefined) el.dataset.prevDisplay = el.style.display || '';
-                    el.style.setProperty('display', 'none', 'important');
-                  } else {
-                    el.style.removeProperty('display');
-                    if (el.dataset.prevDisplay !== undefined) {
-                      el.style.display = el.dataset.prevDisplay;
-                    }
-                  }
-                });
-              }
-
-function bindCanvasCursorHide(canvas) {
-                if (!canvas || canvas.dataset.cursorGuardBound) return;
-                canvas.dataset.cursorGuardBound = '1';
-                const hideCursor = () => {
-                  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
-                  canvas.style.setProperty('cursor', 'none', 'important');
-                };
-                const restoreCursor = () => {
-                  canvas.style.removeProperty('cursor');
-                };
-                canvas.addEventListener('pointerenter', hideCursor);
-                canvas.addEventListener('mouseenter', hideCursor);
-                canvas.addEventListener('pointerleave', restoreCursor);
-                canvas.addEventListener('mouseleave', restoreCursor);
-                const cursorStyleObserver = new MutationObserver(() => {
-                  if (canvas.matches(':hover') && canvas.style.cursor !== 'none') {
-                    hideCursor();
-                  }
-                });
-                cursorStyleObserver.observe(canvas, { attributes: true, attributeFilter: ['style'] });
-              }
-              const canvasCursorObserver = new MutationObserver(() => {
-                document.querySelectorAll('canvas').forEach(bindCanvasCursorHide);
-              });
-              canvasCursorObserver.observe(document.documentElement, { childList: true, subtree: true });
-              document.querySelectorAll('canvas').forEach(bindCanvasCursorHide);
-
-              let sidebarSyncScheduled = false;
-              const sidebarObserver = new MutationObserver(() => {
-                if (sidebarSyncScheduled) return;
-                sidebarSyncScheduled = true;
-                requestAnimationFrame(() => {
-                  sidebarSyncScheduled = false;
-                  layer.classList.toggle('is-disabled', !enabled);
-              if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
-              toggleBtn.textContent = enabled ? 'Toque: ON (Mobile)' : 'Toque: OFF (Teclado)';
-              syncJsDosSidebarVisibility(enabled);
-              lastReportedTouchState = enabled;
-              try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
-                });
-              });
-              sidebarObserver.observe(document.documentElement, { childList: true, subtree: true });
-
-              const gameScreenEl = document.getElementById('jsdosScreen');
-              let rightClickMode = false;
-              let lastTouchLayerTapTime = 0;
-              let lastTouchLayerTapX = 0;
-              let lastTouchLayerTapY = 0;
-              let touchLayerTapTimer = null;
-              let lilacTouchActive = false;
-              let lilacTouchId = null;
-              let lilacLastX = 0;
-              let lilacLastY = 0;
 
               let lastReportedTouchState = null;
               let shiftLatched = false;
@@ -2304,9 +1935,7 @@ function bindCanvasCursorHide(canvas) {
                 if (typeof window.__wargusSyncShiftUI === 'function') {
                   window.__wargusSyncShiftUI(shiftLatched);
                 }
-                if (typeof dispatchRawKey === 'function' && typeof CONTROL_KEYS !== 'undefined') {
-                  dispatchRawKey(CONTROL_KEYS.ShiftLeft, shiftLatched, { shiftKey: shiftLatched });
-                }
+                dispatchRawKey(CONTROL_KEYS.ShiftLeft, shiftLatched, { shiftKey: shiftLatched });
               }
 
               function setLayerEnabled(state) {
@@ -2316,169 +1945,26 @@ function bindCanvasCursorHide(canvas) {
                 if (stateChanged) {
                   clearPanKeys();
                   resetKnob();
-                  lastLayerTapTime = 0;
-                  if (touchLayerTapTimer) { clearTimeout(touchLayerTapTimer); touchLayerTapTimer = null; }
-                  lastTouchLayerTapTime = 0;
-                  if (!enabled) {
-                    rightClickMode = false;
-                    lilacTouchActive = false;
-                    lilacTouchId = null;
-                    updateRightClickModeVisual();
-                    if (shiftLatched) {
-                      setShiftLatched(false);
-                    }
-                  }
+                  if (!enabled && shiftLatched) setShiftLatched(false);
                 }
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
                 toggleBtn.textContent = enabled ? 'Toque: ON (Mobile)' : 'Toque: OFF (Teclado)';
-                syncJsDosSidebarVisibility(enabled);
                 if (lastReportedTouchState !== enabled) {
                   lastReportedTouchState = enabled;
                   try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
                 }
               }
-              syncJsDosSidebarVisibility(enabled);
 
               window.addEventListener('message', (event) => {
                 const msg = event && event.data;
-                if (msg && msg.type === 'WargusSetTouchEnabled') {
-                  setLayerEnabled(Boolean(msg.enabled));
-                }
+                if (msg && msg.type === 'WargusSetTouchEnabled') setLayerEnabled(Boolean(msg.enabled));
               });
 
               toggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 setLayerEnabled(!enabled);
               });
-
-              function updateRightClickModeVisual() {
-                if (rightClickMode) {
-                  layer.style.background = 'radial-gradient(circle at 50% 72%, rgba(168, 85, 247, 0.36) 0%, rgba(59, 7, 100, 0.92) 82%)';
-                  layer.style.borderRightColor = 'rgba(216, 180, 254, 0.95)';
-                  analogBase.style.background = 'radial-gradient(circle at center, rgba(192, 132, 252, 0.28) 0%, rgba(126, 34, 206, 0.45) 66%, rgba(59, 7, 100, 0.58) 100%)';
-                  analogBase.style.borderColor = 'rgba(233, 213, 255, 0.78)';
-                  knob.style.background = 'radial-gradient(circle at 35% 32%, rgba(233, 213, 255, 0.85) 0%, rgba(168, 85, 247, 0.75) 62%, rgba(107, 33, 168, 0.85) 100%)';
-                  knob.style.borderColor = 'rgba(243, 232, 255, 0.95)';
-                } else {
-                  layer.style.background = '';
-                  layer.style.borderRightColor = '';
-                  analogBase.style.background = '';
-                  analogBase.style.borderColor = '';
-                  knob.style.background = '';
-                  knob.style.borderColor = '';
-                }
-              }
-
-              function toggleRightClickMode() {
-                rightClickMode = !rightClickMode;
-                updateRightClickModeVisual();
-              }
-
-              if (gameScreenEl) {
-                let lilacTapCandidate = null;
-
-                function sendSingleRightClickTap(clientX, clientY) {
-                  const canvas = getCanvasTarget();
-                  if (!canvas || !canvas.dispatchEvent) return;
-                  const coords = toCanvasCoords(canvas, clientX, clientY);
-                  const initDown = {
-                    clientX: coords.clientX,
-                    clientY: coords.clientY,
-                    button: 2,
-                    buttons: 2,
-                    which: 3,
-                    bubbles: true,
-                    cancelable: true,
-                    composed: true,
-                    view: window
-                  };
-                  const initUp = { ...initDown, buttons: 0 };
-
-                  try { canvas.dispatchEvent(new MouseEvent('mousemove', { ...initDown, buttons: 0 })); } catch (e) {}
-                  if (typeof PointerEvent === 'function') {
-                    try {
-                      canvas.dispatchEvent(new PointerEvent('pointerdown', { ...initDown, pointerId: 1, pointerType: 'mouse', isPrimary: true }));
-                    } catch (e) {}
-                  }
-                  canvas.dispatchEvent(new MouseEvent('mousedown', initDown));
-
-                  setTimeout(() => {
-                    if (typeof PointerEvent === 'function') {
-                      try {
-                        canvas.dispatchEvent(new PointerEvent('pointerup', { ...initUp, pointerId: 1, pointerType: 'mouse', isPrimary: true }));
-                      } catch (e) {}
-                    }
-                    canvas.dispatchEvent(new MouseEvent('mouseup', initUp));
-                    canvas.dispatchEvent(new MouseEvent('contextmenu', initUp));
-                  }, 30);
-                }
-
-                ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((evName) => {
-                  gameScreenEl.addEventListener(evName, (e) => {
-                    if (enabled && rightClickMode && e.isTrusted) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      e.stopImmediatePropagation();
-                    }
-                  }, { capture: true, passive: false });
-                });
-
-                gameScreenEl.addEventListener('contextmenu', (e) => {
-                  e.preventDefault();
-                }, { capture: true });
-
-                gameScreenEl.addEventListener('touchstart', (e) => {
-                  if (!enabled || !rightClickMode) return;
-                  e.preventDefault();
-                  e.stopPropagation();
-                  e.stopImmediatePropagation();
-                  if (e.touches.length !== 1) {
-                    lilacTapCandidate = null;
-                    return;
-                  }
-                  const t = e.touches[0];
-                  lilacTapCandidate = {
-                    id: t.identifier,
-                    startX: t.clientX,
-                    startY: t.clientY,
-                    startTime: performance.now(),
-                    moved: false
-                  };
-                }, { capture: true, passive: false });
-
-                gameScreenEl.addEventListener('touchmove', (e) => {
-                  if (!enabled || !rightClickMode || !lilacTapCandidate) return;
-                  const t = Array.from(e.touches).find(touch => touch.identifier === lilacTapCandidate.id);
-                  if (!t) return;
-                  if (Math.hypot(t.clientX - lilacTapCandidate.startX, t.clientY - lilacTapCandidate.startY) > 14) {
-                    lilacTapCandidate.moved = true;
-                  }
-                }, { capture: true, passive: false });
-
-                function finishLilacSingleTap(e) {
-                  if (!enabled || !rightClickMode) return;
-                  e.preventDefault();
-                  e.stopPropagation();
-                  e.stopImmediatePropagation();
-                  if (!lilacTapCandidate) return;
-                  const cand = lilacTapCandidate;
-                  lilacTapCandidate = null;
-                  const touch = Array.from(e.changedTouches || []).find(t => t.identifier === cand.id) || (e.changedTouches && e.changedTouches[0]);
-                  const x = touch ? touch.clientX : cand.startX;
-                  const y = touch ? touch.clientY : cand.startY;
-                  const elapsed = performance.now() - cand.startTime;
-                  if (!cand.moved && elapsed <= 450) {
-                    sendSingleRightClickTap(x, y);
-                  }
-                }
-
-                gameScreenEl.addEventListener('touchend', finishLilacSingleTap, { capture: true, passive: false });
-                gameScreenEl.addEventListener('touchcancel', () => { lilacTapCandidate = null; }, { capture: true, passive: false });
-                gameScreenEl.addEventListener('dblclick', (e) => {
-                  if (enabled && rightClickMode) { e.preventDefault(); e.stopPropagation(); }
-                }, { capture: true });
-              }
 
               if (fsBtn) {
                 const toggleWargusFullscreen = (e) => {
@@ -2488,62 +1974,85 @@ function bindCanvasCursorHide(canvas) {
                   fsBtn.textContent = layoutFullscreen ? '🗗' : '⛶';
                   try { window.parent.postMessage({ type: 'WargusLayoutFullscreen', enabled: layoutFullscreen }, '*'); } catch (err) {}
                 };
-                fsBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-                fsBtn.addEventListener('touchend', toggleWargusFullscreen, { passive: false });
                 fsBtn.addEventListener('click', toggleWargusFullscreen);
               }
+
               document.querySelectorAll('[data-shift-fkey]').forEach((btn) => {
                 const fkeyName = btn.getAttribute('data-shift-fkey');
-                const press = (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  btn.classList.add('is-pressed');
-                  triggerShiftFKey(fkeyName);
-                  setTimeout(() => btn.classList.remove('is-pressed'), 120);
-                };
+                const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerShiftFKey(fkeyName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
 
               document.querySelectorAll('[data-fkey]').forEach((btn) => {
                 const codeName = btn.getAttribute('data-fkey');
-                const press = (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  btn.classList.add('is-pressed');
-                  triggerSingleKey(codeName);
-                  setTimeout(() => btn.classList.remove('is-pressed'), 120);
-                };
+                const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey(codeName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
+
               document.querySelectorAll('[data-zoom-key]').forEach((btn) => {
                 const codeName = btn.getAttribute('data-zoom-key') === 'plus' ? 'Equal' : 'Minus';
                 const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey(codeName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
+
               document.querySelectorAll('#wargusAttackBtn, .wargus-attack-btn').forEach((btn) => {
                 const pressAttack = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey('KeyA'); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', pressAttack, { passive: false });
                 btn.addEventListener('click', pressAttack);
               });
+
+              // =========================================================================
+              // SEPARAÇÃO DE FUNÇÃO DO MESMO BOTÃO (#wargusAltCBtn) POR JOGO:
+              // - Warcraft 1 (wc1): Shift travável (S:OFF / S:ON)
+              // - Warcraft 2 (wc2tod / wc2bdp): Atalho Alt+C
+              // =========================================================================
               const altCBtn = document.getElementById('wargusAltCBtn');
-              const isWc1 = String(gameKey || '').toLowerCase() === 'wc1';
+              const gameMode = String(gameKey || '').toLowerCase();
+              const isWc1 = gameMode === 'wc1';
+              const isWc2 = gameMode === 'wc2tod' || gameMode === 'wc2bdp';
+
+              const GAME_ACTION_BUTTON_HANDLERS = {
+                wc1: {
+                  syncUI(btn, latched) {
+                    btn.textContent = latched ? 'S:ON' : 'S:OFF';
+                    btn.classList.toggle('is-latched', latched);
+                    btn.classList.toggle('is-pressed', latched);
+                    btn.setAttribute('aria-pressed', latched ? 'true' : 'false');
+                    btn.setAttribute('aria-label', 'Warcraft 1: Alternar Shift (S:ON / S:OFF)');
+                    btn.dataset.mode = 'wc1-shift';
+                  },
+                  onPress() {
+                    setShiftLatched(!shiftLatched);
+                  }
+                },
+                wc2: {
+                  syncUI(btn) {
+                    if (shiftLatched) setShiftLatched(false);
+                    btn.textContent = 'Alt+C';
+                    btn.classList.remove('is-latched', 'is-pressed');
+                    btn.setAttribute('aria-pressed', 'false');
+                    btn.setAttribute('aria-label', 'Warcraft 2: Atalho Alt+C');
+                    btn.dataset.mode = 'wc2-altc';
+                  },
+                  onPress(btn) {
+                    btn.classList.add('is-pressed');
+                    triggerAltC();
+                    setTimeout(() => btn.classList.remove('is-pressed'), 120);
+                  }
+                }
+              };
+
+              const activeGameHandler = isWc1 ? GAME_ACTION_BUTTON_HANDLERS.wc1 : GAME_ACTION_BUTTON_HANDLERS.wc2;
 
               window.__wargusSyncShiftUI = function (latched) {
                 if (!altCBtn) return;
                 if (isWc1) {
-                  altCBtn.textContent = latched ? 'S:ON' : 'S:OFF';
-                  altCBtn.classList.toggle('is-latched', latched);
-                  altCBtn.classList.toggle('is-pressed', latched);
-                  altCBtn.setAttribute('aria-pressed', latched ? 'true' : 'false');
-                  altCBtn.setAttribute('aria-label', 'Alternar Shift (S:ON / S:OFF)');
+                  GAME_ACTION_BUTTON_HANDLERS.wc1.syncUI(altCBtn, Boolean(latched));
                 } else {
-                  altCBtn.textContent = 'Alt+C';
-                  altCBtn.classList.remove('is-latched', 'is-pressed');
-                  altCBtn.setAttribute('aria-pressed', 'false');
-                  altCBtn.setAttribute('aria-label', 'Atalho Alt+C');
+                  GAME_ACTION_BUTTON_HANDLERS.wc2.syncUI(altCBtn);
                 }
               };
 
@@ -2553,33 +2062,44 @@ function bindCanvasCursorHide(canvas) {
               }
               syncAltCBtnForGame();
 
+              let lastActionBtnTouchTime = 0;
               document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
-                const pressAltC = (e) => {
+                const handleTouchStart = (e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  if (isWc1) {
-                    setShiftLatched(!shiftLatched);
-                    return;
-                  }
-                  btn.classList.add('is-pressed');
-                  triggerAltC();
-                  setTimeout(() => btn.classList.remove('is-pressed'), 120);
+                  lastActionBtnTouchTime = performance.now();
+                  if (isWc1) GAME_ACTION_BUTTON_HANDLERS.wc1.onPress(btn);
+                  else if (isWc2) GAME_ACTION_BUTTON_HANDLERS.wc2.onPress(btn);
+                  else activeGameHandler.onPress(btn);
                 };
-                btn.addEventListener('touchstart', pressAltC, { passive: false });
-                btn.addEventListener('click', pressAltC);
+                const handleClick = (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (performance.now() - lastActionBtnTouchTime < 450) return;
+                  if (isWc1) GAME_ACTION_BUTTON_HANDLERS.wc1.onPress(btn);
+                  else if (isWc2) GAME_ACTION_BUTTON_HANDLERS.wc2.onPress(btn);
+                  else activeGameHandler.onPress(btn);
+                };
+                btn.addEventListener('touchstart', handleTouchStart, { passive: false });
+                btn.addEventListener('click', handleClick);
               });
 
               window.addEventListener('pagehide', () => { if (shiftLatched) setShiftLatched(false); });
               window.addEventListener('beforeunload', () => { if (shiftLatched) setShiftLatched(false); });
 
+              // Observer restrito: não desliga o toque por mutações internas do WC1
               new MutationObserver(() => {
-                if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
-              }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+                if (!enabled) return;
+                const menuEl = document.querySelector('.dosbox-menu, .jsdos-menu');
+                if (menuEl && !menuEl.closest('#wargusLayoutRow')) {
+                  setLayerEnabled(false);
+                }
+              }).observe(document.documentElement, { childList: true, subtree: true });
 
               layer.addEventListener('touchstart', (e) => {
                 if (!enabled || isInsideFullscreenBtn(e.target)) return;
                 e.preventDefault();
-                if (e.touches.length >= 2) { clearPanKeys(); resetKnob(); primaryTouch = null; twoFingerDown = true; twoFingerStartTime = performance.now(); twoFingerMoved = false; rightClickFired = false; lastLayerTapTime = 0; if (touchLayerTapTimer) { clearTimeout(touchLayerTapTimer); touchLayerTapTimer = null; } return; }
+                if (e.touches.length >= 2) { clearPanKeys(); resetKnob(); primaryTouch = null; twoFingerDown = true; twoFingerStartTime = performance.now(); twoFingerMoved = false; rightClickFired = false; lastLayerTapTime = 0; return; }
                 const rect = analogBase.getBoundingClientRect();
                 const centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
                 const t = e.changedTouches[0];
@@ -2604,47 +2124,22 @@ function bindCanvasCursorHide(canvas) {
               function onTouchEndOrCancel(e) {
                 if (!enabled || isInsideFullscreenBtn(e.target)) return;
                 e.preventDefault();
-                if (twoFingerDown) {
-                  if (e.touches.length === 0) {
-                    if (!rightClickFired && (!twoFingerMoved || (performance.now() - twoFingerStartTime) < 350)) {
-                      const t = e.changedTouches[0];
-                      if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
-                      rightClickFired = true;
-                    }
-                    twoFingerDown = false; resetKnob();
+                if (twoFingerDown && e.touches.length === 0) {
+                  if (!rightClickFired && (!twoFingerMoved || (performance.now() - twoFingerStartTime) < 350)) {
+                    const t = e.changedTouches[0];
+                    if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
+                    rightClickFired = true;
                   }
+                  twoFingerDown = false; resetKnob();
                   return;
                 }
                 if (!primaryTouch) return;
                 const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
                 if (!ended) return;
-                const wasTap = !primaryTouch.moved && (performance.now() - primaryTouch.startTime) <= TAP_MAX_MS;
-                const x = ended.clientX, y = ended.clientY;
                 clearPanKeys(); resetKnob(); primaryTouch = null;
-                if (wasTap) {
-                  const now = performance.now();
-                  const isDoubleTap = lastTouchLayerTapTime > 0 &&
-                    (now - lastTouchLayerTapTime) <= 360 &&
-                    Math.hypot(x - lastTouchLayerTapX, y - lastTouchLayerTapY) <= DOUBLE_TAP_MAX_DIST;
-                  if (isDoubleTap) {
-                    if (touchLayerTapTimer) { clearTimeout(touchLayerTapTimer); touchLayerTapTimer = null; }
-                    lastTouchLayerTapTime = 0;
-                    toggleRightClickMode();
-                  } else {
-                    lastTouchLayerTapTime = now;
-                    lastTouchLayerTapX = x;
-                    lastTouchLayerTapY = y;
-                    if (touchLayerTapTimer) clearTimeout(touchLayerTapTimer);
-                    touchLayerTapTimer = setTimeout(() => {
-                      touchLayerTapTimer = null;
-                      lastTouchLayerTapTime = 0;
-                    }, 370);
-                  }
-                }
               }
               layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
               layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
-              layer.addEventListener('dblclick', (e) => { if (enabled && !isInsideFullscreenBtn(e.target)) { e.preventDefault(); e.stopPropagation(); } });
             })();
           <\/script>
         </body>
@@ -2776,6 +2271,5 @@ function bindCanvasCursorHide(canvas) {
       });
     }
   </script>
-
 </body>
 </html>
