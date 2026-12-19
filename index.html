@@ -2276,7 +2276,7 @@
           <meta charset="UTF-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
           <link rel="stylesheet" href="${jsDosCss}" />
-          <script src="${jsDosScript}"><\/script>
+          <script src="${jsDosScript}"></script>
           <style>
             html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; touch-action: none !important; -webkit-user-select: none; user-select: none; }
             #wargusLayoutRow { display: flex; flex-direction: row; align-items: stretch; width: 100%; height: 100%; background: #000; }
@@ -2554,7 +2554,7 @@
               if (document.readyState === 'complete') initPlayer();
               else window.addEventListener('load', initPlayer, { once: true });
             })();
-          <\/script>
+          </script>
           <script>
             (function () {
               const layer = document.getElementById('wargusTouchLayer');
@@ -2955,7 +2955,7 @@
               layer.addEventListener('contextmenu', (e) => e.preventDefault());
               if (rightLayer) rightLayer.addEventListener('contextmenu', (e) => e.preventDefault());
             })();
-          <\/script>
+          </script>
         </body>
         </html>
       `;
