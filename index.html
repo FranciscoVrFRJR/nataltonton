@@ -2624,7 +2624,7 @@
                 if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
               function clearPanKeys() { ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false)); }
-              function sendKeyM() {
+              function sendKeyM() { return;
                 const evInit = { key: KEY_M.key, code: KEY_M.code, keyCode: KEY_M.keyCode, which: KEY_M.keyCode, bubbles: true, cancelable: true };
                 const t = getCanvasTarget();
                 window.dispatchEvent(new KeyboardEvent('keydown', evInit));
@@ -2697,11 +2697,8 @@
                   if (!enabled || e.touches.length > 0) return;
                   const t = e.changedTouches && e.changedTouches[0];
                   if (!t) return;
-                  const now = performance.now();
-                  if (lastGameTapTime > 0 && (now - lastGameTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(t.clientX - lastGameTapX, t.clientY - lastGameTapY) <= DOUBLE_TAP_MAX_DIST) { lastGameTapTime = 0; sendKeyM(); }
-                  else { lastGameTapTime = now; lastGameTapX = t.clientX; lastGameTapY = t.clientY; }
+                  lastGameTapTime = 0;
                 }, { passive: true });
-                gameScreenEl.addEventListener('dblclick', (e) => { if (enabled) { lastGameTapTime = 0; sendKeyM(); } });
               }
 
               if (fsBtn) {
@@ -2762,6 +2759,21 @@
                 if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
               }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
 
+              let lastAnalogTapTime = 0;
+              analogBase.addEventListener('touchstart', (e) => {
+                if (!enabled) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const now = performance.now();
+                if (lastAnalogTapTime > 0 && (now - lastAnalogTapTime) <= 420) {
+                  lastAnalogTapTime = 0;
+                  lastLayerTapTime = 0;
+                  setRightClickLocked(!rightClickLocked);
+                  return;
+                }
+                lastAnalogTapTime = now;
+              }, { passive: false });
+
               layer.addEventListener('touchstart', (e) => {
                 if (!enabled || isInsideFullscreenBtn(e.target)) return;
                 e.preventDefault();
@@ -2808,9 +2820,19 @@
                 const x = ended.clientX, y = ended.clientY;
                 clearPanKeys(); resetKnob(); primaryTouch = null;
                 if (wasTap) {
+                  const onAnalog = analogBase.contains(ended.target);
                   const now = performance.now();
-                  if (lastLayerTapTime > 0 && (now - lastLayerTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(x - lastLayerTapX, y - lastLayerTapY) <= DOUBLE_TAP_MAX_DIST) { lastLayerTapTime = 0; sendKeyM(); }
-                  else { lastLayerTapTime = now; lastLayerTapX = x; lastLayerTapY = y; sendMouseButton(x, y, rightClickLocked ? 2 : 0, rightClickLocked); }
+                  if (onAnalog) {
+                    lastLayerTapTime = 0;
+                  } else if (lastLayerTapTime > 0 && (now - lastLayerTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(x - lastLayerTapX, y - lastLayerTapY) <= DOUBLE_TAP_MAX_DIST) {
+                    lastLayerTapTime = 0;
+                    sendKeyM();
+                  } else {
+                    lastLayerTapTime = now;
+                    lastLayerTapX = x;
+                    lastLayerTapY = y;
+                    sendMouseButton(x, y, rightClickLocked ? 2 : 0, rightClickLocked);
+                  }
                 }
               }
               layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
@@ -2839,13 +2861,7 @@
                   e.stopPropagation();
                 }
               }, true);
-              layer.addEventListener('dblclick', (e) => {
-                if (enabled && !isInsideFullscreenBtn(e.target) && !analogBase.contains(e.target)) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  sendKeyM();
-                }
-              });
+
             })();
           <\/script>
         </body>
