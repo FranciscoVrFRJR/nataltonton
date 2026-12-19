@@ -1723,6 +1723,12 @@
       if (!data || typeof data !== 'object') return;
       if (data.type === 'WarcraftGameStarted' && data.sessionId === currentGameSessionId) hideWallpaperSplashOnGameStart();
       if (data.type === 'WargusTouchState') document.body.classList.toggle('wargus-touch-off', !data.enabled);
+      if (data.type === 'WargusSetTouchEnabled') {
+        const frame = document.getElementById('jsdos-warcraft-frame');
+        if (frame && frame.contentWindow) {
+          try { frame.contentWindow.postMessage({ type: 'WargusSetTouchEnabled', enabled: Boolean(data.enabled) }, '*'); } catch (e) {}
+        }
+      }
       if (data.type === 'WargusLayoutFullscreen') {
         const active = Boolean(data.enabled);
         document.body.classList.toggle('wargus-layout-fullscreen', active);
@@ -1760,6 +1766,7 @@
       }
 
       const absoluteBundleUrl = resolveBundleUrl(gameObj.romPath);
+      const initialTouchEnabled = getDefaultTouchEnabled();
       const jsDosCss = 'https://br.cdn.dos.zone/js-dos/latest/js-dos.css';
       const jsDosScript = 'https://v8.js-dos.com/latest/js-dos.js';
 
@@ -1939,6 +1946,7 @@
             (function () {
               const bundleUrl = ${JSON.stringify(absoluteBundleUrl)};
               const sessionId = ${JSON.stringify(activeSessionId)};
+              window.__INITIAL_TOUCH_ENABLED__ = ${JSON.stringify(initialTouchEnabled)};
               const targetEl = document.getElementById('jsdosScreen');
               let gameStartedSent = false;
               function notifyGameStarted() {
@@ -2007,7 +2015,20 @@
                 if (matrixEl) new ResizeObserver(syncMatrixButtonSizes).observe(matrixEl);
               }
 
-              let enabled = true, layoutFullscreen = false;
+              function detectIframeTouchDefault() {
+                if (typeof window.__INITIAL_TOUCH_ENABLED__ === 'boolean') {
+                  return window.__INITIAL_TOUCH_ENABLED__;
+                }
+                const isStandalone =
+                  window.matchMedia('(display-mode: standalone)').matches ||
+                  window.navigator.standalone === true;
+                const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+                const isFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+                if (isFineHover && !isMobileUA && !isStandalone) return false;
+                return Boolean(isStandalone || isMobileUA || isCoarsePointer);
+              }
+              let enabled = detectIframeTouchDefault(), layoutFullscreen = false;
               const MAX_KNOB_OFFSET = 56, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_DIST = 42;
               const KEY_MAP = {
                 ArrowUp: { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
@@ -2223,7 +2244,7 @@ function bindCanvasCursorHide(canvas) {
               document.querySelectorAll('canvas').forEach(bindCanvasCursorHide);
 
               const sidebarObserver = new MutationObserver(() => {
-                syncJsDosSidebarVisibility(enabled);
+                setLayerEnabled(enabled);
               });
               sidebarObserver.observe(document.documentElement, { childList: true, subtree: true });
 
@@ -2255,6 +2276,13 @@ function bindCanvasCursorHide(canvas) {
                 try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
               }
               syncJsDosSidebarVisibility(enabled);
+
+              window.addEventListener('message', (event) => {
+                const msg = event && event.data;
+                if (msg && msg.type === 'WargusSetTouchEnabled') {
+                  setLayerEnabled(Boolean(msg.enabled));
+                }
+              });
 
               toggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -2617,12 +2645,35 @@ function bindCanvasCursorHide(canvas) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCatalogKeyboardNav, { once: true });
     else initCatalogKeyboardNav();
 
-    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => reg.update().catch(() => {})).catch((err) => console.warn('Falha ao registrar Service Worker:', err));
-      });
+    const isStandaloneApp =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    const isMobileDevice =
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 0 && window.matchMedia('(pointer: coarse)').matches);
+
+    function getDefaultTouchEnabled() {
+      const hasFinePointerOnly =
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isMobileDevice;
+      if (hasFinePointerOnly && !isStandaloneApp) return false;
+      return Boolean(isStandaloneApp || isMobileDevice);
     }
 
+    if (
+      'serviceWorker' in navigator &&
+      (isStandaloneApp || isMobileDevice) &&
+      (window.location.protocol === 'https:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1')
+    ) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => reg.update().catch(() => {}))
+          .catch((err) => console.warn('Falha ao registrar Service Worker:', err));
+      });
+    }
   </script>
 <script src="jsdos-right-click-tap.js"></script>
 </body>
