@@ -1611,7 +1611,14 @@
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
       const inGame = isEmulatorScreenActive();
       document.body.classList.toggle('app-immersive-fullscreen', isFs && inGame);
-      setTimeout(() => { fitArcadeStageToViewport(); fitEmulatorViewport1280(); }, 80);
+      setTimeout(() => {
+        fitArcadeStageToViewport();
+        fitEmulatorViewport1280();
+        const frame = document.getElementById('jsdos-warcraft-frame');
+        if (frame && frame.contentWindow) {
+          try { frame.contentWindow.postMessage({ type: 'WargusForceFitFill' }, '*'); } catch (e) {}
+        }
+      }, 80);
     }
 
     ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((ev) => {
@@ -1746,7 +1753,14 @@
         document.body.classList.toggle('wargus-layout-fullscreen', active);
         if (active) requestAndroidFullscreen();
         else exitAndroidFullscreen();
-        setTimeout(() => { fitArcadeStageToViewport(); fitEmulatorViewport1280(); }, 60);
+        setTimeout(() => {
+          fitArcadeStageToViewport();
+          fitEmulatorViewport1280();
+          const frame = document.getElementById('jsdos-warcraft-frame');
+          if (frame && frame.contentWindow) {
+            try { frame.contentWindow.postMessage({ type: 'WargusForceFitFill' }, '*'); } catch (e) {}
+          }
+        }, 60);
       }
     });
 
@@ -1929,7 +1943,11 @@
               display: flex !important;
             }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
-            canvas {
+            canvas,
+            #jsdosScreen canvas,
+            .jsdos canvas,
+            :fullscreen canvas,
+            :-webkit-full-screen canvas {
               image-rendering: pixelated;
               image-rendering: crisp-edges;
               touch-action: none !important;
@@ -1938,6 +1956,7 @@
               max-width: 100% !important;
               max-height: 100% !important;
               object-fit: fill !important;
+              aspect-ratio: auto !important;
             }
 @media (hover: hover) and (pointer: fine) {
               body.wargus-keyboard-mode #jsdosScreen,
@@ -1994,31 +2013,91 @@
               const targetEl = document.getElementById('jsdosScreen');
               let gameStartedSent = false;
 
+              let fitGuardLockDepth = 0;
+
               function forceFitAspectInJsDos() {
+                if (fitGuardLockDepth > 0) return;
+                fitGuardLockDepth += 1;
                 try {
+                  // 1. Forçar Aspect = FIT em qualquer <select> do js-dos
                   document.querySelectorAll('select').forEach((sel) => {
                     const opts = Array.from(sel.options || []);
-                    const fitOpt = opts.find((o) => /^fit$/i.test((o.value || o.textContent || '').trim()));
+                    if (!opts.length) return;
+                    const hasAspectContext = opts.some((o) =>
+                      /^(fit|contain|cover|fill|aspect|stretch|none)$/i.test((o.value || o.textContent || '').trim())
+                    );
+                    if (!hasAspectContext) return;
+                    const fitOpt =
+                      opts.find((o) => /^fit$/i.test((o.value || '').trim())) ||
+                      opts.find((o) => /^fit$/i.test((o.textContent || '').trim())) ||
+                      opts.find((o) => /fit/i.test((o.value || o.textContent || '').trim()));
                     if (fitOpt && sel.value !== fitOpt.value) {
                       sel.value = fitOpt.value;
+                      fitOpt.selected = true;
+                      sel.dispatchEvent(new Event('input', { bubbles: true }));
                       sel.dispatchEvent(new Event('change', { bubbles: true }));
                     }
                   });
-                } catch (e) {}
 
-                try {
-                  const canvases = Array.from(document.querySelectorAll('canvas'));
+                  // 2. Forçar object-fit: fill !important e 100% no <canvas> (incluindo shadow roots)
+                  const canvases = [];
+                  const collectCanvases = (root) => {
+                    if (!root || !root.querySelectorAll) return;
+                    root.querySelectorAll('canvas').forEach((c) => canvases.push(c));
+                    root.querySelectorAll('*').forEach((el) => {
+                      if (el.shadowRoot) collectCanvases(el.shadowRoot);
+                    });
+                  };
+                  collectCanvases(document);
+
                   canvases.forEach((canvas) => {
-                    if (canvas.width > 160 && canvas.height > 100) {
-                      canvas.style.setProperty('width', '100%', 'important');
-                      canvas.style.setProperty('height', '100%', 'important');
-                      canvas.style.setProperty('max-width', '100%', 'important');
-                      canvas.style.setProperty('max-height', '100%', 'important');
-                      canvas.style.setProperty('object-fit', 'fill', 'important');
-                    }
+                    const props = {
+                      'width': '100%',
+                      'height': '100%',
+                      'max-width': '100%',
+                      'max-height': '100%',
+                      'object-fit': 'fill',
+                      'aspect-ratio': 'auto'
+                    };
+                    Object.keys(props).forEach((prop) => {
+                      if (canvas.style.getPropertyValue(prop) !== props[prop] || canvas.style.getPropertyPriority(prop) !== 'important') {
+                        canvas.style.setProperty(prop, props[prop], 'important');
+                      }
+                    });
                   });
                 } catch (e) {}
+                finally {
+                  fitGuardLockDepth = Math.max(0, fitGuardLockDepth - 1);
+                }
               }
+
+              function burstForceFitAspect() {
+                forceFitAspectInJsDos();
+                requestAnimationFrame(() => {
+                  forceFitAspectInJsDos();
+                  requestAnimationFrame(forceFitAspectInJsDos);
+                });
+                setTimeout(forceFitAspectInJsDos, 120);
+                setTimeout(forceFitAspectInJsDos, 450);
+                setTimeout(forceFitAspectInJsDos, 1100);
+              }
+
+              ['resize', 'orientationchange', 'fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((ev) => {
+                window.addEventListener(ev, burstForceFitAspect);
+                document.addEventListener(ev, burstForceFitAspect);
+              });
+
+              window.addEventListener('message', (event) => {
+                const msg = event && event.data;
+                if (msg && msg.type === 'WargusForceFitFill') {
+                  burstForceFitAspect();
+                }
+              });
+
+              // Guarda contínuo para impedir que o js-dos reverta para contain/container ao maximizar/minimizar
+              setInterval(() => {
+                if (!document.hidden) forceFitAspectInJsDos();
+              }, 1200);
 
               window.__forceFitAspectInJsDos = forceFitAspectInJsDos;
 
