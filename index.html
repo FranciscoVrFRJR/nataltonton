@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-	<link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon32.ico">
-	<link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon16.ico">
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#040b1c" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -38,18 +36,17 @@
     }
 
     html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
-  overflow: hidden;
-  background-color: var(--night-top);
-  color: #f8fafc;
-  font-family: 'Montserrat', sans-serif;
-  overscroll-behavior: none;
-  -webkit-tap-highlight-color: transparent;
-}
+      margin: 0;
+      padding: 0;
+      width: calc(100% - var(--wargus-dock-left, 0px) - var(--wargus-dock-right, 0px));
+      margin-left: var(--wargus-dock-left, 0px);
+      margin-right: var(--wargus-dock-right, 0px);
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--night-top);
+      color: #f8fafc;
+      font-family: 'Montserrat', sans-serif;
+    }
 
     html.force-landscape-mobile,
     html.force-landscape-mobile body {
@@ -1371,7 +1368,19 @@
       transform: translateY(2px);
     }
 
-   
+    body.wargus-touch-off #emulatorViewport1280 {
+      --wargus-dock-left: 0px;
+      --wargus-dock-right: 0px;
+    }
+
+    body.app-immersive-fullscreen .wargus-external-dock.wargus-external-dock--left {
+      left: 0; top: 0; bottom: 0; width: 236px; border-radius: 0;
+    }
+
+    body.app-immersive-fullscreen .wargus-external-dock.wargus-external-dock--right {
+      right: 0; top: 0; bottom: 0; width: 236px; border-radius: 0;
+    }
+
     .emulator-frame-shell {
       position: relative;
       flex: 1;
@@ -1583,6 +1592,15 @@
 
   <audio id="introMusic" src="intro.mp3" preload="auto" loop></audio>
 
+  <button
+    type="button"
+    id="exitFullscreenFloatingBtn"
+    class="exit-fullscreen-floating-btn"
+    onclick="exitAndroidFullscreen()"
+    aria-label="Sair da tela cheia"
+  >
+    ✕ Sair Fullscreen
+  </button>
 
   <div class="stage-wrapper-1280" id="mainStageWrapper">
     <main id="arcadeViewport1280">
@@ -2323,11 +2341,9 @@
       <div class="emulator-frame-shell">
         <div id="dosEmulatorHost"></div>
         <div id="wallpaperSplashOverlay" class="wallpaper-splash-overlay is-hidden" aria-hidden="true">
-  	<img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
- 	 <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
- 	 <img id="splashWallpaperC" class="wallpaper-splash-slide" alt="" />
-	  <img id="splashWallpaperD" class="wallpaper-splash-slide" alt="" />
-	</div>
+          <img id="splashWallpaperA" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
+        </div>
         <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
           <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 2 minutos....</p>
         </div>
@@ -2337,43 +2353,11 @@
 
   <script>
     const WARCRAFT_GAMES = {
-  wc1: {
-    title: 'Warcraft 1: Orcs & Humans',
-    romPath: 'MEMO/PC/warcraft.jsdos',
-    dosExecutable: 'WAR.EXE',
-    type: 'dos',
-    wallpapers: [
-      'imagens/Wallpaper3.jpeg',
-      'imagens/wallpaper4.jpeg',
-      'imagens/Wallpaper13.png',
-      'imagens/Wallpaper11.png'
-    ]
-  },
-  wc2tod: {
-    title: 'Warcraft II: Tides of Darkness',
-    romPath: 'MEMO/PC/war2.jsdos',
-    dosExecutable: 'war2.exe',
-    type: 'dos',
-    wallpapers: [
-      'imagens/Wallpaper1.jpeg',
-      'imagens/wallpaper6.jpeg',
-      'imagens/wallpaper9.png',
-      'imagens/wallpaper12.png'
-    ]
-  },
-  wc2bdp: {
-    title: 'Warcraft II: Beyond the Dark Portal',
-    romPath: 'MEMO/PC/War2Beyong.jsdos',
-    dosExecutable: 'W2.EXE',
-    type: 'dos',
-    wallpapers: [
-      'imagens/Wallpaper2.jpeg',
-      'imagens/wallpaper5.jpeg',
-      'imagens/wallpaper10.png',
-      'imagens/Wallpaper8.jpeg'
-    ]
-  }
-};
+      wc1: { title: 'Warcraft 1: Orcs & Humans', romPath: 'MEMO/PC/warcraft.jsdos', dosExecutable: 'WAR.EXE', type: 'dos', wallpapers: ['imagens/Wallpaper3.jpeg', 'imagens/wallpaper4.jpeg'] },
+      wc2tod: { title: 'Warcraft II: Tides of Darkness', romPath: 'MEMO/PC/war2.jsdos', dosExecutable: 'war2.exe', type: 'dos', wallpapers: ['imagens/Wallpaper1.jpeg', 'imagens/wallpaper6.jpeg'] },
+      wc2bdp: { title: 'Warcraft II: Beyond the Dark Portal', romPath: 'MEMO/PC/War2Beyong.jsdos', dosExecutable: 'W2.EXE', type: 'dos', wallpapers: ['imagens/Wallpaper2.jpeg', 'imagens/wallpaper5.jpeg'] }
+    };
+
     let introStarted = false;
     let splashTimers = [];
     let currentGameSessionId = 0;
@@ -2382,83 +2366,55 @@
 
     function hideWallpaperSplashOnGameStart() { clearWallpaperSplash(); }
 
-function clearWallpaperSplash() {
-  splashTimers.forEach((id) => clearTimeout(id));
-  splashTimers = [];
-  if (splashCycleInterval !== null) {
-    clearInterval(splashCycleInterval);
-    splashCycleInterval = null;
-  }
-  activeSplashSessionId = 0;
-
-  const overlay = document.getElementById('wallpaperSplashOverlay');
-  const slideIds = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD'];
-  const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
-
-  if (overlay) overlay.classList.add('is-hidden');
-  slideIds.forEach((id) => {
-    const img = document.getElementById(id);
-    if (img) {
-      img.classList.remove('is-visible');
-      img.removeAttribute('src');
+    function clearWallpaperSplash() {
+      splashTimers.forEach((id) => clearTimeout(id));
+      splashTimers = [];
+      if (splashCycleInterval !== null) { clearInterval(splashCycleInterval); splashCycleInterval = null; }
+      activeSplashSessionId = 0;
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const slideA = document.getElementById('splashWallpaperA');
+      const slideB = document.getElementById('splashWallpaperB');
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+      if (overlay) overlay.classList.add('is-hidden');
+      if (slideA) { slideA.classList.remove('is-visible'); slideA.removeAttribute('src'); }
+      if (slideB) { slideB.classList.remove('is-visible'); slideB.removeAttribute('src'); }
+      if (loadingBanner) loadingBanner.classList.add('is-hidden');
     }
-  });
-  if (loadingBanner) loadingBanner.classList.add('is-hidden');
-}
 
-function startWallpaperSplash(wallpapers, sessionId) {
-  clearWallpaperSplash();
-  const expectedSessionId = Number(sessionId) || currentGameSessionId;
-  activeSplashSessionId = expectedSessionId;
+    function startWallpaperSplash(wallpapers, sessionId) {
+      clearWallpaperSplash();
+      const expectedSessionId = Number(sessionId) || currentGameSessionId;
+      activeSplashSessionId = expectedSessionId;
+      const pair = Array.isArray(wallpapers) ? wallpapers.slice(0, 2) : [];
+      const overlay = document.getElementById('wallpaperSplashOverlay');
+      const slideA = document.getElementById('splashWallpaperA');
+      const slideB = document.getElementById('splashWallpaperB');
+      const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+      if (loadingBanner) loadingBanner.classList.remove('is-hidden');
+      if (pair.length < 2 || !overlay || !slideA || !slideB) return;
 
-  const list = Array.isArray(wallpapers) ? wallpapers.filter(Boolean).slice(0, 4) : [];
-  const overlay = document.getElementById('wallpaperSplashOverlay');
-  const slides = [
-    document.getElementById('splashWallpaperA'),
-    document.getElementById('splashWallpaperB'),
-    document.getElementById('splashWallpaperC'),
-    document.getElementById('splashWallpaperD')
-  ];
-  const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
+      new Image().src = pair[0];
+      new Image().src = pair[1];
+      slideA.src = pair[0];
+      slideB.src = pair[1];
+      slideA.classList.remove('is-visible');
+      slideB.classList.remove('is-visible');
+      overlay.classList.remove('is-hidden');
 
-  if (loadingBanner) loadingBanner.classList.remove('is-hidden');
-  if (!list.length || !overlay || slides.some((s) => !s)) return;
+      let showFirst = true;
+      const applySlideState = (useFirst) => {
+        if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
+        if (useFirst) { slideA.classList.add('is-visible'); slideB.classList.remove('is-visible'); }
+        else { slideB.classList.add('is-visible'); slideA.classList.remove('is-visible'); }
+      };
 
-  list.forEach((src, idx) => {
-    const pre = new Image();
-    pre.src = src;
-    slides[idx].src = src;
-    slides[idx].classList.remove('is-visible');
-  });
-
-  // Esconde elementos extras caso algum jogo tenha menos de 4 imagens
-  for (let i = list.length; i < slides.length; i++) {
-    slides[i].removeAttribute('src');
-  }
-
-  overlay.classList.remove('is-hidden');
-
-  let activeIndex = 0;
-  const applySlideState = (indexToShow) => {
-    if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
-    slides.forEach((img, idx) => {
-      img.classList.toggle('is-visible', idx === indexToShow);
-    });
-  };
-
-  splashTimers.push(setTimeout(() => applySlideState(0), 50));
-
-  if (list.length > 1) {
-    splashCycleInterval = setInterval(() => {
-      if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) {
-        clearWallpaperSplash();
-        return;
-      }
-      activeIndex = (activeIndex + 1) % list.length;
-      applySlideState(activeIndex);
-    }, 8000);
-  }
-}
+      splashTimers.push(setTimeout(() => applySlideState(true), 50));
+      splashCycleInterval = setInterval(() => {
+        if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) { clearWallpaperSplash(); return; }
+        showFirst = !showFirst;
+        applySlideState(showFirst);
+      }, 8000);
+    }
 
     function requestAndroidFullscreen() {
       const root = document.documentElement;
@@ -2659,7 +2615,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
               --wargus-matrix-btn-w: 88px;
               --wargus-matrix-btn-h: 68px;
               position: relative;
-              flex: 0 0 0px;
+              flex: 0 0 232px;
               width: 232px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
@@ -2689,7 +2645,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
 
             #wargusRightTouchLayer {
               position: relative;
-              width: 150px;
+              width: 232px;
               height: 100%;
               background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-left: 2px solid rgba(251, 191, 36, 0.45);
@@ -2756,26 +2712,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
             }
             .wargus-altc-btn:active, .wargus-altc-btn.is-pressed { opacity: 0.98; transform: scale(0.94); }
 
-            #jsdosScreen {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-  background: #000;
-  overflow: hidden;
-  touch-action: none !important;
-}
-
-#jsdosScreen canvas {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain; /* use 'fill' só se quiser esticar e aceitar distorção */
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  touch-action: none !important;
-}
-
-
+            #jsdosScreen { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; background: #000; overflow: hidden; touch-action: none !important; }
             .jsdos, .wh-full, #jsdosScreen > div { width: 100% !important; height: 100% !important; }
             canvas { image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none !important; }
             .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 8px; }
@@ -2812,7 +2749,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
             </div>
           </div>
           <div class="wargus-bottom-bar">
-            <button type="button" id="wargusTouchToggle">Toque: ON</button>
+            <button type="button" id="wargusTouchToggle">Touch Wargus: ON</button>
             <button type="button" id="wargusFullscreenBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
           </div>
           <script>
@@ -3017,7 +2954,7 @@ function startWallpaperSplash(wallpapers, sessionId) {
                 enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
-                toggleBtn.textContent = enabled ? 'Toque: ON' : 'Toque: OFF (Teclado)';
+                toggleBtn.textContent = enabled ? 'Touch Wargus: ON' : 'Touch Wargus: OFF (Teclado)';
                 try { window.parent.postMessage({ type: 'WargusTouchState', enabled: enabled }, '*'); } catch (e) {}
               }
 
