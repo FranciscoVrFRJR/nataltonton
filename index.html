@@ -210,7 +210,6 @@
       transition: none !important;
     }
 
-    /* Mantem intacto o slide/efeito do wallpaper splash durante o carregamento */
     body.game-running #wallpaperSplashOverlay,
     body.game-running #wallpaperSplashOverlay .wallpaper-splash-slide {
       animation: revert !important;
@@ -2309,18 +2308,80 @@
             .wargus-pad-btn:active, .wargus-pad-btn.is-pressed { opacity: 0.92; transform: scale(0.95); }
             .wargus-btn-green { background: rgba(74, 222, 128, 0.48); border-color: rgba(187, 247, 208, 0.75); color: #052e16; text-shadow: none; }
             .wargus-btn-orange { background: rgba(249, 115, 22, 0.52); border-color: rgba(254, 215, 170, 0.78); color: #fff7ed; }
-            #wargusAnalogBase { position: relative; width: 186px; height: 186px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
-            #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin-left: -34px; margin-top: -34px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
-            #wargusAnalogBase.is-right-locked {
-              background: radial-gradient(circle at center, rgba(168, 85, 247, 0.28) 0%, rgba(126, 34, 206, 0.48) 66%, rgba(59, 7, 100, 0.64) 100%);
-              border-color: rgba(216, 180, 254, 0.88);
-              box-shadow: 0 0 18px rgba(168, 85, 247, 0.48);
+
+            /* Touch Vermelho = Botão ESQUERDO do mouse */
+            #wargusAnalogBase {
+              position: relative;
+              width: 186px;
+              height: 186px;
+              border-radius: 50%;
+              background: radial-gradient(circle at center, rgba(239, 68, 68, 0.34) 0%, rgba(185, 28, 28, 0.52) 66%, rgba(127, 29, 29, 0.72) 100%);
+              border: 2.5px solid rgba(254, 202, 202, 0.78);
+              box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+              flex-shrink: 0;
+              cursor: pointer;
             }
-            #wargusAnalogBase.is-right-locked #wargusAnalogKnob {
-              background: radial-gradient(circle at 35% 32%, rgba(233, 213, 255, 0.78) 0%, rgba(147, 51, 234, 0.74) 65%, rgba(88, 28, 135, 0.86) 100%);
-              border-color: rgba(243, 232, 255, 0.9);
+            #wargusAnalogBase.is-left-active {
+              background: radial-gradient(circle at center, rgba(254, 202, 202, 0.55) 0%, rgba(220, 38, 38, 0.75) 66%, rgba(127, 29, 29, 0.88) 100%);
+              border-color: #ffffff;
+              box-shadow: 0 0 24px rgba(248, 113, 113, 0.85);
             }
+            #wargusAnalogKnob {
+              position: absolute;
+              left: 50%;
+              top: 50%;
+              width: 74px;
+              height: 74px;
+              margin-left: -37px;
+              margin-top: -37px;
+              border-radius: 50%;
+              background: radial-gradient(circle at 35% 32%, rgba(254, 202, 202, 0.82) 0%, rgba(220, 38, 38, 0.78) 62%, rgba(127, 29, 29, 0.92) 100%);
+              border: 2px solid rgba(255, 255, 255, 0.78);
+              pointer-events: none;
+              transform: translate3d(0px, 0px, 0px);
+              transition: transform 0.08s ease-out;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: #ffffff;
+              font-family: 'Montserrat', sans-serif;
+              font-weight: 900;
+              font-size: 13px;
+              letter-spacing: 0.4px;
+              text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+            }
+            #wargusAnalogKnob::after { content: 'LMB'; }
             #wargusTouchLayer.is-active #wargusAnalogKnob { transition: none; }
+
+            /* Touch Lilás = Botão DIREITO do mouse */
+            #wargusLilacRightTouch {
+              position: relative;
+              width: 96px;
+              height: 96px;
+              border-radius: 22px;
+              background: radial-gradient(circle at 35% 30%, rgba(216, 180, 254, 0.56) 0%, rgba(147, 51, 234, 0.68) 65%, rgba(88, 28, 135, 0.86) 100%);
+              border: 2.5px solid rgba(233, 213, 255, 0.9);
+              box-shadow: 0 0 18px rgba(168, 85, 247, 0.48);
+              color: #faf5ff;
+              font-family: 'Montserrat', sans-serif;
+              font-weight: 900;
+              font-size: 13px;
+              letter-spacing: 0.4px;
+              text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              touch-action: none;
+              flex-shrink: 0;
+              transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+            }
+            #wargusLilacRightTouch.is-right-active {
+              transform: scale(0.94);
+              background: radial-gradient(circle at 35% 30%, rgba(243, 232, 255, 0.85) 0%, rgba(168, 85, 247, 0.9) 65%, rgba(59, 7, 100, 0.96) 100%);
+              border-color: #ffffff;
+              box-shadow: 0 0 26px rgba(216, 180, 254, 0.92);
+            }
 
             #wargusRightTouchLayer {
               position: relative;
@@ -2329,9 +2390,11 @@
               background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-left: 2px solid rgba(251, 191, 36, 0.45);
               display: flex;
+              flex-direction: column;
               align-items: center;
-              justify-content: flex-start;
+              justify-content: space-between;
               padding: 14px 10px 52px;
+              gap: 12px;
               touch-action: none;
               opacity: 0.94;
               transition: opacity 0.15s ease, border-color 0.15s ease;
@@ -2413,7 +2476,7 @@
         </head>
         <body>
           <div id="wargusLayoutRow">
-            <div id="wargusTouchLayer" aria-label="Analógico Touch Wargus">
+            <div id="wargusTouchLayer" aria-label="Touch Vermelho Botão Esquerdo">
               <div id="wargusPadsCluster">
                 <div class="wargus-pad-top-row">
                   <div class="wargus-pad-matrix">
@@ -2426,7 +2489,7 @@
                   </div>
                 </div>
               </div>
-              <div id="wargusAnalogBase"><div id="wargusAnalogKnob" aria-hidden="true"></div></div>
+              <div id="wargusAnalogBase" aria-label="Touch Vermelho - Botão Esquerdo"><div id="wargusAnalogKnob" aria-hidden="true"></div></div>
             </div>
             <div id="jsdosScreen" class="jsdos wh-full" data-lang="en" data-url="${absoluteBundleUrl}" data-config=""></div>
             <div id="wargusRightTouchLayer" aria-label="Atalhos Touch Wargus Direito">
@@ -2436,6 +2499,7 @@
                 <button type="button" id="wargusAltCBtn" class="wargus-altc-btn" aria-label="Atalho Alt+C">Alt+C</button>
                 <button type="button" id="wargusAttackBtn" class="wargus-attack-btn" aria-label="Atacar (Tecla A)">⚔️</button>
               </div>
+              <button type="button" id="wargusLilacRightTouch" aria-label="Touch Lilás - Botão Direito">RMB</button>
             </div>
           </div>
           <div class="wargus-bottom-bar">
@@ -2471,10 +2535,19 @@
                       url: bundleUrl,
                       autoStart: true,
                       onEvent: function (event) {
-                        if (event === 'ci-ready') { try { if (res && res.ci) window.ci = res.ci; } catch (e) {} try { window.focus(); } catch (e) {} setTimeout(notifyGameStarted, 600); }
+                        if (event === 'ci-ready') {
+                          try { if (res && res.ci) window.ci = res.ci; window.dosInstance = res; } catch (e) {}
+                          try { window.focus(); } catch (e) {}
+                          setTimeout(notifyGameStarted, 600);
+                        }
                       }
                     });
-                    if (res && typeof res.then === 'function') res.then(() => setTimeout(notifyGameStarted, 600)).catch((err) => console.error('js-dos erro:', err));
+                    if (res && typeof res.then === 'function') {
+                      res.then((inst) => {
+                        try { if (inst && inst.ci) window.ci = inst.ci; window.dosInstance = inst; } catch (e) {}
+                        setTimeout(notifyGameStarted, 600);
+                      }).catch((err) => console.error('js-dos erro:', err));
+                    }
                   } catch (err) { console.error('js-dos falha:', err); }
                 }
               }
@@ -2486,11 +2559,12 @@
             (function () {
               const layer = document.getElementById('wargusTouchLayer');
               const rightLayer = document.getElementById('wargusRightTouchLayer');
-              const analogBase = document.getElementById('wargusAnalogBase');
+              const redLeftTouch = document.getElementById('wargusAnalogBase');
+              const lilacRightTouch = document.getElementById('wargusLilacRightTouch');
               const knob = document.getElementById('wargusAnalogKnob');
               const toggleBtn = document.getElementById('wargusTouchToggle');
               const fsBtn = document.getElementById('wargusFullscreenBtn');
-              if (!layer || !analogBase || !knob || !toggleBtn) return;
+              if (!layer || !redLeftTouch || !lilacRightTouch || !knob || !toggleBtn) return;
 
               function syncMatrixButtonSizes() {
                 const sampleBtn = document.querySelector('#wargusTouchLayer .wargus-pad-matrix .wargus-pad-btn');
@@ -2514,140 +2588,32 @@
                 if (matrixEl) new ResizeObserver(syncMatrixButtonSizes).observe(matrixEl);
               }
 
-              let enabled = true, layoutFullscreen = false, rightClickLocked = false;
-              const MAX_KNOB_OFFSET = 56, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_MS = 800, DOUBLE_TAP_MAX_DIST = 42;
-              const KEY_M = { key: 'm', code: 'KeyM', keyCode: 77 };
-              const KEY_MAP = {
-                ArrowUp: { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
-                ArrowDown: { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40 },
-                ArrowLeft: { key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37 },
-                ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
-              };
-              let activeKeys = new Set(), primaryTouch = null, twoFingerDown = false, twoFingerStartTime = 0, twoFingerMoved = false, rightClickFired = false;
-              let lastLayerTapTime = 0, lastLayerTapX = 0, lastLayerTapY = 0, lastToggleTapTime = 0, lastGameTapTime = 0, lastGameTapX = 0, lastGameTapY = 0;
+              let enabled = true;
+              let layoutFullscreen = false;
+              let lastToggleTapTime = 0;
+
+              let leftMouseDown = false;
+              let rightMouseDown = false;
+              let leftHoldTimer = null;
+              let rightHoldTimer = null;
+              let lastMousePos = { x: 0, y: 0 };
 
               const CONTROL_KEYS = {
                 ShiftLeft:   { key: 'Shift',   code: 'ShiftLeft',   keyCode: 16 },
-                ControlLeft: { key: 'Control', code: 'ControlLeft', keyCode: 17 },
                 AltLeft:     { key: 'Alt',     code: 'AltLeft',     keyCode: 18 },
                 F2:          { key: 'F2',      code: 'F2',          keyCode: 113 },
                 F3:          { key: 'F3',      code: 'F3',          keyCode: 114 },
                 F4:          { key: 'F4',      code: 'F4',          keyCode: 115 },
-                Digit1: { key: '1', code: 'Digit1', keyCode: 49 },
-                Digit2: { key: '2', code: 'Digit2', keyCode: 50 },
-                Digit3: { key: '3', code: 'Digit3', keyCode: 51 },
-                KeyA: { key: 'a', code: 'KeyA', keyCode: 65 },
-                KeyC: { key: 'c', code: 'KeyC', keyCode: 67 },
-                Equal: { key: '+', code: 'Equal', keyCode: 187 },
-                Minus: { key: '-', code: 'Minus', keyCode: 189 }
+                KeyA:        { key: 'a',       code: 'KeyA',        keyCode: 65 },
+                KeyC:        { key: 'c',       code: 'KeyC',        keyCode: 67 },
+                Equal:       { key: '+',       code: 'Equal',       keyCode: 187 },
+                Minus:       { key: '-',       code: 'Minus',       keyCode: 189 }
               };
-              function dispatchRawKey(spec, isDown, extra = {}) {
-                if (!spec) return;
-                const t = getCanvasTarget();
-                if (isDown && t && typeof t.focus === 'function') {
-                  try { t.focus({ preventScroll: true }); } catch (e) {}
-                }
-                const evInit = {
-                  key: spec.key,
-                  code: spec.code,
-                  keyCode: spec.keyCode,
-                  which: spec.keyCode,
-                  shiftKey: Boolean(extra.shiftKey),
-                  altKey: Boolean(extra.altKey),
-                  bubbles: true,
-                  cancelable: true
-                };
-                const type = isDown ? 'keydown' : 'keyup';
-                window.dispatchEvent(new KeyboardEvent(type, evInit));
-                document.dispatchEvent(new KeyboardEvent(type, evInit));
-                if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
+
+              function getCanvasTarget() {
+                const c = Array.from(document.querySelectorAll('canvas'));
+                return c.find(x => x.width > 160 && x.height > 100) || c[0] || document.body;
               }
-              function triggerShiftFKey(fkeyName) {
-                const fSpec = CONTROL_KEYS[fkeyName];
-                if (!fSpec) return;
-                dispatchRawKey(CONTROL_KEYS.ShiftLeft, true, { shiftKey: true });
-                setTimeout(() => dispatchRawKey(fSpec, true, { shiftKey: true }), 20);
-                setTimeout(() => {
-                  dispatchRawKey(fSpec, false, { shiftKey: false });
-                  dispatchRawKey(CONTROL_KEYS.ShiftLeft, false, { shiftKey: false });
-                }, 110);
-              }
-              function triggerAltC() {
-                dispatchRawKey(CONTROL_KEYS.AltLeft, true, { altKey: true });
-                setTimeout(() => dispatchRawKey(CONTROL_KEYS.KeyC, true, { altKey: true }), 20);
-                setTimeout(() => {
-                  dispatchRawKey(CONTROL_KEYS.KeyC, false, { altKey: false });
-                  dispatchRawKey(CONTROL_KEYS.AltLeft, false, { altKey: false });
-                }, 110);
-              }
-              function triggerSingleKey(codeName) {
-                const spec = CONTROL_KEYS[codeName];
-                if (!spec) return;
-                dispatchRawKey(spec, true);
-                setTimeout(() => dispatchRawKey(spec, false), 75);
-              }
-              function isInsideCustomPad(target) {
-                if (!target) return false;
-                if (fsBtn && (target === fsBtn || fsBtn.contains(target))) return true;
-                if (toggleBtn && (target === toggleBtn || toggleBtn.contains(target))) return true;
-                const cluster = document.getElementById('wargusPadsCluster');
-                if (cluster && (target === cluster || cluster.contains(target))) return true;
-                return Boolean(rightLayer && (target === rightLayer || rightLayer.contains(target)));
-              }
-              function isInsideFullscreenBtn(target) { return isInsideCustomPad(target); }
-              function getCanvasTarget() { const c = Array.from(document.querySelectorAll('canvas')); return c.find(x => x.width > 160 && x.height > 100) || c[0] || document.body; }
-              function setKnobOffset(dx, dy) {
-                const dist = Math.hypot(dx, dy);
-                if (dist > MAX_KNOB_OFFSET && dist > 0) { dx *= MAX_KNOB_OFFSET / dist; dy *= MAX_KNOB_OFFSET / dist; }
-                knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
-              }
-              function resetKnob() { layer.classList.remove('is-active'); knob.style.transform = 'translate3d(0, 0, 0)'; }
-              function setRightClickLocked(locked, clientX, clientY) {
-                const nextLocked = Boolean(locked);
-                if (nextLocked === rightClickLocked) return;
-                rightClickLocked = nextLocked;
-                analogBase.classList.toggle('is-right-locked', rightClickLocked);
-                analogBase.setAttribute('aria-pressed', rightClickLocked ? 'true' : 'false');
-                if (rightClickLocked) {
-                  clearPanKeys();
-                  resetKnob();
-                  primaryTouch = null;
-                  const rect = analogBase.getBoundingClientRect();
-                  dispatchRightMouseDown(
-                    typeof clientX === 'number' ? clientX : rect.left + rect.width / 2,
-                    typeof clientY === 'number' ? clientY : rect.top + rect.height / 2
-                  );
-                } else {
-                  dispatchRightMouseUp(clientX, clientY);
-                }
-              }
-              function sendKey(name, isDown) {
-                const spec = KEY_MAP[name];
-                if (!spec || (isDown && activeKeys.has(name)) || (!isDown && !activeKeys.has(name))) return;
-                if (isDown) activeKeys.add(name); else activeKeys.delete(name);
-                const evInit = { key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode, bubbles: true, cancelable: true };
-                const type = isDown ? 'keydown' : 'keyup';
-                window.dispatchEvent(new KeyboardEvent(type, evInit));
-                document.dispatchEvent(new KeyboardEvent(type, evInit));
-                const t = getCanvasTarget();
-                if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
-              }
-              function clearPanKeys() { ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].forEach(k => sendKey(k, false)); }
-              function sendKeyM(clientX, clientY) { setRightClickLocked(!rightClickLocked, clientX, clientY); return;
-                const evInit = { key: KEY_M.key, code: KEY_M.code, keyCode: KEY_M.keyCode, which: KEY_M.keyCode, bubbles: true, cancelable: true };
-                const t = getCanvasTarget();
-                window.dispatchEvent(new KeyboardEvent('keydown', evInit));
-                document.dispatchEvent(new KeyboardEvent('keydown', evInit));
-                if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent('keydown', evInit));
-                setTimeout(() => {
-                  window.dispatchEvent(new KeyboardEvent('keyup', evInit));
-                  document.dispatchEvent(new KeyboardEvent('keyup', evInit));
-                  if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent('keyup', evInit));
-                }, 55);
-              }
-              let rightMouseHeldDown = false;
-              let lastRightMousePos = { x: 0, y: 0 };
-              let rightMouseHoldTimer = null;
 
               function getDosCi() {
                 try {
@@ -2674,6 +2640,17 @@
                 return false;
               }
 
+              function clampCanvasCoords(clientX, clientY) {
+                const t = getCanvasTarget();
+                const rect = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+                if (!rect) return { target: t, x: clientX || 0, y: clientY || 0 };
+                const fallbackX = lastMousePos.x || (rect.left + rect.width / 2);
+                const fallbackY = lastMousePos.y || (rect.top + rect.height / 2);
+                const x = Math.min(rect.right - 2, Math.max(rect.left + 2, typeof clientX === 'number' && clientX > 0 ? clientX : fallbackX));
+                const y = Math.min(rect.bottom - 2, Math.max(rect.top + 2, typeof clientY === 'number' && clientY > 0 ? clientY : fallbackY));
+                return { target: t, x, y };
+              }
+
               function dispatchPointerAndMouse(target, type, init) {
                 if (!target || !target.dispatchEvent) return;
                 try { target.dispatchEvent(new MouseEvent(type, init)); } catch (e) {}
@@ -2681,7 +2658,7 @@
                   if (typeof PointerEvent === 'function') {
                     target.dispatchEvent(new PointerEvent(type.replace('mouse', 'pointer'), {
                       ...init,
-                      pointerId: 1,
+                      pointerId: init.button === 2 ? 2 : 1,
                       pointerType: 'mouse',
                       isPrimary: true
                     }));
@@ -2689,70 +2666,104 @@
                 } catch (e) {}
               }
 
-              function dispatchRightMouseDown(clientX, clientY) {
-                const t = getCanvasTarget();
-                const rect = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const cx = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX || (rect.left + rect.width / 2))) : (clientX || 0);
-                const cy = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY || (rect.top + rect.height / 2))) : (clientY || 0);
-                lastRightMousePos = { x: cx, y: cy };
-                rightMouseHeldDown = true;
+              function setMouseButtonState(isRight, isDown, clientX, clientY) {
+                const { target, x, y } = clampCanvasCoords(clientX, clientY);
+                lastMousePos = { x, y };
 
-                sendDosMouseButton(true, true);
-
-                const evInit = { clientX: cx, clientY: cy, button: 2, buttons: 2, which: 3, bubbles: true, cancelable: true, view: window, composed: true };
-                dispatchPointerAndMouse(t, 'mousemove', evInit);
-                dispatchPointerAndMouse(t, 'mousedown', evInit);
-                dispatchPointerAndMouse(window, 'mousedown', evInit);
-
-                if (rightMouseHoldTimer) clearInterval(rightMouseHoldTimer);
-                rightMouseHoldTimer = setInterval(() => {
-                  if (!rightClickLocked || !rightMouseHeldDown) {
-                    clearInterval(rightMouseHoldTimer);
-                    rightMouseHoldTimer = null;
-                    return;
+                if (isRight) {
+                  rightMouseDown = Boolean(isDown);
+                  lilacRightTouch.classList.toggle('is-right-active', rightMouseDown);
+                  if (rightHoldTimer) { clearInterval(rightHoldTimer); rightHoldTimer = null; }
+                  if (rightMouseDown) {
+                    sendDosMouseButton(true, true);
+                    rightHoldTimer = setInterval(() => {
+                      if (!rightMouseDown) { clearInterval(rightHoldTimer); rightHoldTimer = null; return; }
+                      sendDosMouseButton(true, true);
+                    }, 300);
+                  } else {
+                    sendDosMouseButton(true, false);
                   }
-                  sendDosMouseButton(true, true);
-                }, 400);
+                } else {
+                  leftMouseDown = Boolean(isDown);
+                  redLeftTouch.classList.toggle('is-left-active', leftMouseDown);
+                  layer.classList.toggle('is-active', leftMouseDown);
+                  if (leftHoldTimer) { clearInterval(leftHoldTimer); leftHoldTimer = null; }
+                  if (leftMouseDown) {
+                    sendDosMouseButton(false, true);
+                    leftHoldTimer = setInterval(() => {
+                      if (!leftMouseDown) { clearInterval(leftHoldTimer); leftHoldTimer = null; return; }
+                      sendDosMouseButton(false, true);
+                    }, 300);
+                  } else {
+                    sendDosMouseButton(false, false);
+                  }
+                }
+
+                const button = isRight ? 2 : 0;
+                const buttons = (leftMouseDown ? 1 : 0) | (rightMouseDown ? 2 : 0);
+                const which = isRight ? 3 : 1;
+                const evInit = { clientX: x, clientY: y, button, buttons, which, bubbles: true, cancelable: true, view: window, composed: true };
+
+                if (isDown) {
+                  dispatchPointerAndMouse(target, 'mousemove', { ...evInit, buttons: isRight ? 2 : 1 });
+                  dispatchPointerAndMouse(target, 'mousedown', evInit);
+                  dispatchPointerAndMouse(window, 'mousedown', evInit);
+                } else {
+                  dispatchPointerAndMouse(target, 'mouseup', evInit);
+                  dispatchPointerAndMouse(window, 'mouseup', evInit);
+                  dispatchPointerAndMouse(target, isRight ? 'contextmenu' : 'click', { ...evInit, buttons: 0 });
+                }
               }
 
-              function dispatchRightMouseUp(clientX, clientY) {
-                if (rightMouseHoldTimer) {
-                  clearInterval(rightMouseHoldTimer);
-                  rightMouseHoldTimer = null;
-                }
+              function dispatchRawKey(spec, isDown, extra = {}) {
+                if (!spec) return;
                 const t = getCanvasTarget();
-                const rect = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const rawX = typeof clientX === 'number' ? clientX : lastRightMousePos.x;
-                const rawY = typeof clientY === 'number' ? clientY : lastRightMousePos.y;
-                const cx = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, rawX)) : rawX;
-                const cy = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, rawY)) : rawY;
-                rightMouseHeldDown = false;
-
-                sendDosMouseButton(true, false);
-
-                const evInit = { clientX: cx, clientY: cy, button: 2, buttons: 0, which: 3, bubbles: true, cancelable: true, view: window, composed: true };
-                dispatchPointerAndMouse(t, 'mouseup', evInit);
-                dispatchPointerAndMouse(window, 'mouseup', evInit);
-                dispatchPointerAndMouse(t, 'contextmenu', evInit);
+                if (isDown && t && typeof t.focus === 'function') {
+                  try { t.focus({ preventScroll: true }); } catch (e) {}
+                }
+                const evInit = {
+                  key: spec.key,
+                  code: spec.code,
+                  keyCode: spec.keyCode,
+                  which: spec.keyCode,
+                  shiftKey: Boolean(extra.shiftKey),
+                  altKey: Boolean(extra.altKey),
+                  bubbles: true,
+                  cancelable: true
+                };
+                const type = isDown ? 'keydown' : 'keyup';
+                window.dispatchEvent(new KeyboardEvent(type, evInit));
+                document.dispatchEvent(new KeyboardEvent(type, evInit));
+                if (t && t.dispatchEvent) t.dispatchEvent(new KeyboardEvent(type, evInit));
               }
 
-              function sendMouseButton(clientX, clientY, button, isRight) {
-                const t = getCanvasTarget();
-                if (!t || !t.dispatchEvent) return;
-                const rect = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
-                const clampedX = rect ? Math.min(rect.right - 2, Math.max(rect.left + 2, clientX)) : clientX;
-                const clampedY = rect ? Math.min(rect.bottom - 2, Math.max(rect.top + 2, clientY)) : clientY;
-                if (sendDosMouseButton(isRight, true)) {
-                  setTimeout(() => sendDosMouseButton(isRight, false), 45);
-                }
-                const common = { clientX: clampedX, clientY: clampedY, button, buttons: isRight ? 2 : 1, which: isRight ? 3 : 1, bubbles: true, cancelable: true, view: window, composed: true };
-                dispatchPointerAndMouse(t, 'mousemove', { ...common, buttons: 0 });
-                dispatchPointerAndMouse(t, 'mousedown', common);
+              function triggerShiftFKey(fkeyName) {
+                const fSpec = CONTROL_KEYS[fkeyName];
+                if (!fSpec) return;
+                dispatchRawKey(CONTROL_KEYS.ShiftLeft, true, { shiftKey: true });
+                setTimeout(() => dispatchRawKey(fSpec, true, { shiftKey: true }), 20);
                 setTimeout(() => {
-                  dispatchPointerAndMouse(t, 'mouseup', { ...common, buttons: 0 });
-                  dispatchPointerAndMouse(t, isRight ? 'contextmenu' : 'click', { ...common, buttons: 0 });
-                }, 35);
+                  dispatchRawKey(fSpec, false, { shiftKey: false });
+                  dispatchRawKey(CONTROL_KEYS.ShiftLeft, false, { shiftKey: false });
+                }, 110);
               }
+
+              function triggerAltC() {
+                dispatchRawKey(CONTROL_KEYS.AltLeft, true, { altKey: true });
+                setTimeout(() => dispatchRawKey(CONTROL_KEYS.KeyC, true, { altKey: true }), 20);
+                setTimeout(() => {
+                  dispatchRawKey(CONTROL_KEYS.KeyC, false, { altKey: false });
+                  dispatchRawKey(CONTROL_KEYS.AltLeft, false, { altKey: false });
+                }, 110);
+              }
+
+              function triggerSingleKey(codeName) {
+                const spec = CONTROL_KEYS[codeName];
+                if (!spec) return;
+                dispatchRawKey(spec, true);
+                setTimeout(() => dispatchRawKey(spec, false), 75);
+              }
+
               function syncJsDosSidebarVisibility(isTouchMode) {
                 document.body.classList.toggle('wargus-touch-mode', Boolean(isTouchMode));
                 document.body.classList.toggle('wargus-keyboard-mode', !isTouchMode);
@@ -2777,7 +2788,10 @@
               sidebarObserver.observe(document.documentElement, { childList: true, subtree: true });
 
               function setLayerEnabled(state) {
-                enabled = state; clearPanKeys(); resetKnob(); lastLayerTapTime = 0;
+                enabled = state;
+                setMouseButtonState(false, false);
+                setMouseButtonState(true, false);
+                knob.style.transform = 'translate3d(0, 0, 0)';
                 layer.classList.toggle('is-disabled', !enabled);
                 if (rightLayer) rightLayer.classList.toggle('is-disabled', !enabled);
                 toggleBtn.textContent = enabled ? 'Toque: ON (Mobile)' : 'Toque: OFF (Teclado)';
@@ -2789,30 +2803,15 @@
               toggleBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const now = performance.now();
-                if (lastToggleTapTime > 0 && (now - lastToggleTapTime) <= DOUBLE_TAP_MAX_MS) { lastToggleTapTime = 0; sendKeyM(); return; }
-                lastToggleTapTime = now; setLayerEnabled(!enabled);
+                if (lastToggleTapTime > 0 && (now - lastToggleTapTime) <= 800) {
+                  lastToggleTapTime = 0;
+                  setMouseButtonState(true, true);
+                  setTimeout(() => setMouseButtonState(true, false), 60);
+                  return;
+                }
+                lastToggleTapTime = now;
+                setLayerEnabled(!enabled);
               });
-              toggleBtn.addEventListener('dblclick', (e) => { e.preventDefault(); e.stopPropagation(); lastToggleTapTime = 0; sendKeyM(); });
-
-              const gameScreenEl = document.getElementById('jsdosScreen');
-              if (gameScreenEl) {
-                const releaseOnScreenTouch = (e) => {
-                  if (!enabled || !rightClickLocked) return;
-                  const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
-                  setRightClickLocked(false, t ? t.clientX : undefined, t ? t.clientY : undefined);
-                };
-                gameScreenEl.addEventListener('touchstart', releaseOnScreenTouch, { passive: true });
-                gameScreenEl.addEventListener('pointerdown', (e) => {
-                  if (!enabled || !rightClickLocked) return;
-                  setRightClickLocked(false, e.clientX, e.clientY);
-                }, true);
-                gameScreenEl.addEventListener('touchend', (e) => {
-                  if (!enabled || e.touches.length > 0) return;
-                  const t = e.changedTouches && e.changedTouches[0];
-                  if (!t) return;
-                  lastGameTapTime = 0;
-                }, { passive: true });
-              }
 
               if (fsBtn) {
                 const toggleWargusFullscreen = (e) => {
@@ -2826,11 +2825,11 @@
                 fsBtn.addEventListener('touchend', toggleWargusFullscreen, { passive: false });
                 fsBtn.addEventListener('click', toggleWargusFullscreen);
               }
+
               document.querySelectorAll('[data-shift-fkey]').forEach((btn) => {
                 const fkeyName = btn.getAttribute('data-shift-fkey');
                 const press = (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
+                  e.preventDefault(); e.stopPropagation();
                   btn.classList.add('is-pressed');
                   triggerShiftFKey(fkeyName);
                   setTimeout(() => btn.classList.remove('is-pressed'), 120);
@@ -2842,8 +2841,7 @@
               document.querySelectorAll('[data-fkey]').forEach((btn) => {
                 const codeName = btn.getAttribute('data-fkey');
                 const press = (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
+                  e.preventDefault(); e.stopPropagation();
                   btn.classList.add('is-pressed');
                   triggerSingleKey(codeName);
                   setTimeout(() => btn.classList.remove('is-pressed'), 120);
@@ -2851,138 +2849,111 @@
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
+
               document.querySelectorAll('[data-zoom-key]').forEach((btn) => {
                 const codeName = btn.getAttribute('data-zoom-key') === 'plus' ? 'Equal' : 'Minus';
                 const press = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey(codeName); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', press, { passive: false });
                 btn.addEventListener('click', press);
               });
+
               document.querySelectorAll('#wargusAttackBtn, .wargus-attack-btn').forEach((btn) => {
                 const pressAttack = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerSingleKey('KeyA'); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', pressAttack, { passive: false });
                 btn.addEventListener('click', pressAttack);
               });
+
               document.querySelectorAll('#wargusAltCBtn, .wargus-altc-btn').forEach((btn) => {
                 const pressAltC = (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.add('is-pressed'); triggerAltC(); setTimeout(() => btn.classList.remove('is-pressed'), 120); };
                 btn.addEventListener('touchstart', pressAltC, { passive: false });
                 btn.addEventListener('click', pressAltC);
               });
 
-              new MutationObserver(() => {
-                if (document.querySelector('.dosbox-menu, .jsdos-menu, [class*="menu-open"], [class*="drawer"]') && enabled) setLayerEnabled(false);
-              }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
-
-              let lastAnalogTapTime = 0;
-              analogBase.addEventListener('touchstart', (e) => {
+              // Touch Vermelho -> Botão ESQUERDO do mouse (segurar, arrastar knob visual, soltar)
+              const rectRedCenter = () => {
+                const r = redLeftTouch.getBoundingClientRect();
+                return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+              };
+              const onRedDown = (e) => {
                 if (!enabled) return;
-                e.preventDefault();
-                e.stopPropagation();
-                const now = performance.now();
-                if (lastAnalogTapTime > 0 && (now - lastAnalogTapTime) <= 420) {
-                  lastAnalogTapTime = 0;
-                  lastLayerTapTime = 0;
-                  setRightClickLocked(!rightClickLocked);
-                  return;
-                }
-                lastAnalogTapTime = now;
-              }, { passive: false });
+                e.preventDefault(); e.stopPropagation();
+                const t = (e.touches && e.touches[0]) || e;
+                const { cx, cy } = rectRedCenter();
+                const dx = Math.max(-44, Math.min(44, (t.clientX || cx) - cx));
+                const dy = Math.max(-44, Math.min(44, (t.clientY || cy) - cy));
+                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+                setMouseButtonState(false, true, t.clientX, t.clientY);
+              };
+              const onRedMove = (e) => {
+                if (!enabled || !leftMouseDown) return;
+                e.preventDefault(); e.stopPropagation();
+                const t = (e.touches && e.touches[0]) || e;
+                const { cx, cy } = rectRedCenter();
+                const dx = Math.max(-44, Math.min(44, (t.clientX || cx) - cx));
+                const dy = Math.max(-44, Math.min(44, (t.clientY || cy) - cy));
+                knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+                const { target, x, y } = clampCanvasCoords(t.clientX, t.clientY);
+                lastMousePos = { x, y };
+                sendDosMouseButton(false, true);
+                dispatchPointerAndMouse(target, 'mousemove', { clientX: x, clientY: y, button: 0, buttons: (leftMouseDown ? 1 : 0) | (rightMouseDown ? 2 : 0), which: 1, bubbles: true, cancelable: true, view: window, composed: true });
+              };
+              const onRedUp = (e) => {
+                if (!enabled) return;
+                e.preventDefault(); e.stopPropagation();
+                const t = (e.changedTouches && e.changedTouches[0]) || e;
+                knob.style.transform = 'translate3d(0px, 0px, 0px)';
+                setMouseButtonState(false, false, t && t.clientX, t && t.clientY);
+              };
+              redLeftTouch.addEventListener('touchstart', onRedDown, { passive: false });
+              redLeftTouch.addEventListener('touchmove', onRedMove, { passive: false });
+              redLeftTouch.addEventListener('touchend', onRedUp, { passive: false });
+              redLeftTouch.addEventListener('touchcancel', onRedUp, { passive: false });
+              redLeftTouch.addEventListener('mousedown', onRedDown);
+              window.addEventListener('mouseup', () => { if (leftMouseDown) setMouseButtonState(false, false); });
 
-              layer.addEventListener('touchstart', (e) => {
-                if (!enabled || isInsideFullscreenBtn(e.target)) return;
-                e.preventDefault();
-                if (e.touches.length >= 2) { clearPanKeys(); resetKnob(); primaryTouch = null; twoFingerDown = true; twoFingerStartTime = performance.now(); twoFingerMoved = false; rightClickFired = false; lastLayerTapTime = 0; return; }
-                const rect = analogBase.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
-                const t = e.changedTouches[0];
-                layer.classList.add('is-active');
-                primaryTouch = { id: t.identifier, startX: t.clientX, startY: t.clientY, centerX, centerY, startTime: performance.now(), moved: false };
-                setKnobOffset(t.clientX - centerX, t.clientY - centerY);
-              }, { passive: false });
+              // Touch Lilás -> Botão DIREITO do mouse (segurar e soltar)
+              const onLilacDown = (e) => {
+                if (!enabled) return;
+                e.preventDefault(); e.stopPropagation();
+                const t = (e.touches && e.touches[0]) || e;
+                setMouseButtonState(true, true, t.clientX, t.clientY);
+              };
+              const onLilacMove = (e) => {
+                if (!enabled || !rightMouseDown) return;
+                e.preventDefault(); e.stopPropagation();
+                const t = (e.touches && e.touches[0]) || e;
+                const { target, x, y } = clampCanvasCoords(t.clientX, t.clientY);
+                lastMousePos = { x, y };
+                sendDosMouseButton(true, true);
+                dispatchPointerAndMouse(target, 'mousemove', { clientX: x, clientY: y, button: 2, buttons: (leftMouseDown ? 1 : 0) | (rightMouseDown ? 2 : 0), which: 3, bubbles: true, cancelable: true, view: window, composed: true });
+              };
+              const onLilacUp = (e) => {
+                if (!enabled) return;
+                e.preventDefault(); e.stopPropagation();
+                const t = (e.changedTouches && e.changedTouches[0]) || e;
+                setMouseButtonState(true, false, t && t.clientX, t && t.clientY);
+              };
+              lilacRightTouch.addEventListener('touchstart', onLilacDown, { passive: false });
+              lilacRightTouch.addEventListener('touchmove', onLilacMove, { passive: false });
+              lilacRightTouch.addEventListener('touchend', onLilacUp, { passive: false });
+              lilacRightTouch.addEventListener('touchcancel', onLilacUp, { passive: false });
+              lilacRightTouch.addEventListener('mousedown', onLilacDown);
+              window.addEventListener('mouseup', () => { if (rightMouseDown) setMouseButtonState(true, false); });
 
-              layer.addEventListener('touchmove', (e) => {
-                if (!enabled || isInsideFullscreenBtn(e.target)) return;
-                e.preventDefault();
-                if (twoFingerDown && e.touches.length >= 2) { twoFingerMoved = true; return; }
-                const rect = analogBase.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
-                let t = primaryTouch ? Array.from(e.touches).find(touch => touch.identifier === primaryTouch.id) : null;
-                if (!t) {
-                  t = e.touches[0];
-                  if (!t) return;
-                  primaryTouch = { id: t.identifier, startX: t.clientX, startY: t.clientY, centerX, centerY, startTime: performance.now(), moved: true };
-                }
-                if (Math.hypot(t.clientX - primaryTouch.startX, t.clientY - primaryTouch.startY) > TAP_MAX_DIST) primaryTouch.moved = true;
-                const dx = t.clientX - primaryTouch.centerX, dy = t.clientY - primaryTouch.centerY;
-                setKnobOffset(dx, dy);
-                sendKey('ArrowLeft', dx < -DEADZONE); sendKey('ArrowRight', dx > DEADZONE); sendKey('ArrowUp', dy < -DEADZONE); sendKey('ArrowDown', dy > DEADZONE);
-              }, { passive: false });
-
-              function onTouchEndOrCancel(e) {
-                if (!enabled || isInsideFullscreenBtn(e.target)) return;
-                e.preventDefault();
-                if (twoFingerDown) {
-                  if (e.touches.length === 0) {
-                    if (!rightClickFired && (!twoFingerMoved || (performance.now() - twoFingerStartTime) < 350)) {
-                      const t = e.changedTouches[0];
-                      if (t) sendMouseButton(t.clientX, t.clientY, 2, true);
-                      rightClickFired = true;
-                    }
-                    twoFingerDown = false; resetKnob();
-                  }
-                  return;
-                }
-                if (!primaryTouch) return;
-                const ended = Array.from(e.changedTouches).find(touch => touch.identifier === primaryTouch.id);
-                if (!ended) return;
-                const wasTap = !primaryTouch.moved && (performance.now() - primaryTouch.startTime) <= TAP_MAX_MS;
-                const x = ended.clientX, y = ended.clientY;
-                clearPanKeys(); resetKnob(); primaryTouch = null;
-                if (wasTap) {
-                  const onAnalog = analogBase.contains(ended.target);
-                  const now = performance.now();
-                  if (onAnalog) {
-                    lastLayerTapTime = 0;
-                  } else if (rightClickLocked) {
-                    lastLayerTapTime = 0;
-                    setRightClickLocked(false, x, y);
-                  } else if (lastLayerTapTime > 0 && (now - lastLayerTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(x - lastLayerTapX, y - lastLayerTapY) <= DOUBLE_TAP_MAX_DIST) {
-                    lastLayerTapTime = 0;
-                    setRightClickLocked(true, x, y);
-                  } else {
-                    lastLayerTapTime = now;
-                    lastLayerTapX = x;
-                    lastLayerTapY = y;
-                    sendMouseButton(x, y, rightClickLocked ? 2 : 0, rightClickLocked);
-                  }
-                }
+              // Acompanha posição do cursor no canvas para cliques/segurar do Touch Vermelho e Lilás
+              const gameScreenEl = document.getElementById('jsdosScreen');
+              if (gameScreenEl) {
+                gameScreenEl.addEventListener('pointermove', (e) => {
+                  lastMousePos = { x: e.clientX, y: e.clientY };
+                }, { passive: true });
+                gameScreenEl.addEventListener('touchstart', (e) => {
+                  const t = e.touches && e.touches[0];
+                  if (t) lastMousePos = { x: t.clientX, y: t.clientY };
+                }, { passive: true });
               }
-              layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
-              layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
-              analogBase.addEventListener('dblclick', (e) => {
-                if (!enabled) return;
-                e.preventDefault();
-                e.stopPropagation();
-                lastLayerTapTime = 0;
-                setRightClickLocked(!rightClickLocked);
-              });
-              layer.addEventListener('contextmenu', (e) => {
-                if (rightClickLocked || analogBase.contains(e.target)) {
-                  e.preventDefault();
-                }
-              });
-              window.addEventListener('mousedown', (e) => {
-                if (rightClickLocked && e.button === 2) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }
-              }, true);
-              window.addEventListener('contextmenu', (e) => {
-                if (rightClickLocked) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }
-              }, true);
 
+              layer.addEventListener('contextmenu', (e) => e.preventDefault());
+              if (rightLayer) rightLayer.addEventListener('contextmenu', (e) => e.preventDefault());
             })();
           <\/script>
         </body>
