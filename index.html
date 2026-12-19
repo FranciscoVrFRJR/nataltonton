@@ -92,15 +92,14 @@
       display: flex;
     }
 
-
 .dos-container,
 .dos-container canvas {
   width: 100% !important;
   height: 100% !important;
   max-width: 100% !important;
   max-height: 100% !important;
-  object-fit: contain; /* ou fill, se quiser esticar tudo */
-  image-rendering: pixelated; /* mantém o pixel art nítido */
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
     .mobile-alert-content {
@@ -1300,7 +1299,7 @@
         romPath: 'MEMO/PC/warcraft.jsdos',
         dosExecutable: 'WAR.EXE',
         type: 'dos',
-        wallpapers: ['imagens/Wallpaper3.jpeg', 'imagens/wallpaper4.jpeg', 'imagens/Wallpaper13.png', 'imagens/Wallpaper11.png']
+        wallpapers: ['imagens/Wallpaper3.jpeg', 'imagens/wallpaper4.jpeg', 'imagens/Wallpaper13.png', 'imagens/wallpaper11.png']
       },
       wc2tod: {
         title: 'Warcraft II: Tides of Darkness',
@@ -1610,8 +1609,8 @@
               --wargus-matrix-btn-w: 88px;
               --wargus-matrix-btn-h: 68px;
               position: relative;
-              flex: 0 0 212px;
-              width: 212px;
+              flex: 0 0 184px;
+              width: 184px;
               height: 100%;
               background: radial-gradient(circle at 50% 72%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-right: 2px solid rgba(251, 191, 36, 0.45);
@@ -1619,7 +1618,7 @@
               flex-direction: column;
               align-items: center;
               justify-content: flex-end;
-              padding: 10px 10px 52px;
+              padding: 10px 8px 52px;
               gap: 8px;
               touch-action: none;
               opacity: 0.94;
@@ -1627,36 +1626,36 @@
             }
             #wargusTouchLayer.is-active { opacity: 1; border-right-color: rgba(252, 165, 165, 0.72); }
             #wargusTouchLayer.is-disabled { display: none !important; }
-            #wargusPadsCluster { position: relative; width: 192px; flex: 1 1 auto; min-height: 200px; max-height: 320px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+            #wargusPadsCluster { position: relative; width: 168px; flex: 1 1 auto; min-height: 180px; max-height: 300px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
             .wargus-pad-top-row { display: grid; grid-template-columns: 1fr; height: 100%; }
             .wargus-pad-matrix { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 5px; height: 100%; }
             .wargus-pad-btn { border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.35); color: #ffffff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 11px; letter-spacing: 0.2px; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.62; transition: opacity 0.12s ease, transform 0.08s ease; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
             .wargus-pad-btn:active, .wargus-pad-btn.is-pressed { opacity: 0.92; transform: scale(0.95); }
             .wargus-btn-green { background: rgba(74, 222, 128, 0.48); border-color: rgba(187, 247, 208, 0.75); color: #052e16; text-shadow: none; }
             .wargus-btn-orange { background: rgba(249, 115, 22, 0.52); border-color: rgba(254, 215, 170, 0.78); color: #fff7ed; }
-            #wargusAnalogBase { position: relative; width: 176px; height: 176px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
-            #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin-left: -32px; margin-top: -32px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
+            #wargusAnalogBase { position: relative; width: 156px; height: 156px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
+            #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin-left: -29px; margin-top: -29px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
             #wargusTouchLayer.is-active #wargusAnalogKnob { transition: none; }
 
             #wargusRightTouchLayer {
               position: relative;
-              flex: 0 0 112px;
-              width: 112px;
+              flex: 0 0 96px;
+              width: 96px;
               height: 100%;
               background: radial-gradient(circle at 50% 35%, rgba(127, 29, 29, 0.25) 0%, rgba(15, 23, 42, 0.90) 82%);
               border-left: 2px solid rgba(251, 191, 36, 0.45);
               display: flex;
               align-items: center;
               justify-content: center;
-              padding: 14px 10px 52px;
+              padding: 14px 8px 52px;
               touch-action: none;
               opacity: 0.94;
             }
             #wargusRightTouchLayer.is-disabled { display: none !important; }
             .wargus-right-matrix {
               display: grid;
-              grid-template-columns: repeat(1, var(--wargus-matrix-btn-w, 88px));
-              grid-template-rows: repeat(4, var(--wargus-matrix-btn-h, 68px));
+              grid-template-columns: repeat(1, var(--wargus-matrix-btn-w, 76px));
+              grid-template-rows: repeat(4, var(--wargus-matrix-btn-h, 64px));
               gap: 6px;
               align-content: start;
               justify-content: center;
@@ -1665,8 +1664,8 @@
             .wargus-attack-btn,
             .wargus-altc-btn {
               flex: none;
-              width: var(--wargus-matrix-btn-w, 88px);
-              height: var(--wargus-matrix-btn-h, 68px);
+              width: var(--wargus-matrix-btn-w, 76px);
+              height: var(--wargus-matrix-btn-h, 64px);
               border-radius: 7px;
               cursor: pointer;
               touch-action: manipulation;
@@ -1684,6 +1683,7 @@
               position: relative;
               flex: 1 1 auto;
               min-width: 0;
+              width: 100%;
               height: 100%;
               background: #000;
               overflow: hidden;
@@ -1693,28 +1693,38 @@
               touch-action: none !important;
             }
 
-            #jsdosScreen canvas {
-              max-width: 100%;
-              max-height: 100%;
-              width: auto !important;
-              height: auto !important;
-              object-fit: contain;
-              image-rendering: pixelated;
-              image-rendering: crisp-edges;
-              touch-action: none !important;
-            }
-
-            .jsdos, .wh-full, #jsdosScreen > div {
+            /* Força o container interno do js-dos e o canvas a preencherem toda a área disponível */
+            #jsdosScreen > div,
+            #jsdosScreen .jsdos,
+            #jsdosScreen .wh-full,
+            #jsdosScreen [class*="emulator"],
+            #jsdosScreen [class*="canvas"] {
               width: 100% !important;
               height: 100% !important;
+              max-width: 100% !important;
+              max-height: 100% !important;
+              position: relative !important;
+              inset: 0 !important;
               display: flex !important;
               align-items: center !important;
               justify-content: center !important;
             }
 
-            .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 8px; }
-            #wargusTouchToggle { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.85); background: rgba(15, 23, 42, 0.72); color: #fde047; font-family: sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; opacity: 0.82; }
-            #wargusFullscreenBtn { width: 34px; height: 30px; border-radius: 8px; border: 1.5px solid rgba(186, 230, 253, 0.88); background: rgba(14, 165, 233, 0.56); color: #f0f9ff; font-family: sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; }
+            #jsdosScreen canvas {
+              width: 100% !important;
+              height: 100% !important;
+              max-width: 100% !important;
+              max-height: 100% !important;
+              object-fit: var(--game-fit-mode, contain) !important;
+              image-rendering: pixelated;
+              image-rendering: crisp-edges;
+              touch-action: none !important;
+            }
+
+            .wargus-bottom-bar { position: fixed; bottom: 10px; left: 10px; z-index: 9995; display: flex; align-items: center; gap: 6px; }
+            #wargusTouchToggle { padding: 6px 9px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.85); background: rgba(15, 23, 42, 0.72); color: #fde047; font-family: sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; opacity: 0.82; }
+            #wargusFitToggle { padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(186, 230, 253, 0.85); background: rgba(15, 23, 42, 0.72); color: #bae6fd; font-family: sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; opacity: 0.82; }
+            #wargusFullscreenBtn { width: 32px; height: 28px; border-radius: 8px; border: 1.5px solid rgba(186, 230, 253, 0.88); background: rgba(14, 165, 233, 0.56); color: #f0f9ff; font-family: sans-serif; font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; }
           </style>
         </head>
         <body>
@@ -1746,6 +1756,7 @@
           </div>
           <div class="wargus-bottom-bar">
             <button type="button" id="wargusTouchToggle">Toque: ON</button>
+            <button type="button" id="wargusFitToggle" title="Alternar ajuste de tela (Proporcional / Esticar)">Tela: 4:3</button>
             <button type="button" id="wargusFullscreenBtn" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>
           </div>
           <script>
@@ -1756,8 +1767,24 @@
               let gameStartedSent = false;
               let canvasObserver = null;
               let menuObserver = null;
+              let resizeSyncTimer = null;
+
+              function forceCanvasFill() {
+                if (!targetEl) return;
+                const canvases = targetEl.querySelectorAll('canvas');
+                canvases.forEach(function (c) {
+                  c.style.setProperty('width', '100%', 'important');
+                  c.style.setProperty('height', '100%', 'important');
+                  c.style.setProperty('max-width', '100%', 'important');
+                  c.style.setProperty('max-height', '100%', 'important');
+                  c.style.setProperty('position', 'relative', 'important');
+                  c.style.setProperty('left', '0', 'important');
+                  c.style.setProperty('top', '0', 'important');
+                });
+              }
 
               function notifyGameStarted() {
+                forceCanvasFill();
                 if (gameStartedSent) return;
                 gameStartedSent = true;
                 if (canvasObserver) { canvasObserver.disconnect(); canvasObserver = null; }
@@ -1765,6 +1792,7 @@
               }
 
               canvasObserver = new MutationObserver(function () {
+                forceCanvasFill();
                 const canvases = document.querySelectorAll('canvas');
                 for (let i = 0; i < canvases.length; i++) {
                   if (canvases[i].width > 160 && canvases[i].height > 100) {
@@ -1773,7 +1801,9 @@
                   }
                 }
               });
-              canvasObserver.observe(targetEl || document.documentElement, { childList: true, subtree: true });
+              canvasObserver.observe(targetEl || document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+
+              resizeSyncTimer = setInterval(forceCanvasFill, 1200);
 
               function initPlayer() {
                 if (typeof window.Dos === 'function') {
@@ -1795,6 +1825,7 @@
               window.__stopWargusObservers = function () {
                 if (canvasObserver) { canvasObserver.disconnect(); canvasObserver = null; }
                 if (menuObserver) { menuObserver.disconnect(); menuObserver = null; }
+                if (resizeSyncTimer) { clearInterval(resizeSyncTimer); resizeSyncTimer = null; }
               };
               window.__setMenuObserver = function (obs) { menuObserver = obs; };
             })();
@@ -1806,7 +1837,9 @@
               const analogBase = document.getElementById('wargusAnalogBase');
               const knob = document.getElementById('wargusAnalogKnob');
               const toggleBtn = document.getElementById('wargusTouchToggle');
+              const fitBtn = document.getElementById('wargusFitToggle');
               const fsBtn = document.getElementById('wargusFullscreenBtn');
+              const screenBox = document.getElementById('jsdosScreen');
               if (!layer || !analogBase || !knob || !toggleBtn) return;
 
               function syncMatrixButtonSizes() {
@@ -1827,8 +1860,8 @@
               syncMatrixButtonSizes();
               window.addEventListener('resize', syncMatrixButtonSizes);
 
-              let enabled = true, layoutFullscreen = false;
-              const MAX_KNOB_OFFSET = 56, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_MS = 800, DOUBLE_TAP_MAX_DIST = 42;
+              let enabled = true, layoutFullscreen = false, stretchFit = false;
+              const MAX_KNOB_OFFSET = 52, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_MS = 800, DOUBLE_TAP_MAX_DIST = 42;
               const KEY_M = { key: 'm', code: 'KeyM', keyCode: 77 };
               const KEY_MAP = {
                 ArrowUp: { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
@@ -1837,7 +1870,7 @@
                 ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }
               };
               let activeKeys = new Set(), primaryTouch = null, twoFingerDown = false, twoFingerStartTime = 0, twoFingerMoved = false, rightClickFired = false;
-              let lastLayerTapTime = 0, lastLayerTapX = 0, lastLayerTapY = 0, lastToggleTapTime = 0, lastGameTapTime = 0, lastGameTapX = 0, lastGameTapY = 0;
+              let lastLayerTapTime = 0, lastLayerTapX = 0, lastLayerTapY = 0, lastToggleTapTime = 0;
 
               const CONTROL_KEYS = {
                 ShiftLeft:   { key: 'Shift',   code: 'ShiftLeft',   keyCode: 16 },
@@ -1898,6 +1931,7 @@
               function isInsideCustomPad(target) {
                 if (!target) return false;
                 if (fsBtn && (target === fsBtn || fsBtn.contains(target))) return true;
+                if (fitBtn && (target === fitBtn || fitBtn.contains(target))) return true;
                 if (toggleBtn && (target === toggleBtn || toggleBtn.contains(target))) return true;
                 const cluster = document.getElementById('wargusPadsCluster');
                 if (cluster && (target === cluster || cluster.contains(target))) return true;
@@ -1959,6 +1993,15 @@
                 if (lastToggleTapTime > 0 && (now - lastToggleTapTime) <= DOUBLE_TAP_MAX_MS) { lastToggleTapTime = 0; sendKeyM(); return; }
                 lastToggleTapTime = now; setLayerEnabled(!enabled);
               });
+
+              if (fitBtn && screenBox) {
+                fitBtn.addEventListener('click', (e) => {
+                  e.preventDefault(); e.stopPropagation();
+                  stretchFit = !stretchFit;
+                  screenBox.style.setProperty('--game-fit-mode', stretchFit ? 'fill' : 'contain');
+                  fitBtn.textContent = stretchFit ? 'Tela: Cheia' : 'Tela: 4:3';
+                });
+              }
 
               if (fsBtn) {
                 const toggleWargusFullscreen = (e) => {
