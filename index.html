@@ -2311,6 +2311,15 @@
             .wargus-btn-orange { background: rgba(249, 115, 22, 0.52); border-color: rgba(254, 215, 170, 0.78); color: #fff7ed; }
             #wargusAnalogBase { position: relative; width: 186px; height: 186px; border-radius: 50%; background: radial-gradient(circle at center, rgba(185, 28, 28, 0.20) 0%, rgba(127, 29, 29, 0.34) 66%, rgba(69, 10, 10, 0.44) 100%); border: 2px solid rgba(248, 113, 113, 0.36); flex-shrink: 0; }
             #wargusAnalogKnob { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin-left: -34px; margin-top: -34px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, rgba(248, 113, 113, 0.58) 0%, rgba(185, 28, 28, 0.52) 62%, rgba(127, 29, 29, 0.62) 100%); border: 2px solid rgba(254, 202, 202, 0.52); pointer-events: none; transform: translate3d(0px, 0px, 0px); transition: transform 0.08s ease-out; }
+            #wargusAnalogBase.is-right-locked {
+              background: radial-gradient(circle at center, rgba(168, 85, 247, 0.28) 0%, rgba(126, 34, 206, 0.48) 66%, rgba(59, 7, 100, 0.64) 100%);
+              border-color: rgba(216, 180, 254, 0.88);
+              box-shadow: 0 0 18px rgba(168, 85, 247, 0.48);
+            }
+            #wargusAnalogBase.is-right-locked #wargusAnalogKnob {
+              background: radial-gradient(circle at 35% 32%, rgba(233, 213, 255, 0.78) 0%, rgba(147, 51, 234, 0.74) 65%, rgba(88, 28, 135, 0.86) 100%);
+              border-color: rgba(243, 232, 255, 0.9);
+            }
             #wargusTouchLayer.is-active #wargusAnalogKnob { transition: none; }
 
             #wargusRightTouchLayer {
@@ -2505,7 +2514,7 @@
                 if (matrixEl) new ResizeObserver(syncMatrixButtonSizes).observe(matrixEl);
               }
 
-              let enabled = true, layoutFullscreen = false;
+              let enabled = true, layoutFullscreen = false, rightClickLocked = false;
               const MAX_KNOB_OFFSET = 56, DEADZONE = 16, TAP_MAX_DIST = 12, TAP_MAX_MS = 240, DOUBLE_TAP_MAX_MS = 800, DOUBLE_TAP_MAX_DIST = 42;
               const KEY_M = { key: 'm', code: 'KeyM', keyCode: 77 };
               const KEY_MAP = {
@@ -2593,6 +2602,16 @@
                 knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0px)';
               }
               function resetKnob() { layer.classList.remove('is-active'); knob.style.transform = 'translate3d(0, 0, 0)'; }
+              function setRightClickLocked(locked) {
+                rightClickLocked = Boolean(locked);
+                analogBase.classList.toggle('is-right-locked', rightClickLocked);
+                analogBase.setAttribute('aria-pressed', rightClickLocked ? 'true' : 'false');
+                if (rightClickLocked) {
+                  clearPanKeys();
+                  resetKnob();
+                  primaryTouch = null;
+                }
+              }
               function sendKey(name, isDown) {
                 const spec = KEY_MAP[name];
                 if (!spec || (isDown && activeKeys.has(name)) || (!isDown && !activeKeys.has(name))) return;
@@ -2791,12 +2810,42 @@
                 if (wasTap) {
                   const now = performance.now();
                   if (lastLayerTapTime > 0 && (now - lastLayerTapTime) <= DOUBLE_TAP_MAX_MS && Math.hypot(x - lastLayerTapX, y - lastLayerTapY) <= DOUBLE_TAP_MAX_DIST) { lastLayerTapTime = 0; sendKeyM(); }
-                  else { lastLayerTapTime = now; lastLayerTapX = x; lastLayerTapY = y; sendMouseButton(x, y, 0, false); }
+                  else { lastLayerTapTime = now; lastLayerTapX = x; lastLayerTapY = y; sendMouseButton(x, y, rightClickLocked ? 2 : 0, rightClickLocked); }
                 }
               }
               layer.addEventListener('touchend', onTouchEndOrCancel, { passive: false });
               layer.addEventListener('touchcancel', onTouchEndOrCancel, { passive: false });
-              layer.addEventListener('dblclick', (e) => { if (enabled && !isInsideFullscreenBtn(e.target)) { e.preventDefault(); e.stopPropagation(); sendKeyM(); } });
+              analogBase.addEventListener('dblclick', (e) => {
+                if (!enabled) return;
+                e.preventDefault();
+                e.stopPropagation();
+                lastLayerTapTime = 0;
+                setRightClickLocked(!rightClickLocked);
+              });
+              layer.addEventListener('contextmenu', (e) => {
+                if (rightClickLocked || analogBase.contains(e.target)) {
+                  e.preventDefault();
+                }
+              });
+              window.addEventListener('mousedown', (e) => {
+                if (rightClickLocked && e.button === 2) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }, true);
+              window.addEventListener('contextmenu', (e) => {
+                if (rightClickLocked) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }, true);
+              layer.addEventListener('dblclick', (e) => {
+                if (enabled && !isInsideFullscreenBtn(e.target) && !analogBase.contains(e.target)) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  sendKeyM();
+                }
+              });
             })();
           <\/script>
         </body>
