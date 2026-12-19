@@ -2251,7 +2251,45 @@
               }
 
               if (gameScreenEl) {
-                ['pointerdown', 'mousedown'].forEach((evName) => {
+                let lilacTapCandidate = null;
+
+                function sendSingleRightClickTap(clientX, clientY) {
+                  const canvas = getCanvasTarget();
+                  if (!canvas || !canvas.dispatchEvent) return;
+                  const coords = toCanvasCoords(canvas, clientX, clientY);
+                  const initDown = {
+                    clientX: coords.clientX,
+                    clientY: coords.clientY,
+                    button: 2,
+                    buttons: 2,
+                    which: 3,
+                    bubbles: true,
+                    cancelable: true,
+                    composed: true,
+                    view: window
+                  };
+                  const initUp = { ...initDown, buttons: 0 };
+
+                  try { canvas.dispatchEvent(new MouseEvent('mousemove', { ...initDown, buttons: 0 })); } catch (e) {}
+                  if (typeof PointerEvent === 'function') {
+                    try {
+                      canvas.dispatchEvent(new PointerEvent('pointerdown', { ...initDown, pointerId: 1, pointerType: 'mouse', isPrimary: true }));
+                    } catch (e) {}
+                  }
+                  canvas.dispatchEvent(new MouseEvent('mousedown', initDown));
+
+                  setTimeout(() => {
+                    if (typeof PointerEvent === 'function') {
+                      try {
+                        canvas.dispatchEvent(new PointerEvent('pointerup', { ...initUp, pointerId: 1, pointerType: 'mouse', isPrimary: true }));
+                      } catch (e) {}
+                    }
+                    canvas.dispatchEvent(new MouseEvent('mouseup', initUp));
+                    canvas.dispatchEvent(new MouseEvent('contextmenu', initUp));
+                  }, 30);
+                }
+
+                ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((evName) => {
                   gameScreenEl.addEventListener(evName, (e) => {
                     if (enabled && rightClickMode && e.isTrusted) {
                       e.preventDefault();
@@ -2260,49 +2298,61 @@
                     }
                   }, { capture: true, passive: false });
                 });
+
                 gameScreenEl.addEventListener('contextmenu', (e) => {
                   e.preventDefault();
-                });
+                }, { capture: true });
+
                 gameScreenEl.addEventListener('touchstart', (e) => {
                   if (!enabled || !rightClickMode) return;
-                  if (e.touches.length !== 1) return;
-                  const t = e.touches[0];
                   e.preventDefault();
                   e.stopPropagation();
-                  lilacTouchActive = true;
-                  lilacTouchId = t.identifier;
-                  lilacLastX = t.clientX;
-                  lilacLastY = t.clientY;
-                  dispatchRightClickAction(t.clientX, t.clientY, 'down');
-                }, { passive: false });
-                gameScreenEl.addEventListener('touchmove', (e) => {
-                  if (!enabled || !rightClickMode || !lilacTouchActive) return;
-                  const t = Array.from(e.touches).find(touch => touch.identifier === lilacTouchId) || e.touches[0];
-                  if (!t) return;
-                  e.preventDefault();
-                  e.stopPropagation();
-                  lilacLastX = t.clientX;
-                  lilacLastY = t.clientY;
-                  dispatchRightClickAction(t.clientX, t.clientY, 'move');
-                }, { passive: false });
-                function finishLilacRightTouch(e) {
-                  if (!lilacTouchActive) return;
-                  const changed = e && e.changedTouches && e.changedTouches[0];
-                  const x = changed ? changed.clientX : lilacLastX;
-                  const y = changed ? changed.clientY : lilacLastY;
-                  if (enabled && rightClickMode) {
-                    e.preventDefault();
-                    e.stopPropagation();
+                  e.stopImmediatePropagation();
+                  if (e.touches.length !== 1) {
+                    lilacTapCandidate = null;
+                    return;
                   }
-                  lilacTouchActive = false;
-                  lilacTouchId = null;
-                  dispatchRightClickAction(x, y, 'up');
+                  const t = e.touches[0];
+                  lilacTapCandidate = {
+                    id: t.identifier,
+                    startX: t.clientX,
+                    startY: t.clientY,
+                    startTime: performance.now(),
+                    moved: false
+                  };
+                }, { capture: true, passive: false });
+
+                gameScreenEl.addEventListener('touchmove', (e) => {
+                  if (!enabled || !rightClickMode || !lilacTapCandidate) return;
+                  const t = Array.from(e.touches).find(touch => touch.identifier === lilacTapCandidate.id);
+                  if (!t) return;
+                  if (Math.hypot(t.clientX - lilacTapCandidate.startX, t.clientY - lilacTapCandidate.startY) > 14) {
+                    lilacTapCandidate.moved = true;
+                  }
+                }, { capture: true, passive: false });
+
+                function finishLilacSingleTap(e) {
+                  if (!enabled || !rightClickMode) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  e.stopImmediatePropagation();
+                  if (!lilacTapCandidate) return;
+                  const cand = lilacTapCandidate;
+                  lilacTapCandidate = null;
+                  const touch = Array.from(e.changedTouches || []).find(t => t.identifier === cand.id) || (e.changedTouches && e.changedTouches[0]);
+                  const x = touch ? touch.clientX : cand.startX;
+                  const y = touch ? touch.clientY : cand.startY;
+                  const elapsed = performance.now() - cand.startTime;
+                  if (!cand.moved && elapsed <= 450) {
+                    sendSingleRightClickTap(x, y);
+                  }
                 }
-                gameScreenEl.addEventListener('touchend', finishLilacRightTouch, { passive: false });
-                gameScreenEl.addEventListener('touchcancel', finishLilacRightTouch, { passive: false });
+
+                gameScreenEl.addEventListener('touchend', finishLilacSingleTap, { capture: true, passive: false });
+                gameScreenEl.addEventListener('touchcancel', () => { lilacTapCandidate = null; }, { capture: true, passive: false });
                 gameScreenEl.addEventListener('dblclick', (e) => {
-                  if (enabled && rightClickMode) { e.preventDefault(); }
-                });
+                  if (enabled && rightClickMode) { e.preventDefault(); e.stopPropagation(); }
+                }, { capture: true });
               }
 
               if (fsBtn) {
