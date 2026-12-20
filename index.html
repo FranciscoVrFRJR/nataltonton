@@ -963,45 +963,6 @@
     .back-to-main-btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
     .back-to-main-btn:active { transform: translateY(2px); }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .save-io-btn {
-      background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
-      color: #fef08a;
-      border: 2px solid #fbbf24;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 12px;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 3px 0 #052e16;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-    .save-io-btn--import {
-      background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%);
-      color: #ffffff;
-    }
-    .save-io-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .save-io-btn:active { transform: translateY(2px); }
-    .save-io-status {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      color: #fde047;
-      max-width: 210px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-
     body:not(.wargus-touch-off) .sidebar,
     body:not(.wargus-touch-off) .sidebar:has(.w-12.flex-shrink-0),
     body:not(.wargus-touch-off) .w-12.flex-shrink-0 { display: none !important; }
@@ -1948,13 +1909,7 @@
           <span class="game-topbar-badge">JS-DOS</span>
           <span class="game-topbar-title" id="activeGameTitle">Warcraft II: Tides of Darkness</span>
         </div>
-        <div class="topbar-actions">
-          <span class="save-io-status" id="savStatusLabel" aria-live="polite"></span>
-          <button type="button" class="save-io-btn" id="exportSavBtn" onclick="exportWarcraftSav()">💾 Baixar .SAV</button>
-          <button type="button" class="save-io-btn save-io-btn--import" id="importSavBtn" onclick="triggerImportWarcraftSav()">📂 Carregar .SAV</button>
-          <input type="file" id="savFileInput" accept=".sav,.SAV" style="display:none" onchange="handleWarcraftSavFile(event)" />
-          <button type="button" class="back-to-main-btn" onclick="returnToMainScreen()">◀ Voltar para a tela principal</button>
-        </div>
+        <button type="button" class="back-to-main-btn" onclick="returnToMainScreen()">◀ Voltar para a tela principal</button>
       </div>
 
       <div class="emulator-frame-shell">
@@ -2825,73 +2780,6 @@
                 if (typeof window.Dos === 'function') {
                   playerInitialized = true;
                   try {
-                    
-                    let dosCi = null;
-                    function findSavFilesInFs(fs) {
-                      const results = [];
-                      if (!fs || typeof fs.readdir !== 'function') return results;
-                      const queue = ['/', '/GAME', '/WAR', '/WAR2', '/W2', '/DOS', '/HOME'];
-                      const visited = new Set();
-                      while (queue.length) {
-                        const dir = queue.shift();
-                        if (!dir || visited.has(dir)) continue;
-                        visited.add(dir);
-                        let entries = [];
-                        try { entries = fs.readdir(dir) || []; } catch (e) { continue; }
-                        for (const name of entries) {
-                          if (!name || name === '.' || name === '..') continue;
-                          const fullPath = (dir === '/' ? '' : dir) + '/' + name;
-                          if (/\.sav$/i.test(name)) {
-                            try {
-                              const data = fs.readFile(fullPath);
-                              if (data && data.length) results.push({ path: fullPath, name, data });
-                            } catch (e) {}
-                          } else {
-                            try {
-                              const stat = fs.stat && fs.stat(fullPath);
-                              if (stat && stat.mode && (stat.mode & 0o40000)) queue.push(fullPath);
-                            } catch (e) {
-                              if (visited.size < 40 && !name.includes('.')) queue.push(fullPath);
-                            }
-                          }
-                        }
-                      }
-                      return results;
-                    }
-                    window.addEventListener('message', (ev) => {
-                      const msg = ev && ev.data;
-                      if (!msg || typeof msg !== 'object') return;
-                      const fs = (dosCi && dosCi.fs) || window.FS || (window.Module && window.Module.FS) || null;
-                      if (msg.type === 'WarcraftExportSav') {
-                        const found = findSavFilesInFs(fs);
-                        if (!found.length) {
-                          window.parent.postMessage({ type: 'WarcraftSavStatus', message: 'Nenhum .SAV no FS' }, '*');
-                          return;
-                        }
-                        const latest = found[found.length - 1];
-                        window.parent.postMessage({
-                          type: 'WarcraftSavExported',
-                          filename: latest.name,
-                          bytes: Array.from(latest.data)
-                        }, '*');
-                      }
-                      if (msg.type === 'WarcraftInjectSav' && Array.isArray(msg.bytes)) {
-                        if (!fs || typeof fs.writeFile !== 'function') {
-                          window.parent.postMessage({ type: 'WarcraftSavStatus', message: 'FS não exposto ainda' }, '*');
-                          return;
-                        }
-                        const targetName = msg.filename || 'SAVE0.SAV';
-                        const candidates = ['/' + targetName, '/GAME/' + targetName, '/WAR2/' + targetName, '/W2/' + targetName];
-                        let written = false;
-                        for (const p of candidates) {
-                          try { fs.writeFile(p, new Uint8Array(msg.bytes)); written = true; } catch (e) {}
-                        }
-                        window.parent.postMessage({
-                          type: 'WarcraftSavStatus',
-                          message: written ? ('Restaurado: ' + targetName) : 'Falha ao gravar .SAV'
-                        }, '*');
-                      }
-                    });
                     const res = window.Dos(targetEl, {
                       url: bundleUrl,
                       autoStart: true,
@@ -3544,151 +3432,7 @@ function bindCanvasCursorHide(canvas) {
               layer.addEventListener('dblclick', (e) => { if (enabled && !isInsideFullscreenBtn(e.target)) { e.preventDefault(); e.stopPropagation(); } });
             })();
           <\/script>
-        
-  <script>
-    (function () {
-      const DB_NAME = 'MemorizeiWarcraftSavDB';
-      const STORE_NAME = 'savFiles';
-      let currentGameKey = 'wc2tod';
-
-      function openSavDb() {
-        return new Promise((resolve, reject) => {
-          if (!('indexedDB' in window)) return reject(new Error('IndexedDB indisponível'));
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: 'gameKey' });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      async function saveSavToIndexedDb(gameKey, filename, bytes) {
-        try {
-          const db = await openSavDb();
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({
-            gameKey: gameKey,
-            filename: filename || (gameKey + '.sav'),
-            bytes: Array.from(bytes),
-            updatedAt: Date.now()
-          });
-        } catch (e) {}
-      }
-
-      async function loadSavFromIndexedDb(gameKey) {
-        try {
-          const db = await openSavDb();
-          return await new Promise((resolve) => {
-            const tx = db.transaction(STORE_NAME, 'readonly');
-            const req = tx.objectStore(STORE_NAME).get(gameKey);
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          });
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function setSavStatus(msg) {
-        const el = document.getElementById('savStatusLabel');
-        if (el) el.textContent = msg || '';
-      }
-
-      function getGameFrameWindow() {
-        const iframe = document.getElementById('jsdos-warcraft-frame');
-        return iframe && iframe.contentWindow ? iframe.contentWindow : null;
-      }
-
-      const origOpen = window.openWarcraftGame;
-      window.openWarcraftGame = function (gameKey) {
-        currentGameKey = (gameKey && ['wc1', 'wc2tod', 'wc2bdp'].includes(gameKey)) ? gameKey : 'wc2tod';
-        setSavStatus('Aguardando FS...');
-        const ret = origOpen.apply(this, arguments);
-        setTimeout(async () => {
-          const cached = await loadSavFromIndexedDb(currentGameKey);
-          const win = getGameFrameWindow();
-          if (cached && cached.bytes && win) {
-            win.postMessage({
-              type: 'WarcraftInjectSav',
-              gameKey: currentGameKey,
-              filename: cached.filename,
-              bytes: cached.bytes
-            }, '*');
-            setSavStatus('Cache .SAV enviado');
-          }
-        }, 1800);
-        return ret;
-      };
-
-      window.exportWarcraftSav = function () {
-        const win = getGameFrameWindow();
-        if (!win) {
-          setSavStatus('Abra um jogo primeiro');
-          return;
-        }
-        setSavStatus('Buscando .SAV...');
-        win.postMessage({ type: 'WarcraftExportSav', gameKey: currentGameKey }, '*');
-      };
-
-      window.triggerImportWarcraftSav = function () {
-        const input = document.getElementById('savFileInput');
-        if (input) {
-          input.value = '';
-          input.click();
-        }
-      };
-
-      window.handleWarcraftSavFile = function (ev) {
-        const file = ev && ev.target && ev.target.files && ev.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
-          const bytes = new Uint8Array(reader.result || []);
-          await saveSavToIndexedDb(currentGameKey, file.name, bytes);
-          const win = getGameFrameWindow();
-          if (win) {
-            win.postMessage({
-              type: 'WarcraftInjectSav',
-              gameKey: currentGameKey,
-              filename: file.name,
-              bytes: Array.from(bytes)
-            }, '*');
-          }
-          setSavStatus('Importado: ' + file.name);
-        };
-        reader.readAsArrayBuffer(file);
-      };
-
-      window.addEventListener('message', async (event) => {
-        const data = event && event.data;
-        if (!data || typeof data !== 'object') return;
-        if (data.type === 'WarcraftSavStatus') {
-          setSavStatus(data.message || '');
-        }
-        if (data.type === 'WarcraftSavExported' && Array.isArray(data.bytes)) {
-          const bytes = new Uint8Array(data.bytes);
-          const filename = data.filename || (currentGameKey + '.sav');
-          await saveSavToIndexedDb(currentGameKey, filename, bytes);
-          const blob = new Blob([bytes], { type: 'application/octet-stream' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-          setSavStatus('Baixado: ' + filename);
-        }
-      });
-    })();
-  </script>
-
-</body>
+        </body>
         </html>
       `;
 
