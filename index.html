@@ -2832,7 +2832,7 @@
                 });
 
                 setTimeout(() => {
-                  try { window.parent.postMessage({ type: 'WargusRequestRestoreSave', gameKey: ${JSON.stringify(resolvedGameKey if 'resolvedGameKey' in locals() else 'wc2tod')} }, '*'); } catch (e) {}
+                  try { window.parent.postMessage({ type: 'WargusRequestRestoreSave', gameKey: ${JSON.stringify(resolvedGameKey)} }, '*'); } catch (e) {}
                 }, 2500);
 
                 setInterval(() => {
@@ -2842,7 +2842,7 @@
                   const files = [];
                   collectSaveFiles(fs, '/', files, 0);
                   if (files.length) {
-                    try { window.parent.postMessage({ type: 'WargusSaveSnapshot', gameKey: ${JSON.stringify(resolvedGameKey if 'resolvedGameKey' in locals() else 'wc2tod')}, files }, '*'); } catch (e) {}
+                    try { window.parent.postMessage({ type: 'WargusSaveSnapshot', gameKey: ${JSON.stringify(resolvedGameKey)}, files }, '*'); } catch (e) {}
                   }
                 }, 45000);
               })();
@@ -3524,184 +3524,7 @@ function bindCanvasCursorHide(canvas) {
               layer.addEventListener('dblclick', (e) => { if (enabled && !isInsideFullscreenBtn(e.target)) { e.preventDefault(); e.stopPropagation(); } });
             })();
           <\/script>
-        
-  <script>
-    (function () {
-      const DB_NAME = 'MemorizeiWarcraftSavesDB';
-      const DB_VERSION = 1;
-      const STORE_NAME = 'saves';
-
-      function openSaveDB() {
-        return new Promise((resolve, reject) => {
-          if (!('indexedDB' in window)) return reject(new Error('IndexedDB indisponível'));
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: 'key' });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      async function saveRecord(key, payload) {
-        const db = await openSaveDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({ key, updatedAt: Date.now(), ...payload });
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      async function loadRecord(key) {
-        const db = await openSaveDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).get(key);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      function setSaveStatus(msg, isErr) {
-        const el = document.getElementById('wargusSaveStatus');
-        if (!el) return;
-        el.textContent = msg;
-        el.style.color = isErr ? '#fca5a5' : '#86efac';
-      }
-
-      function getCurrentGameKey() {
-        return window.__activeWarcraftGameKey || window.__pendingWarcraftGameKey || 'wc2tod';
-      }
-
-      function requestFrameSave(action) {
-        const frame = document.getElementById('jsdos-warcraft-frame');
-        if (!frame || !frame.contentWindow) return;
-        try {
-          frame.contentWindow.postMessage({ type: 'WargusSaveManager', action: action || 'snapshot', gameKey: getCurrentGameKey() }, '*');
-        } catch (e) {}
-      }
-
-      window.WargusSaveManager = {
-        saveNow: function () {
-          setSaveStatus('Salvando...', false);
-          requestFrameSave('snapshot');
-        },
-        exportSave: function () {
-          setSaveStatus('Exportando...', false);
-          requestFrameSave('export');
-        },
-        importSave: function () {
-          const input = document.getElementById('wargusSaveFileInput');
-          if (input) input.click();
-        },
-        getRecord: loadRecord,
-        putRecord: saveRecord
-      };
-
-      window.addEventListener('message', async (event) => {
-        const data = event && event.data;
-        if (!data || typeof data !== 'object') return;
-        if (data.type === 'WargusSaveSnapshot') {
-          const key = 'save_' + (data.gameKey || getCurrentGameKey());
-          try {
-            await saveRecord(key, { files: data.files || [], meta: data.meta || {} });
-            setSaveStatus('Salvo ✓', false);
-          } catch (e) {
-            setSaveStatus('Erro ao salvar', true);
-          }
-        } else if (data.type === 'WargusSaveExport') {
-          try {
-            const blob = new Blob([JSON.stringify({
-              gameKey: data.gameKey || getCurrentGameKey(),
-              exportedAt: new Date().toISOString(),
-              files: data.files || []
-            })], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = (data.gameKey || 'warcraft') + '-save.json';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
-            setSaveStatus('Exportado ✓', false);
-          } catch (e) {
-            setSaveStatus('Erro export', true);
-          }
-        } else if (data.type === 'WargusRequestRestoreSave') {
-          const key = 'save_' + (data.gameKey || getCurrentGameKey());
-          try {
-            const rec = await loadRecord(key);
-            const frame = document.getElementById('jsdos-warcraft-frame');
-            if (frame && frame.contentWindow) {
-              frame.contentWindow.postMessage({
-                type: 'WargusRestoreSaveData',
-                gameKey: data.gameKey || getCurrentGameKey(),
-                files: (rec && rec.files) || []
-              }, '*');
-            }
-            if (rec && rec.files && rec.files.length) {
-              setSaveStatus('Save restaurado (' + rec.files.length + ')', false);
-            }
-          } catch (e) {}
-        }
-      });
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const topbar = document.querySelector('#emulatorStageWrapper .game-topbar');
-        if (topbar && !document.getElementById('wargusSaveControls')) {
-          const wrap = document.createElement('div');
-          wrap.id = 'wargusSaveControls';
-          wrap.style.cssText = 'display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:6px;';
-          wrap.innerHTML = `
-            <span id="wargusSaveStatus" style="font-size:11px;font-weight:800;color:#fde047;white-space:nowrap;">Save: Auto</span>
-            <button type="button" onclick="WargusSaveManager.saveNow()" style="padding:7px 10px;border-radius:8px;border:1.5px solid #4ade80;background:rgba(20,83,45,0.92);color:#ecfdf5;font-family:Montserrat,sans-serif;font-weight:800;font-size:11px;cursor:pointer;">Salvar</button>
-            <button type="button" onclick="WargusSaveManager.exportSave()" style="padding:7px 10px;border-radius:8px;border:1.5px solid #fbbf24;background:rgba(120,53,15,0.92);color:#fef08a;font-family:Montserrat,sans-serif;font-weight:800;font-size:11px;cursor:pointer;">Exportar</button>
-            <button type="button" onclick="WargusSaveManager.importSave()" style="padding:7px 10px;border-radius:8px;border:1.5px solid #38bdf8;background:rgba(12,74,110,0.92);color:#e0f2fe;font-family:Montserrat,sans-serif;font-weight:800;font-size:11px;cursor:pointer;">Importar</button>
-            <input type="file" id="wargusSaveFileInput" accept=".json,application/json" style="display:none" />
-          `;
-          const backBtn = topbar.querySelector('.back-to-main-btn');
-          topbar.insertBefore(wrap, backBtn || null);
-
-          const fileInput = document.getElementById('wargusSaveFileInput');
-          if (fileInput) {
-            fileInput.addEventListener('change', async (ev) => {
-              const file = ev.target.files && ev.target.files[0];
-              if (!file) return;
-              try {
-                const text = await file.text();
-                const parsed = JSON.parse(text);
-                const gKey = parsed.gameKey || getCurrentGameKey();
-                await saveRecord('save_' + gKey, { files: parsed.files || [], meta: { imported: true } });
-                const frame = document.getElementById('jsdos-warcraft-frame');
-                if (frame && frame.contentWindow) {
-                  frame.contentWindow.postMessage({
-                    type: 'WargusRestoreSaveData',
-                    gameKey: gKey,
-                    files: parsed.files || []
-                  }, '*');
-                }
-                setSaveStatus('Importado ✓', false);
-              } catch (err) {
-                setSaveStatus('JSON inválido', true);
-              }
-              ev.target.value = '';
-            });
-          }
-        }
-      });
-
-      window.addEventListener('pagehide', () => requestFrameSave('snapshot'));
-      window.addEventListener('beforeunload', () => requestFrameSave('snapshot'));
-    })();
-  </script>
-
-</body>
-        </html>
+      `;
       `;
 
       hostEl.innerHTML = '';
