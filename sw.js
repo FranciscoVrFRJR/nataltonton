@@ -1,65 +1,76 @@
-/* Service Worker - Especial Natal Warcraft (js-dos)
- * Otimiza o cache para assets locais (HTML, manifest, áudio e capas) e recursos estáticos externos,
- * evitando cachear ROMs/bundles pesados (.jsdos/.zip/.wasm/.exe) ou requisições Range parciais.
- */
-const CACHE_VERSION = 'warcraft-natal-v14-2026-12-17';
+const CACHE_VERSION = 'warcraft-natal-v15-webp-mix-2026-12-21';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
-const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+const GAMES_CACHE = `${CACHE_VERSION}-games`;
+const WALLPAPER_CACHE = `${CACHE_VERSION}-wallpapers`;
+const MAX_WALLPAPER_ENTRIES = 28;
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './intro.mp3',
   './imagens/warcraft-1.jpg',
   './imagens/warcraft-2-tod.jpg',
   './imagens/warcraft-2-bdp.jpg',
-  './imagens/index.png',
-  './imagens/index2.png',
-  './imagens/sala.png',
-  './imagens/icon.svg'
+  './imagens/android.webp',
+  './imagens/icon-192.png',
+  './imagens/favicon32.ico',
+  './imagens/favicon16.ico'
 ];
+
+function isIntroAudio(urlObj) {
+  const path = (urlObj.pathname || '').toLowerCase();
+  return path.endsWith('/intro.mp3') || path === 'intro.mp3';
+}
+
+function isGameBundle(urlObj) {
+  const path = (urlObj.pathname || '').toLowerCase();
+  return path.endsWith('.jsdos') || path.endsWith('.zip');
+}
+
+function isWallpaperOrSlider(urlObj) {
+  const path = (urlObj.pathname || '').toLowerCase();
+  return path.includes('/imagens/wallpaper') && /\.(webp|jpe?g|png)$/.test(path);
+}
+
+function isStaticAsset(urlObj) {
+  const path = (urlObj.pathname || '').toLowerCase();
+  return (
+    path.endsWith('.html') ||
+    path.endsWith('.webmanifest') ||
+    path.endsWith('.ico') ||
+    path.endsWith('.css') ||
+    path.endsWith('.js') ||
+    (path.startsWith('/imagens/') && /\.(webp|jpe?g|png)$/.test(path))
+  );
+}
+
+async function trimCacheFIFO(cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  const removeCount = keys.length - maxEntries;
+  for (let i = 0; i < removeCount; i++) {
+    await cache.delete(keys[i]);
+  }
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then(async (cache) => {
-      for (const url of PRECACHE_ASSETS) {
-        try {
-          const resp = await fetch(url, { cache: 'no-cache' });
-          if (resp && resp.ok) {
-            await cache.put(url, resp);
-          }
-        } catch (err) {
-          // Ignora recursos opcionais não encontrados no ambiente atual
-        }
-      }
-    }).then(() => self.skipWaiting())
+    caches.open(STATIC_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then(() => self.skipWaiting())
+      .catch(() => {})
   );
 });
 
 self.addEventListener('activate', (event) => {
+  const keep = new Set([STATIC_CACHE, GAMES_CACHE, WALLPAPER_CACHE]);
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== STATIC_CACHE && key !== RUNTIME_CACHE)
-          .map((key) => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
-
-function isHeavyRomOrBinary(urlObj) {
-  const path = (urlObj.pathname || '').toLowerCase();
-  return (
-    path.endsWith('.jsdos') ||
-    path.endsWith('.zip') ||
-    path.endsWith('.wasm') ||
-    path.endsWith('.exe') ||
-    path.endsWith('.iso') ||
-    path.endsWith('.img')
-  );
-}
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -67,62 +78,59 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  if (isHeavyRomOrBinary(url) || req.headers.has('range')) {
+  // Nunca cacheia intro.mp3 nem requisições Range (206)
+  if (isIntroAudio(url) || req.headers.has('range')) {
     return;
   }
 
-  // Navegação / HTML: Network-first com fallback para cache e ./index.html
-  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+  // Jogos (.jsdos / .zip): Cache First
+  if (url.origin === self.location.origin && isGameBundle(url)) {
     event.respondWith(
-      fetch(req)
-        .then((networkResp) => {
-          if (networkResp && networkResp.ok && url.origin === self.location.origin) {
-            const clone = networkResp.clone();
-            caches.open(RUNTIME_CACHE).then((c) => c.put(req, clone)).catch(() => {});
-          }
-          return networkResp;
-        })
-        .catch(async () => {
-          const cached = await caches.match(req);
-          return cached || caches.match('./index.html') || caches.match('./');
-        })
-    );
-    return;
-  }
-
-  // Mesma origem: Stale-While-Revalidate para carregar rápido e atualizar em segundo plano
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(req).then((cachedResp) => {
-        const fetchPromise = fetch(req)
-          .then((networkResp) => {
-            if (networkResp && networkResp.ok) {
-              const clone = networkResp.clone();
-              caches.open(RUNTIME_CACHE).then((c) => c.put(req, clone)).catch(() => {});
-            }
-            return networkResp;
-          })
-          .catch(() => cachedResp);
-
-        return cachedResp || fetchPromise;
+      caches.open(GAMES_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const resp = await fetch(req);
+        if (resp && resp.ok) {
+          cache.put(req, resp.clone()).catch(() => {});
+        }
+        return resp;
       })
     );
     return;
   }
 
-  // Origem externa (Google Fonts, CDN js-dos): Cache-first com fallback de rede
-  event.respondWith(
-    caches.match(req).then((cachedResp) => {
-      if (cachedResp) return cachedResp;
-      return fetch(req)
-        .then((networkResp) => {
-          if (networkResp && (networkResp.ok || networkResp.type === 'opaque')) {
-            const clone = networkResp.clone();
-            caches.open(RUNTIME_CACHE).then((c) => c.put(req, clone)).catch(() => {});
-          }
-          return networkResp;
-        })
-        .catch(() => cachedResp);
-    })
-  );
+  // Wallpapers / sliders: Cache First com teto FIFO
+  if (url.origin === self.location.origin && isWallpaperOrSlider(url)) {
+    event.respondWith(
+      caches.open(WALLPAPER_CACHE).then(async (cache) => {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        const resp = await fetch(req);
+        if (resp && resp.ok) {
+          await cache.put(req, resp.clone()).catch(() => {});
+          await trimCacheFIFO(WALLPAPER_CACHE, MAX_WALLPAPER_ENTRIES);
+        }
+        return resp;
+      })
+    );
+    return;
+  }
+
+  // Estáticos / capas / ícones da mesma origem: Stale-While-Revalidate
+  if (url.origin === self.location.origin && isStaticAsset(url)) {
+    event.respondWith(
+      caches.open(STATIC_CACHE).then(async (cache) => {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        const fetchPromise = fetch(req)
+          .then((resp) => {
+            if (resp && resp.ok) {
+              cache.put(req, resp.clone()).catch(() => {});
+            }
+            return resp;
+          })
+          .catch(() => cached);
+        return cached || fetchPromise;
+      })
+    );
+  }
 });
