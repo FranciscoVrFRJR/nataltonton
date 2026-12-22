@@ -208,9 +208,7 @@
       z-index: 3;
       pointer-events: none;
       will-change: transform;
-      animation: dragonFlight 3s linear infinite;
-      animation-delay: 5s;
-      animation-fill-mode: both;	
+
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(34, 197, 94, 0.35));
     }
 
@@ -2545,7 +2543,8 @@
       const dragonEl = document.getElementById('greenDragonFlight');
       if (!dragonEl) return;
       let startTime = null;
-      const durationMs = 22000;
+      const durationMs = 29000;
+      const phaseOffset = 0.48;
 
       function tickDragon(now) {
         if (document.body.classList.contains('game-running')) {
@@ -2554,7 +2553,7 @@
         }
         if (startTime === null) startTime = now;
         const elapsed = (now - startTime) % durationMs;
-        const progress = elapsed / durationMs;
+        const progress = ((elapsed / durationMs) + phaseOffset) % 1;
         const x = -340 + progress * 1940;
         const waveY = Math.sin(progress * Math.PI * 6) * 14;
         const tiltDeg = Math.cos(progress * Math.PI * 6) * 4.5;
