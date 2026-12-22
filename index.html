@@ -196,7 +196,11 @@
     body.game-running .orc-barracks-structure,
     body.game-running .troll-lumber-structure,
     body.game-running .horde-march-track,
-    body.game-running 
+    body.game-running .santa-sleigh-flight,
+    body.game-running .green-dragon-flight {
+      display: none !important;
+    }
+
     .green-dragon-flight {
       position: absolute;
       top: 102px;
@@ -285,10 +289,6 @@
       object-fit: cover;
       object-position: center 32%;
       box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.55), 0 18px 42px rgba(0, 0, 0, 0.85);
-    }
-
-    .santa-sleigh-flight {
-      display: none !important;
     }
 
     body.game-running .fx-animated {
@@ -2531,7 +2531,12 @@
         window.__pendingWarcraftGameKey = null;
         setTimeout(function () { openWarcraftGame(_k); }, 0);
       }
-  
+      createSnowflakes();
+      fitArcadeStageToViewport();
+      const audio = document.getElementById('introMusic');
+      if (audio && introStarted) audio.play().catch(() => {});
+    }
+
     (function initGreenDragonFlight() {
       const dragonEl = document.getElementById('greenDragonFlight');
       if (!dragonEl) return;
@@ -2555,12 +2560,6 @@
 
       requestAnimationFrame(tickDragon);
     })();
-
-    createSnowflakes();
-      fitArcadeStageToViewport();
-      const audio = document.getElementById('introMusic');
-      if (audio && introStarted) audio.play().catch(() => {});
-    }
 
     window.startIntroAndCloseModal = startIntroAndCloseModal;
     window.openWarcraftGame = openWarcraftGame;
