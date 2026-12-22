@@ -1919,6 +1919,8 @@
           <img id="splashWallpaperB" class="wallpaper-splash-slide" alt="" />
           <img id="splashWallpaperC" class="wallpaper-splash-slide" alt="" />
           <img id="splashWallpaperD" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperE" class="wallpaper-splash-slide" alt="" />
+          <img id="splashWallpaperF" class="wallpaper-splash-slide" alt="" />
         </div>
         <div id="tontonBottomLoadingBanner" class="tonton-bottom-loading-banner is-hidden" role="status" aria-live="polite">
           <p class="tonton-bottom-loading-text">TONTON tá carregando, espera 2 minutos....</p>
@@ -2114,7 +2116,9 @@
           'imagens/Wallpaper3.jpeg',
           'imagens/wallpaper4.webp',
           'imagens/Wallpaper13.webp',
-          'imagens/wallpaper11.webp'
+          'imagens/wallpaper11.webp',
+          'imagens/wallpaper14.webp',
+          'imagens/wallpaper15.webp'
         ]
       },
       wc2tod: {
@@ -2126,7 +2130,9 @@
           'imagens/Wallpaper1.webp',
           'imagens/wallpaper6.webp',
           'imagens/wallpaper9.webp',
-          'imagens/wallpaper12.webp'
+          'imagens/wallpaper12.webp',
+          'imagens/wallpaper16.webp',
+          'imagens/wallpaper19.webp'
         ]
       },
       wc2bdp: {
@@ -2138,7 +2144,9 @@
           'imagens/Wallpaper2.webp',
           'imagens/wallpaper5.webp',
           'imagens/wallpaper10.webp',
-          'imagens/Wallpaper8.webp'
+          'imagens/Wallpaper8.webp',
+          'imagens/wallpaper17.webp',
+          'imagens/wallpaper18.webp'
         ]
       }
     };
@@ -2162,7 +2170,7 @@
 
       const overlay = document.getElementById('wallpaperSplashOverlay');
       const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
-      const slideIds = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD'];
+      const slideIds = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD', 'splashWallpaperE', 'splashWallpaperF'];
 
       if (overlay) overlay.classList.add('is-hidden');
       slideIds.forEach((id) => {
@@ -2180,10 +2188,10 @@
       const expectedSessionId = Number(sessionId) || currentGameSessionId;
       activeSplashSessionId = expectedSessionId;
 
-      const list = Array.isArray(wallpapers) ? wallpapers.slice(0, 4).filter(Boolean) : [];
+      const list = Array.isArray(wallpapers) ? wallpapers.slice(0, 6).filter(Boolean) : [];
       const overlay = document.getElementById('wallpaperSplashOverlay');
       const loadingBanner = document.getElementById('tontonBottomLoadingBanner');
-      const slides = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD']
+      const slides = ['splashWallpaperA', 'splashWallpaperB', 'splashWallpaperC', 'splashWallpaperD', 'splashWallpaperE', 'splashWallpaperF']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
@@ -2224,7 +2232,7 @@
           }
           activeIndex = (activeIndex + 1) % activeSlides.length;
           applySlideState(activeIndex);
-        }, 5000);
+        }, 8000);
       }
     }
 
