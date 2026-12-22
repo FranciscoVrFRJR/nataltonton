@@ -196,7 +196,98 @@
     body.game-running .orc-barracks-structure,
     body.game-running .troll-lumber-structure,
     body.game-running .horde-march-track,
-    body.game-running .santa-sleigh-flight {
+    body.game-running 
+    .green-dragon-flight {
+      position: absolute;
+      top: 102px;
+      left: -340px;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(34, 197, 94, 0.35));
+    }
+
+    body.game-running .green-dragon-flight {
+      display: none !important;
+    }
+
+    .dragon-wing-back,
+    .dragon-wing-front,
+    .dragon-tail,
+    .dragon-head,
+    .dragon-jaw,
+    .dragon-flame {
+      transform-box: fill-box;
+    }
+
+    .dragon-wing-back {
+      transform-origin: 72% 72%;
+      animation: dragonWingFlapBack 0.78s ease-in-out infinite alternate;
+    }
+
+    .dragon-wing-front {
+      transform-origin: 68% 76%;
+      animation: dragonWingFlapFront 0.78s ease-in-out infinite alternate;
+    }
+
+    .dragon-tail {
+      transform-origin: 100% 55%;
+      animation: dragonTailWave 1.1s ease-in-out infinite alternate;
+    }
+
+    .dragon-head {
+      transform-origin: 15% 65%;
+      animation: dragonHeadBob 0.95s ease-in-out infinite alternate;
+    }
+
+    .dragon-jaw {
+      transform-origin: 20% 45%;
+      animation: dragonJawBreath 1.8s ease-in-out infinite alternate;
+    }
+
+    .dragon-flame {
+      transform-origin: 100% 50%;
+      animation: dragonFlameFlicker 0.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes dragonWingFlapBack {
+      0% { transform: rotate(22deg) scaleY(0.84); }
+      100% { transform: rotate(-28deg) scaleY(1.12); }
+    }
+
+    @keyframes dragonWingFlapFront {
+      0% { transform: rotate(28deg) scaleY(0.78); }
+      100% { transform: rotate(-34deg) scaleY(1.16); }
+    }
+
+    @keyframes dragonTailWave {
+      0% { transform: rotate(-7deg) skewY(-3deg); }
+      100% { transform: rotate(9deg) skewY(4deg); }
+    }
+
+    @keyframes dragonHeadBob {
+      0% { transform: rotate(-4deg) translateY(1px); }
+      100% { transform: rotate(5deg) translateY(-2px); }
+    }
+
+    @keyframes dragonJawBreath {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(11deg); }
+    }
+
+    @keyframes dragonFlameFlicker {
+      0% { transform: scaleX(0.82) scaleY(0.9); opacity: 0.72; }
+      100% { transform: scaleX(1.18) scaleY(1.12); opacity: 1; }
+    }
+
+    .wallpaper-splash-slide.is-half-cropped {
+      clip-path: inset(16% 10% 16% 10% round 18px);
+      object-fit: cover;
+      object-position: center 32%;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.55), 0 18px 42px rgba(0, 0, 0, 0.85);
+    }
+
+    .santa-sleigh-flight {
       display: none !important;
     }
 
@@ -1589,7 +1680,70 @@
           </svg>
         </div>
 
-        <div class="snow-ground"></div>
+
+        <div class="green-dragon-flight fx-animated" id="greenDragonFlight" aria-hidden="true">
+          <svg width="240" height="106" viewBox="0 0 240 106" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="dragonBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#86efac"/>
+                <stop offset="45%" stop-color="#16a34a"/>
+                <stop offset="100%" stop-color="#052e16"/>
+              </linearGradient>
+              <linearGradient id="dragonWingGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4ade80" stop-opacity="0.92"/>
+                <stop offset="65%" stop-color="#15803d" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#14532d" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="dragonBellyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="70%" stop-color="#bef264"/>
+                <stop offset="100%" stop-color="#4d7c0f"/>
+              </linearGradient>
+              <linearGradient id="dragonFireGrad" x1="1" y1="0.5" x2="0" y2="0.5">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="35%" stop-color="#fde047"/>
+                <stop offset="75%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <g class="dragon-tail fx-animated">
+              <path d="M98 58 Q62 52 34 62 Q18 68 8 56 Q22 54 34 48 Q64 42 100 50 Z" fill="url(#dragonBodyGrad)" stroke="#052e16" stroke-width="1.6"/>
+              <polygon points="8,56 0,50 11,52" fill="#fde047" stroke="#713f12" stroke-width="1"/>
+            </g>
+
+            <g class="dragon-wing-back fx-animated">
+              <path d="M126 48 Q106 10 76 16 Q92 32 96 44 Q112 46 126 52 Z" fill="url(#dragonWingGrad)" stroke="#052e16" stroke-width="1.5"/>
+            </g>
+
+            <path d="M96 50 Q128 38 164 46 Q180 50 184 58 Q166 68 134 66 Q108 65 96 56 Z" fill="url(#dragonBodyGrad)" stroke="#052e16" stroke-width="1.8"/>
+            <path d="M106 58 Q138 64 172 58" fill="none" stroke="url(#dragonBellyGrad)" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+
+            <polygon points="114,45 111,35 121,43" fill="#fde047" stroke="#713f12" stroke-width="0.9"/>
+            <polygon points="132,43 130,32 140,42" fill="#fde047" stroke="#713f12" stroke-width="0.9"/>
+            <polygon points="150,45 150,35 158,45" fill="#fde047" stroke="#713f12" stroke-width="0.9"/>
+
+            <g class="dragon-head fx-animated">
+              <path d="M174 44 Q194 34 214 40 Q222 44 220 52 L176 56 Z" fill="url(#dragonBodyGrad)" stroke="#052e16" stroke-width="1.6"/>
+              <g class="dragon-jaw fx-animated">
+                <path d="M178 54 L212 52 L206 62 L180 61 Z" fill="#15803d" stroke="#052e16" stroke-width="1.4"/>
+                <polygon points="194,53 196,57 198,53" fill="#fef9c3"/>
+                <polygon points="203,53 205,57 207,53" fill="#fef9c3"/>
+              </g>
+              <path d="M184 39 L166 24 L177 41 Z" fill="#fef08a" stroke="#78350f" stroke-width="1"/>
+              <circle cx="203" cy="44" r="3.1" fill="#fef08a"/>
+              <circle cx="204.2" cy="44" r="1.4" fill="#dc2626"/>
+              <path class="dragon-flame fx-animated" d="M219 52 Q232 48 240 53 Q232 59 219 56 Z" fill="url(#dragonFireGrad)"/>
+            </g>
+
+            <g class="dragon-wing-front fx-animated">
+              <path d="M138 48 Q120 4 82 8 Q98 28 102 42 Q118 46 138 54 Z" fill="url(#dragonWingGrad)" stroke="#052e16" stroke-width="1.6"/>
+              <line x1="134" y1="48" x2="90" y2="12" stroke="#bbf7d0" stroke-width="1.4" opacity="0.7"/>
+            </g>
+          </svg>
+        </div>
+
+                <div class="snow-ground"></div>
       </div>
 
       <!-- MARCHA DA HORDA NA NEVE (DIREITA -> ESQUERDA) -->
@@ -2200,10 +2354,15 @@
 
       const activeSlides = slides.slice(0, list.length);
       let activeIndex = 0;
+      const HALF_CROPPED_WALLPAPERS = /wallpaper(?:7|14|15|16|18|19)\.(?:webp|jpe?g|png)$/i;
       const applySlideState = (idx) => {
         if (activeSplashSessionId !== expectedSessionId || currentGameSessionId !== expectedSessionId) return;
         activeSlides.forEach((img, i) => {
-          img.classList.toggle('is-visible', i === idx);
+          const isVisible = i === idx;
+          const srcVal = img.getAttribute('src') || list[i] || '';
+          const shouldHalfCrop = HALF_CROPPED_WALLPAPERS.test(srcVal);
+          img.classList.toggle('is-visible', isVisible);
+          img.classList.toggle('is-half-cropped', shouldHalfCrop);
         });
       };
 
@@ -2372,7 +2531,32 @@
         window.__pendingWarcraftGameKey = null;
         setTimeout(function () { openWarcraftGame(_k); }, 0);
       }
-      createSnowflakes();
+  
+    (function initGreenDragonFlight() {
+      const dragonEl = document.getElementById('greenDragonFlight');
+      if (!dragonEl) return;
+      let startTime = null;
+      const durationMs = 22000;
+
+      function tickDragon(now) {
+        if (document.body.classList.contains('game-running')) {
+          requestAnimationFrame(tickDragon);
+          return;
+        }
+        if (startTime === null) startTime = now;
+        const elapsed = (now - startTime) % durationMs;
+        const progress = elapsed / durationMs;
+        const x = -340 + progress * 1940;
+        const waveY = Math.sin(progress * Math.PI * 6) * 14;
+        const tiltDeg = Math.cos(progress * Math.PI * 6) * 4.5;
+        dragonEl.style.transform = `translate3d(${x.toFixed(1)}px, ${waveY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
+        requestAnimationFrame(tickDragon);
+      }
+
+      requestAnimationFrame(tickDragon);
+    })();
+
+    createSnowflakes();
       fitArcadeStageToViewport();
       const audio = document.getElementById('introMusic');
       if (audio && introStarted) audio.play().catch(() => {});
