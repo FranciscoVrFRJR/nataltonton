@@ -1,20 +1,48 @@
-const CACHE_VERSION = 'warcraft-natal-v15-webp-mix-2026-12-21';
+const CACHE_VERSION = 'warcraft-natal-v16-webp-2026-12-21';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const GAMES_CACHE = `${CACHE_VERSION}-games`;
 const WALLPAPER_CACHE = `${CACHE_VERSION}-wallpapers`;
-const MAX_WALLPAPER_ENTRIES = 28;
+const AUDIO_CACHE = `${CACHE_VERSION}-audio`;
+const MAX_WALLPAPER_ENTRIES = 40;
 
-const PRECACHE_ASSETS = [
+const PRECACHE_STATIC = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './imagens/warcraft-1.jpg',
-  './imagens/warcraft-2-tod.jpg',
-  './imagens/warcraft-2-bdp.jpg',
+  './imagens/warcraft-1.webp',
+  './imagens/warcraft-2-tod.webp',
+  './imagens/warcraft-2-bdp.webp',
   './imagens/android.webp',
   './imagens/icon-192.png',
   './imagens/favicon32.ico',
   './imagens/favicon16.ico'
+];
+
+const PRECACHE_WALLPAPERS = [
+  './imagens/Wallpaper1.webp',
+  './imagens/Wallpaper2.webp',
+  './imagens/Wallpaper3.jpeg',
+  './imagens/wallpaper4.webp',
+  './imagens/wallpaper5.webp',
+  './imagens/wallpaper6.webp',
+  './imagens/Wallpaper8.webp',
+  './imagens/wallpaper9.webp',
+  './imagens/wallpaper10.webp',
+  './imagens/wallpaper11.webp',
+  './imagens/wallpaper12.webp',
+  './imagens/Wallpaper13.webp',
+  './imagens/wallpaper14.webp',
+  './imagens/wallpaper15.webp',
+  './imagens/wallpaper16.webp',
+  './imagens/wallpaper17.webp',
+  './imagens/wallpaper18.webp',
+  './imagens/wallpaper19.webp'
+];
+
+const WARCRAFT_BUNDLES = [
+  './MEMO/PC/warcraft.jsdos',
+  './MEMO/PC/war2.jsdos',
+  './MEMO/PC/War2Beyong.jsdos'
 ];
 
 function isIntroAudio(urlObj) {
@@ -44,6 +72,17 @@ function isStaticAsset(urlObj) {
   );
 }
 
+async function addAllSettled(cache, urls) {
+  await Promise.allSettled(
+    urls.map(async (url) => {
+      const resp = await fetch(url, { cache: 'no-cache' });
+      if (resp && resp.ok) {
+        await cache.put(url, resp);
+      }
+    })
+  );
+}
+
 async function trimCacheFIFO(cacheName, maxEntries) {
   const cache = await caches.open(cacheName);
   const keys = await cache.keys();
@@ -56,19 +95,37 @@ async function trimCacheFIFO(cacheName, maxEntries) {
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
-      .then(() => self.skipWaiting())
-      .catch(() => {})
+    (async () => {
+      const staticCache = await caches.open(STATIC_CACHE);
+      const wallpaperCache = await caches.open(WALLPAPER_CACHE);
+      const audioCache = await caches.open(AUDIO_CACHE);
+
+      await addAllSettled(staticCache, PRECACHE_STATIC);
+      await addAllSettled(wallpaperCache, PRECACHE_WALLPAPERS);
+      await addAllSettled(audioCache, ['./intro.mp3']);
+      await trimCacheFIFO(WALLPAPER_CACHE, MAX_WALLPAPER_ENTRIES);
+      await self.skipWaiting();
+    })()
   );
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([STATIC_CACHE, GAMES_CACHE, WALLPAPER_CACHE]);
+  const keep = new Set([STATIC_CACHE, GAMES_CACHE, WALLPAPER_CACHE, AUDIO_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  const data = event && event.data;
+  if (!data || data.type !== 'CACHE_WARCRAFT_BUNDLES') return;
+  event.waitUntil(
+    (async () => {
+      const gamesCache = await caches.open(GAMES_CACHE);
+      await addAllSettled(gamesCache, WARCRAFT_BUNDLES);
+    })()
   );
 });
 
@@ -77,17 +134,30 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Nunca cacheia intro.mp3 nem requisições Range (206)
-  if (isIntroAudio(url) || req.headers.has('range')) {
+  // Música (intro.mp3): Cache First com fallback para rede
+  if (isIntroAudio(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(AUDIO_CACHE);
+        const cached = await cache.match('./intro.mp3') || await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        const resp = await fetch(req);
+        if (resp && resp.status === 200) {
+          cache.put('./intro.mp3', resp.clone()).catch(() => {});
+        }
+        return resp;
+      })()
+    );
     return;
   }
 
   // Jogos (.jsdos / .zip): Cache First
-  if (url.origin === self.location.origin && isGameBundle(url)) {
+  if (isGameBundle(url)) {
     event.respondWith(
       caches.open(GAMES_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
+        const cached = await cache.match(req, { ignoreSearch: true });
         if (cached) return cached;
         const resp = await fetch(req);
         if (resp && resp.ok) {
@@ -99,8 +169,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Wallpapers / sliders: Cache First com teto FIFO
-  if (url.origin === self.location.origin && isWallpaperOrSlider(url)) {
+  // Wallpapers / slides: Cache First com teto FIFO
+  if (isWallpaperOrSlider(url)) {
     event.respondWith(
       caches.open(WALLPAPER_CACHE).then(async (cache) => {
         const cached = await cache.match(req, { ignoreSearch: true });
@@ -116,8 +186,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Estáticos / capas / ícones da mesma origem: Stale-While-Revalidate
-  if (url.origin === self.location.origin && isStaticAsset(url)) {
+  // Estáticos / capas / ícones: Stale-While-Revalidate
+  if (isStaticAsset(url)) {
     event.respondWith(
       caches.open(STATIC_CACHE).then(async (cache) => {
         const cached = await cache.match(req, { ignoreSearch: true });
