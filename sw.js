@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'warcraft-natal-v16-webp-2026-12-21';
+const CACHE_VERSION = 'warcraft-natal-v17-offline-3games-2026-12-21';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const GAMES_CACHE = `${CACHE_VERSION}-games`;
 const WALLPAPER_CACHE = `${CACHE_VERSION}-wallpapers`;
@@ -16,6 +16,12 @@ const PRECACHE_STATIC = [
   './imagens/icon-192.png',
   './imagens/favicon32.ico',
   './imagens/favicon16.ico'
+];
+
+const PRECACHE_GAMES = [
+  './MEMO/PC/warcraft.jsdos',
+  './MEMO/PC/war2.jsdos',
+  './MEMO/PC/War2Beyong.jsdos'
 ];
 
 const PRECACHE_WALLPAPERS = [
@@ -37,12 +43,6 @@ const PRECACHE_WALLPAPERS = [
   './imagens/wallpaper17.webp',
   './imagens/wallpaper18.webp',
   './imagens/wallpaper19.webp'
-];
-
-const WARCRAFT_BUNDLES = [
-  './MEMO/PC/warcraft.jsdos',
-  './MEMO/PC/war2.jsdos',
-  './MEMO/PC/War2Beyong.jsdos'
 ];
 
 function isIntroAudio(urlObj) {
@@ -72,15 +72,32 @@ function isStaticAsset(urlObj) {
   );
 }
 
-async function addAllSettled(cache, urls) {
-  await Promise.allSettled(
+async function cacheUrlsWithReport(cache, urls) {
+  const results = await Promise.allSettled(
     urls.map(async (url) => {
       const resp = await fetch(url, { cache: 'no-cache' });
-      if (resp && resp.ok) {
-        await cache.put(url, resp);
+      if (!resp || !resp.ok) {
+        throw new Error(`Falha ao baixar ${url}: ${resp ? resp.status : 'sem resposta'}`);
       }
+      await cache.put(url, resp);
+      return url;
     })
   );
+
+  const cached = [];
+  const failed = [];
+  results.forEach((r, i) => {
+    if (r.status === 'fulfilled') cached.push(urls[i]);
+    else failed.push({ url: urls[i], reason: r.reason?.message || String(r.reason) });
+  });
+  return { cached, failed };
+}
+
+async function broadcastStatus(payload) {
+  const clientsList = await self.clients.matchAll({ includeUncontrolled: true });
+  for (const client of clientsList) {
+    client.postMessage(payload);
+  }
 }
 
 async function trimCacheFIFO(cacheName, maxEntries) {
@@ -97,13 +114,21 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const staticCache = await caches.open(STATIC_CACHE);
+      const gamesCache = await caches.open(GAMES_CACHE);
       const wallpaperCache = await caches.open(WALLPAPER_CACHE);
       const audioCache = await caches.open(AUDIO_CACHE);
 
-      await addAllSettled(staticCache, PRECACHE_STATIC);
-      await addAllSettled(wallpaperCache, PRECACHE_WALLPAPERS);
-      await addAllSettled(audioCache, ['./intro.mp3']);
+      await cacheUrlsWithReport(staticCache, PRECACHE_STATIC);
+      await cacheUrlsWithReport(wallpaperCache, PRECACHE_WALLPAPERS);
+      await cacheUrlsWithReport(audioCache, ['./intro.mp3']);
       await trimCacheFIFO(WALLPAPER_CACHE, MAX_WALLPAPER_ENTRIES);
+
+      const gamesReport = await cacheUrlsWithReport(gamesCache, PRECACHE_GAMES);
+      await broadcastStatus({
+        type: 'WARCRAFT_CACHE_STATUS',
+        ...gamesReport
+      });
+
       await self.skipWaiting();
     })()
   );
@@ -120,13 +145,20 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   const data = event && event.data;
-  if (!data || data.type !== 'CACHE_WARCRAFT_BUNDLES') return;
-  event.waitUntil(
-    (async () => {
-      const gamesCache = await caches.open(GAMES_CACHE);
-      await addAllSettled(gamesCache, WARCRAFT_BUNDLES);
-    })()
-  );
+  if (!data) return;
+
+  if (data.type === 'CACHE_WARCRAFT_BUNDLES' || data.type === 'RETRY_WARCRAFT_CACHE') {
+    event.waitUntil(
+      (async () => {
+        const gamesCache = await caches.open(GAMES_CACHE);
+        const report = await cacheUrlsWithReport(gamesCache, PRECACHE_GAMES);
+        await broadcastStatus({
+          type: 'WARCRAFT_CACHE_STATUS',
+          ...report
+        });
+      })()
+    );
+  }
 });
 
 self.addEventListener('fetch', (event) => {
